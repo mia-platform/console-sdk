@@ -127,7 +127,7 @@ export enum Sensitivity {
   Public = 1,
   Confidential = 2,
   Secret = 3,
-  TopSecret = 4
+  TopSecret = 4,
 }
 
 const SENSITIITY_VALUES: Sensitivity[] = [

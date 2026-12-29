@@ -18,7 +18,6 @@
   "include": [
     "./**/*.ts",
     "./**/*.json",
-    "../.eslintrc.cjs",
   ],
 }
   

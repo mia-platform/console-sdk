@@ -16,7 +16,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-/* eslint-disable max-len */
+/* eslint-disable @stylistic/max-len */
 /* eslint-disable @typescript-eslint/consistent-type-definitions */
 
 import type { RequestOption } from '@microsoft/kiota-abstractions'

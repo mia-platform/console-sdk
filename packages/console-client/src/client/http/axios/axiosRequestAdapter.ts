@@ -16,7 +16,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-/* eslint-disable max-len */
+/* eslint-disable @stylistic/max-len */
 import { AuthenticationProvider, BackingStoreFactory, ErrorMappings, InMemoryBackingStoreFactory, Parsable, ParsableFactory, ParseNodeFactory, ParseNodeFactoryRegistry, PrimitiveTypesForDeserialization, PrimitiveTypesForDeserializationType, RequestAdapter, RequestInformation, SerializationWriterFactory, SerializationWriterFactoryRegistry } from '@microsoft/kiota-abstractions'
 import { AxiosRequestHeaders } from 'axios'
 

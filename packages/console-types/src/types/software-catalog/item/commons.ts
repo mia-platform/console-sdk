@@ -25,7 +25,7 @@ export const CATALOG_ITEM_NA_VERSION = 'NA'
 
 export enum CatalogItemDocumentationType {
   EXTERNAL_LINK = 'externalLink',
-  MARKDOWN = 'markdown'
+  MARKDOWN = 'markdown',
 }
 
 export const catalogItemLifecycleStatusEnum = Object.freeze({

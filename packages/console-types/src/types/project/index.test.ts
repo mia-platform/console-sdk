@@ -1,4 +1,3 @@
-/* eslint-disable max-lines */
 /**
  * Copyright 2024 Mia srl
  *
@@ -493,7 +492,7 @@ t.test('project validated', t => {
     }
 
     t.test('pull', t => {
-      const projectObj:IProject = {
+      const projectObj: IProject = {
         ...baseProject,
         deploy: { strategy: 'pull' },
       }
@@ -503,7 +502,7 @@ t.test('project validated', t => {
     })
 
     t.test('push', t => {
-      const projectObj:IProject = {
+      const projectObj: IProject = {
         ...baseProject,
         deploy: { strategy: 'push' },
       }

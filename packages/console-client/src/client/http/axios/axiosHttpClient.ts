@@ -16,7 +16,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-/* eslint-disable max-len */
+/* eslint-disable @stylistic/max-len */
 import { RequestOption } from '@microsoft/kiota-abstractions'
 import { isAxiosError } from 'axios'
 
@@ -26,7 +26,6 @@ import { MiddlewareFactory } from './middlewares/middlewareFactory'
 import { CustomAxiosHandler } from './middlewares/customAxiosHandler'
 import { ConsoleRequestError, GenericConsoleRequestErrorFactory } from './errors'
 
-/* eslint-disable valid-jsdoc */
 export class AxiosHttpClient {
   private middleware: Middleware | undefined
 
