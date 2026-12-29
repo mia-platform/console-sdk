@@ -188,12 +188,13 @@ export function createExtensionsPutResponseFromDiscriminatorValue(parseNode: Par
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
 export function deserializeIntoExtensions(extensions: Partial<Extensions> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "activationContexts": n => { extensions.activationContexts = n.getCollectionOfPrimitiveValues<string>(); },
+        "activationContexts": n => { extensions.activationContexts = n.getCollectionOfPrimitiveValues<string>("string"); },
         "category": n => { extensions.category = n.getObjectValue<Extensions_category>(createExtensions_categoryFromDiscriminatorValue); },
         "configuration": n => { extensions.configuration = n.getStringValue(); },
         "description": n => { extensions.description = n.getStringValue(); },
@@ -205,9 +206,9 @@ export function deserializeIntoExtensions(extensions: Partial<Extensions> | unde
         "menu": n => { extensions.menu = n.getObjectValue<Extensions_menu>(createExtensions_menuFromDiscriminatorValue); },
         "name": n => { extensions.name = n.getStringValue(); },
         "oauth2App": n => { extensions.oauth2App = n.getObjectValue<Extensions_oauth2App>(createExtensions_oauth2AppFromDiscriminatorValue); },
-        "permissions": n => { extensions.permissions = n.getCollectionOfPrimitiveValues<string>(); },
+        "permissions": n => { extensions.permissions = n.getCollectionOfPrimitiveValues<string>("string"); },
         "proxy": n => { extensions.proxy = n.getObjectValue<Extensions_proxy>(createExtensions_proxyFromDiscriminatorValue); },
-        "roleIds": n => { extensions.roleIds = n.getCollectionOfPrimitiveValues<string>(); },
+        "roleIds": n => { extensions.roleIds = n.getCollectionOfPrimitiveValues<string>("string"); },
         "serviceAccount": n => { extensions.serviceAccount = n.getObjectValue<Extensions_serviceAccount>(createExtensions_serviceAccountFromDiscriminatorValue); },
         "type": n => { extensions.type = n.getStringValue(); },
         "visibilities": n => { extensions.visibilities = n.getCollectionOfObjectValues<Extensions_visibilities>(createExtensions_visibilitiesFromDiscriminatorValue); },
@@ -215,6 +216,7 @@ export function deserializeIntoExtensions(extensions: Partial<Extensions> | unde
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions_category The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -227,6 +229,7 @@ export function deserializeIntoExtensions_category(extensions_category: Partial<
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions_category_labelIntl The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -236,6 +239,7 @@ export function deserializeIntoExtensions_category_labelIntl(extensions_category
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions_destination The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -247,6 +251,7 @@ export function deserializeIntoExtensions_destination(extensions_destination: Pa
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions_menu The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -259,6 +264,7 @@ export function deserializeIntoExtensions_menu(extensions_menu: Partial<Extensio
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions_menu_labelIntl The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -268,12 +274,13 @@ export function deserializeIntoExtensions_menu_labelIntl(extensions_menu_labelIn
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions_oauth2App The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
 export function deserializeIntoExtensions_oauth2App(extensions_oauth2App: Partial<Extensions_oauth2App> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "audience": n => { extensions_oauth2App.audience = n.getCollectionOfPrimitiveValues<string>(); },
+        "audience": n => { extensions_oauth2App.audience = n.getCollectionOfPrimitiveValues<string>("string"); },
         "id": n => { extensions_oauth2App.id = n.getStringValue(); },
         "name": n => { extensions_oauth2App.name = n.getStringValue(); },
         "redirectUrl": n => { extensions_oauth2App.redirectUrl = n.getStringValue(); },
@@ -281,6 +288,7 @@ export function deserializeIntoExtensions_oauth2App(extensions_oauth2App: Partia
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions_proxy The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -291,7 +299,7 @@ export function deserializeIntoExtensions_proxy(extensions_proxy: Partial<Extens
         "basePath": n => { extensions_proxy.basePath = n.getStringValue(); },
         "clientId": n => { extensions_proxy.clientId = n.getStringValue(); },
         "grantType": n => { extensions_proxy.grantType = n.getStringValue(); },
-        "headersToProxy": n => { extensions_proxy.headersToProxy = n.getCollectionOfPrimitiveValues<string>(); },
+        "headersToProxy": n => { extensions_proxy.headersToProxy = n.getCollectionOfPrimitiveValues<string>("string"); },
         "targetBaseUrl": n => { extensions_proxy.targetBaseUrl = n.getStringValue(); },
         "tokenIssuerUrl": n => { extensions_proxy.tokenIssuerUrl = n.getStringValue(); },
         "username": n => { extensions_proxy.username = n.getStringValue(); },
@@ -299,6 +307,7 @@ export function deserializeIntoExtensions_proxy(extensions_proxy: Partial<Extens
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions_serviceAccount The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -306,7 +315,7 @@ export function deserializeIntoExtensions_serviceAccount(extensions_serviceAccou
     return {
         "authMethod": n => { extensions_serviceAccount.authMethod = n.getStringValue(); },
         "clientId": n => { extensions_serviceAccount.clientId = n.getStringValue(); },
-        "companyRoles": n => { extensions_serviceAccount.companyRoles = n.getCollectionOfPrimitiveValues<string>(); },
+        "companyRoles": n => { extensions_serviceAccount.companyRoles = n.getCollectionOfPrimitiveValues<string>("string"); },
         "lastLogin": n => { extensions_serviceAccount.lastLogin = n.getStringValue(); },
         "metadata": n => { extensions_serviceAccount.metadata = n.getObjectValue<Extensions_serviceAccount_metadata>(createExtensions_serviceAccount_metadataFromDiscriminatorValue); },
         "name": n => { extensions_serviceAccount.name = n.getStringValue(); },
@@ -314,6 +323,7 @@ export function deserializeIntoExtensions_serviceAccount(extensions_serviceAccou
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions_serviceAccount_metadata The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -326,6 +336,7 @@ export function deserializeIntoExtensions_serviceAccount_metadata(extensions_ser
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions_visibilities The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -337,6 +348,7 @@ export function deserializeIntoExtensions_visibilities(extensions_visibilities: 
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions400Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -349,6 +361,7 @@ export function deserializeIntoExtensions400Error(extensions400Error: Partial<Ex
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions500Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -361,12 +374,13 @@ export function deserializeIntoExtensions500Error(extensions500Error: Partial<Ex
 }
 /**
  * The deserialization information for the current model
+ * @param ExtensionsPutRequestBody The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
 export function deserializeIntoExtensionsPutRequestBody(extensionsPutRequestBody: Partial<ExtensionsPutRequestBody> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "activationContexts": n => { extensionsPutRequestBody.activationContexts = n.getCollectionOfPrimitiveValues<string>(); },
+        "activationContexts": n => { extensionsPutRequestBody.activationContexts = n.getCollectionOfPrimitiveValues<string>("string"); },
         "category": n => { extensionsPutRequestBody.category = n.getObjectValue<ExtensionsPutRequestBody_category>(createExtensionsPutRequestBody_categoryFromDiscriminatorValue); },
         "configuration": n => { extensionsPutRequestBody.configuration = n.getStringValue(); },
         "description": n => { extensionsPutRequestBody.description = n.getStringValue(); },
@@ -376,13 +390,14 @@ export function deserializeIntoExtensionsPutRequestBody(extensionsPutRequestBody
         "iconName": n => { extensionsPutRequestBody.iconName = n.getStringValue(); },
         "menu": n => { extensionsPutRequestBody.menu = n.getObjectValue<ExtensionsPutRequestBody_menu>(createExtensionsPutRequestBody_menuFromDiscriminatorValue); },
         "name": n => { extensionsPutRequestBody.name = n.getStringValue(); },
-        "permissions": n => { extensionsPutRequestBody.permissions = n.getCollectionOfPrimitiveValues<string>(); },
-        "roleIds": n => { extensionsPutRequestBody.roleIds = n.getCollectionOfPrimitiveValues<string>(); },
+        "permissions": n => { extensionsPutRequestBody.permissions = n.getCollectionOfPrimitiveValues<string>("string"); },
+        "roleIds": n => { extensionsPutRequestBody.roleIds = n.getCollectionOfPrimitiveValues<string>("string"); },
         "type": n => { extensionsPutRequestBody.type = n.getStringValue(); },
     }
 }
 /**
  * The deserialization information for the current model
+ * @param ExtensionsPutRequestBody_category The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -395,6 +410,7 @@ export function deserializeIntoExtensionsPutRequestBody_category(extensionsPutRe
 }
 /**
  * The deserialization information for the current model
+ * @param ExtensionsPutRequestBody_category_labelIntl The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -404,6 +420,7 @@ export function deserializeIntoExtensionsPutRequestBody_category_labelIntl(exten
 }
 /**
  * The deserialization information for the current model
+ * @param ExtensionsPutRequestBody_destination The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -415,6 +432,7 @@ export function deserializeIntoExtensionsPutRequestBody_destination(extensionsPu
 }
 /**
  * The deserialization information for the current model
+ * @param ExtensionsPutRequestBody_menu The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -427,6 +445,7 @@ export function deserializeIntoExtensionsPutRequestBody_menu(extensionsPutReques
 }
 /**
  * The deserialization information for the current model
+ * @param ExtensionsPutRequestBody_menu_labelIntl The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -436,6 +455,7 @@ export function deserializeIntoExtensionsPutRequestBody_menu_labelIntl(extension
 }
 /**
  * The deserialization information for the current model
+ * @param ExtensionsPutResponse The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -478,7 +498,7 @@ export interface Extensions extends Parsable {
      */
     iconName?: string | null;
     /**
-     * The _id property
+     * The id property
      */
     id?: string | null;
     /**
@@ -533,10 +553,6 @@ export interface Extensions_category extends Parsable {
     order?: number | null;
 }
 export interface Extensions_category_labelIntl extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
 }
 export interface Extensions_destination extends Parsable {
     /**
@@ -563,10 +579,6 @@ export interface Extensions_menu extends Parsable {
     order?: number | null;
 }
 export interface Extensions_menu_labelIntl extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
 }
 export interface Extensions_oauth2App extends Parsable {
     /**
@@ -676,10 +688,6 @@ export interface Extensions_visibilities extends Parsable {
 }
 export interface Extensions400Error extends AdditionalDataHolder, ApiError, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The error property
      */
     errorEscaped?: string | null;
@@ -693,10 +701,6 @@ export interface Extensions400Error extends AdditionalDataHolder, ApiError, Pars
     statusCode?: number | null;
 }
 export interface Extensions500Error extends AdditionalDataHolder, ApiError, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The error property
      */
@@ -779,10 +783,6 @@ export interface ExtensionsPutRequestBody_category extends Parsable {
     order?: number | null;
 }
 export interface ExtensionsPutRequestBody_category_labelIntl extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
 }
 export interface ExtensionsPutRequestBody_destination extends Parsable {
     /**
@@ -809,10 +809,6 @@ export interface ExtensionsPutRequestBody_menu extends Parsable {
     order?: number | null;
 }
 export interface ExtensionsPutRequestBody_menu_labelIntl extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
 }
 export interface ExtensionsPutResponse extends Parsable {
     /**
@@ -863,267 +859,287 @@ export interface ExtensionsRequestBuilderGetQueryParameters {
 }
 /**
  * Serializes information the current object
+ * @param Extensions The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions(writer: SerializationWriter, extensions: Partial<Extensions> | undefined | null = {}) : void {
-    if (extensions) {
-        writer.writeCollectionOfPrimitiveValues<string>("activationContexts", extensions.activationContexts);
-        writer.writeObjectValue<Extensions_category>("category", extensions.category, serializeExtensions_category);
-        writer.writeStringValue("configuration", extensions.configuration);
-        writer.writeStringValue("description", extensions.description);
-        writer.writeObjectValue<Extensions_destination>("destination", extensions.destination, serializeExtensions_destination);
-        writer.writeStringValue("entry", extensions.entry);
-        writer.writeStringValue("extensionId", extensions.extensionId);
-        writer.writeStringValue("iconName", extensions.iconName);
-        writer.writeStringValue("_id", extensions.id);
-        writer.writeObjectValue<Extensions_menu>("menu", extensions.menu, serializeExtensions_menu);
-        writer.writeStringValue("name", extensions.name);
-        writer.writeObjectValue<Extensions_oauth2App>("oauth2App", extensions.oauth2App, serializeExtensions_oauth2App);
-        writer.writeCollectionOfPrimitiveValues<string>("permissions", extensions.permissions);
-        writer.writeObjectValue<Extensions_proxy>("proxy", extensions.proxy, serializeExtensions_proxy);
-        writer.writeCollectionOfPrimitiveValues<string>("roleIds", extensions.roleIds);
-        writer.writeObjectValue<Extensions_serviceAccount>("serviceAccount", extensions.serviceAccount, serializeExtensions_serviceAccount);
-        writer.writeStringValue("type", extensions.type);
-        writer.writeCollectionOfObjectValues<Extensions_visibilities>("visibilities", extensions.visibilities, serializeExtensions_visibilities);
-    }
+export function serializeExtensions(writer: SerializationWriter, extensions: Partial<Extensions> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfPrimitiveValues<string>("activationContexts", extensions.activationContexts);
+    writer.writeObjectValue<Extensions_category>("category", extensions.category, serializeExtensions_category);
+    writer.writeStringValue("configuration", extensions.configuration);
+    writer.writeStringValue("description", extensions.description);
+    writer.writeObjectValue<Extensions_destination>("destination", extensions.destination, serializeExtensions_destination);
+    writer.writeStringValue("entry", extensions.entry);
+    writer.writeStringValue("extensionId", extensions.extensionId);
+    writer.writeStringValue("iconName", extensions.iconName);
+    writer.writeStringValue("_id", extensions.id);
+    writer.writeObjectValue<Extensions_menu>("menu", extensions.menu, serializeExtensions_menu);
+    writer.writeStringValue("name", extensions.name);
+    writer.writeObjectValue<Extensions_oauth2App>("oauth2App", extensions.oauth2App, serializeExtensions_oauth2App);
+    writer.writeCollectionOfPrimitiveValues<string>("permissions", extensions.permissions);
+    writer.writeObjectValue<Extensions_proxy>("proxy", extensions.proxy, serializeExtensions_proxy);
+    writer.writeCollectionOfPrimitiveValues<string>("roleIds", extensions.roleIds);
+    writer.writeObjectValue<Extensions_serviceAccount>("serviceAccount", extensions.serviceAccount, serializeExtensions_serviceAccount);
+    writer.writeStringValue("type", extensions.type);
+    writer.writeCollectionOfObjectValues<Extensions_visibilities>("visibilities", extensions.visibilities, serializeExtensions_visibilities);
 }
 /**
  * Serializes information the current object
+ * @param Extensions_category The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions_category(writer: SerializationWriter, extensions_category: Partial<Extensions_category> | undefined | null = {}) : void {
-    if (extensions_category) {
-        writer.writeStringValue("id", extensions_category.id);
-        writer.writeObjectValue<Extensions_category_labelIntl>("labelIntl", extensions_category.labelIntl, serializeExtensions_category_labelIntl);
-        writer.writeNumberValue("order", extensions_category.order);
-    }
+export function serializeExtensions_category(writer: SerializationWriter, extensions_category: Partial<Extensions_category> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions_category || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", extensions_category.id);
+    writer.writeObjectValue<Extensions_category_labelIntl>("labelIntl", extensions_category.labelIntl, serializeExtensions_category_labelIntl);
+    writer.writeNumberValue("order", extensions_category.order);
 }
 /**
  * Serializes information the current object
+ * @param Extensions_category_labelIntl The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions_category_labelIntl(writer: SerializationWriter, extensions_category_labelIntl: Partial<Extensions_category_labelIntl> | undefined | null = {}) : void {
-    if (extensions_category_labelIntl) {
-        writer.writeAdditionalData(extensions_category_labelIntl.additionalData);
-    }
+export function serializeExtensions_category_labelIntl(writer: SerializationWriter, extensions_category_labelIntl: Partial<Extensions_category_labelIntl> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions_category_labelIntl || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(extensions_category_labelIntl.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param Extensions_destination The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions_destination(writer: SerializationWriter, extensions_destination: Partial<Extensions_destination> | undefined | null = {}) : void {
-    if (extensions_destination) {
-        writer.writeStringValue("id", extensions_destination.id);
-        writer.writeStringValue("path", extensions_destination.path);
-    }
+export function serializeExtensions_destination(writer: SerializationWriter, extensions_destination: Partial<Extensions_destination> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions_destination || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", extensions_destination.id);
+    writer.writeStringValue("path", extensions_destination.path);
 }
 /**
  * Serializes information the current object
+ * @param Extensions_menu The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions_menu(writer: SerializationWriter, extensions_menu: Partial<Extensions_menu> | undefined | null = {}) : void {
-    if (extensions_menu) {
-        writer.writeStringValue("id", extensions_menu.id);
-        writer.writeObjectValue<Extensions_menu_labelIntl>("labelIntl", extensions_menu.labelIntl, serializeExtensions_menu_labelIntl);
-        writer.writeNumberValue("order", extensions_menu.order);
-    }
+export function serializeExtensions_menu(writer: SerializationWriter, extensions_menu: Partial<Extensions_menu> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions_menu || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", extensions_menu.id);
+    writer.writeObjectValue<Extensions_menu_labelIntl>("labelIntl", extensions_menu.labelIntl, serializeExtensions_menu_labelIntl);
+    writer.writeNumberValue("order", extensions_menu.order);
 }
 /**
  * Serializes information the current object
+ * @param Extensions_menu_labelIntl The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions_menu_labelIntl(writer: SerializationWriter, extensions_menu_labelIntl: Partial<Extensions_menu_labelIntl> | undefined | null = {}) : void {
-    if (extensions_menu_labelIntl) {
-        writer.writeAdditionalData(extensions_menu_labelIntl.additionalData);
-    }
+export function serializeExtensions_menu_labelIntl(writer: SerializationWriter, extensions_menu_labelIntl: Partial<Extensions_menu_labelIntl> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions_menu_labelIntl || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(extensions_menu_labelIntl.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param Extensions_oauth2App The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions_oauth2App(writer: SerializationWriter, extensions_oauth2App: Partial<Extensions_oauth2App> | undefined | null = {}) : void {
-    if (extensions_oauth2App) {
-        writer.writeCollectionOfPrimitiveValues<string>("audience", extensions_oauth2App.audience);
-        writer.writeStringValue("id", extensions_oauth2App.id);
-        writer.writeStringValue("name", extensions_oauth2App.name);
-        writer.writeStringValue("redirectUrl", extensions_oauth2App.redirectUrl);
-    }
+export function serializeExtensions_oauth2App(writer: SerializationWriter, extensions_oauth2App: Partial<Extensions_oauth2App> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions_oauth2App || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfPrimitiveValues<string>("audience", extensions_oauth2App.audience);
+    writer.writeStringValue("id", extensions_oauth2App.id);
+    writer.writeStringValue("name", extensions_oauth2App.name);
+    writer.writeStringValue("redirectUrl", extensions_oauth2App.redirectUrl);
 }
 /**
  * Serializes information the current object
+ * @param Extensions_proxy The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions_proxy(writer: SerializationWriter, extensions_proxy: Partial<Extensions_proxy> | undefined | null = {}) : void {
-    if (extensions_proxy) {
-        writer.writeStringValue("authentication", extensions_proxy.authentication);
-        writer.writeStringValue("authType", extensions_proxy.authType);
-        writer.writeStringValue("basePath", extensions_proxy.basePath);
-        writer.writeStringValue("clientId", extensions_proxy.clientId);
-        writer.writeStringValue("grantType", extensions_proxy.grantType);
-        writer.writeCollectionOfPrimitiveValues<string>("headersToProxy", extensions_proxy.headersToProxy);
-        writer.writeStringValue("targetBaseUrl", extensions_proxy.targetBaseUrl);
-        writer.writeStringValue("tokenIssuerUrl", extensions_proxy.tokenIssuerUrl);
-        writer.writeStringValue("username", extensions_proxy.username);
-    }
+export function serializeExtensions_proxy(writer: SerializationWriter, extensions_proxy: Partial<Extensions_proxy> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions_proxy || isSerializingDerivedType) { return; }
+    writer.writeStringValue("authentication", extensions_proxy.authentication);
+    writer.writeStringValue("authType", extensions_proxy.authType);
+    writer.writeStringValue("basePath", extensions_proxy.basePath);
+    writer.writeStringValue("clientId", extensions_proxy.clientId);
+    writer.writeStringValue("grantType", extensions_proxy.grantType);
+    writer.writeCollectionOfPrimitiveValues<string>("headersToProxy", extensions_proxy.headersToProxy);
+    writer.writeStringValue("targetBaseUrl", extensions_proxy.targetBaseUrl);
+    writer.writeStringValue("tokenIssuerUrl", extensions_proxy.tokenIssuerUrl);
+    writer.writeStringValue("username", extensions_proxy.username);
 }
 /**
  * Serializes information the current object
+ * @param Extensions_serviceAccount The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions_serviceAccount(writer: SerializationWriter, extensions_serviceAccount: Partial<Extensions_serviceAccount> | undefined | null = {}) : void {
-    if (extensions_serviceAccount) {
-        writer.writeStringValue("authMethod", extensions_serviceAccount.authMethod);
-        writer.writeStringValue("clientId", extensions_serviceAccount.clientId);
-        writer.writeCollectionOfPrimitiveValues<string>("companyRoles", extensions_serviceAccount.companyRoles);
-        writer.writeStringValue("lastLogin", extensions_serviceAccount.lastLogin);
-        writer.writeObjectValue<Extensions_serviceAccount_metadata>("metadata", extensions_serviceAccount.metadata, serializeExtensions_serviceAccount_metadata);
-        writer.writeStringValue("name", extensions_serviceAccount.name);
-    }
+export function serializeExtensions_serviceAccount(writer: SerializationWriter, extensions_serviceAccount: Partial<Extensions_serviceAccount> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions_serviceAccount || isSerializingDerivedType) { return; }
+    writer.writeStringValue("authMethod", extensions_serviceAccount.authMethod);
+    writer.writeStringValue("clientId", extensions_serviceAccount.clientId);
+    writer.writeCollectionOfPrimitiveValues<string>("companyRoles", extensions_serviceAccount.companyRoles);
+    writer.writeStringValue("lastLogin", extensions_serviceAccount.lastLogin);
+    writer.writeObjectValue<Extensions_serviceAccount_metadata>("metadata", extensions_serviceAccount.metadata, serializeExtensions_serviceAccount_metadata);
+    writer.writeStringValue("name", extensions_serviceAccount.name);
 }
 /**
  * Serializes information the current object
+ * @param Extensions_serviceAccount_metadata The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions_serviceAccount_metadata(writer: SerializationWriter, extensions_serviceAccount_metadata: Partial<Extensions_serviceAccount_metadata> | undefined | null = {}) : void {
-    if (extensions_serviceAccount_metadata) {
-        writer.writeStringValue("ownerId", extensions_serviceAccount_metadata.ownerId);
-        writer.writeStringValue("ownerType", extensions_serviceAccount_metadata.ownerType);
-        writer.writeStringValue("tenantId", extensions_serviceAccount_metadata.tenantId);
-    }
+export function serializeExtensions_serviceAccount_metadata(writer: SerializationWriter, extensions_serviceAccount_metadata: Partial<Extensions_serviceAccount_metadata> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions_serviceAccount_metadata || isSerializingDerivedType) { return; }
+    writer.writeStringValue("ownerId", extensions_serviceAccount_metadata.ownerId);
+    writer.writeStringValue("ownerType", extensions_serviceAccount_metadata.ownerType);
+    writer.writeStringValue("tenantId", extensions_serviceAccount_metadata.tenantId);
 }
 /**
  * Serializes information the current object
+ * @param Extensions_visibilities The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions_visibilities(writer: SerializationWriter, extensions_visibilities: Partial<Extensions_visibilities> | undefined | null = {}) : void {
-    if (extensions_visibilities) {
-        writer.writeStringValue("contextId", extensions_visibilities.contextId);
-        writer.writeStringValue("contextType", extensions_visibilities.contextType);
-    }
+export function serializeExtensions_visibilities(writer: SerializationWriter, extensions_visibilities: Partial<Extensions_visibilities> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions_visibilities || isSerializingDerivedType) { return; }
+    writer.writeStringValue("contextId", extensions_visibilities.contextId);
+    writer.writeStringValue("contextType", extensions_visibilities.contextType);
 }
 /**
  * Serializes information the current object
+ * @param Extensions400Error The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions400Error(writer: SerializationWriter, extensions400Error: Partial<Extensions400Error> | undefined | null = {}) : void {
-    if (extensions400Error) {
-        writer.writeStringValue("error", extensions400Error.errorEscaped);
-        writer.writeStringValue("message", extensions400Error.messageEscaped);
-        writer.writeNumberValue("statusCode", extensions400Error.statusCode);
-        writer.writeAdditionalData(extensions400Error.additionalData);
-    }
+export function serializeExtensions400Error(writer: SerializationWriter, extensions400Error: Partial<Extensions400Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions400Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", extensions400Error.errorEscaped);
+    writer.writeStringValue("message", extensions400Error.messageEscaped);
+    writer.writeNumberValue("statusCode", extensions400Error.statusCode);
+    writer.writeAdditionalData(extensions400Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param Extensions500Error The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions500Error(writer: SerializationWriter, extensions500Error: Partial<Extensions500Error> | undefined | null = {}) : void {
-    if (extensions500Error) {
-        writer.writeStringValue("error", extensions500Error.errorEscaped);
-        writer.writeStringValue("message", extensions500Error.messageEscaped);
-        writer.writeNumberValue("statusCode", extensions500Error.statusCode);
-        writer.writeAdditionalData(extensions500Error.additionalData);
-    }
+export function serializeExtensions500Error(writer: SerializationWriter, extensions500Error: Partial<Extensions500Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions500Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", extensions500Error.errorEscaped);
+    writer.writeStringValue("message", extensions500Error.messageEscaped);
+    writer.writeNumberValue("statusCode", extensions500Error.statusCode);
+    writer.writeAdditionalData(extensions500Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param ExtensionsPutRequestBody The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensionsPutRequestBody(writer: SerializationWriter, extensionsPutRequestBody: Partial<ExtensionsPutRequestBody> | undefined | null = {}) : void {
-    if (extensionsPutRequestBody) {
-        writer.writeCollectionOfPrimitiveValues<string>("activationContexts", extensionsPutRequestBody.activationContexts);
-        writer.writeObjectValue<ExtensionsPutRequestBody_category>("category", extensionsPutRequestBody.category, serializeExtensionsPutRequestBody_category);
-        writer.writeStringValue("configuration", extensionsPutRequestBody.configuration);
-        writer.writeStringValue("description", extensionsPutRequestBody.description);
-        writer.writeObjectValue<ExtensionsPutRequestBody_destination>("destination", extensionsPutRequestBody.destination, serializeExtensionsPutRequestBody_destination);
-        writer.writeStringValue("entry", extensionsPutRequestBody.entry);
-        writer.writeStringValue("extensionId", extensionsPutRequestBody.extensionId);
-        writer.writeStringValue("iconName", extensionsPutRequestBody.iconName);
-        writer.writeObjectValue<ExtensionsPutRequestBody_menu>("menu", extensionsPutRequestBody.menu, serializeExtensionsPutRequestBody_menu);
-        writer.writeStringValue("name", extensionsPutRequestBody.name);
-        writer.writeCollectionOfPrimitiveValues<string>("permissions", extensionsPutRequestBody.permissions);
-        writer.writeCollectionOfPrimitiveValues<string>("roleIds", extensionsPutRequestBody.roleIds);
-        writer.writeStringValue("type", extensionsPutRequestBody.type);
-    }
+export function serializeExtensionsPutRequestBody(writer: SerializationWriter, extensionsPutRequestBody: Partial<ExtensionsPutRequestBody> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensionsPutRequestBody || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfPrimitiveValues<string>("activationContexts", extensionsPutRequestBody.activationContexts);
+    writer.writeObjectValue<ExtensionsPutRequestBody_category>("category", extensionsPutRequestBody.category, serializeExtensionsPutRequestBody_category);
+    writer.writeStringValue("configuration", extensionsPutRequestBody.configuration);
+    writer.writeStringValue("description", extensionsPutRequestBody.description);
+    writer.writeObjectValue<ExtensionsPutRequestBody_destination>("destination", extensionsPutRequestBody.destination, serializeExtensionsPutRequestBody_destination);
+    writer.writeStringValue("entry", extensionsPutRequestBody.entry);
+    writer.writeStringValue("extensionId", extensionsPutRequestBody.extensionId);
+    writer.writeStringValue("iconName", extensionsPutRequestBody.iconName);
+    writer.writeObjectValue<ExtensionsPutRequestBody_menu>("menu", extensionsPutRequestBody.menu, serializeExtensionsPutRequestBody_menu);
+    writer.writeStringValue("name", extensionsPutRequestBody.name);
+    writer.writeCollectionOfPrimitiveValues<string>("permissions", extensionsPutRequestBody.permissions);
+    writer.writeCollectionOfPrimitiveValues<string>("roleIds", extensionsPutRequestBody.roleIds);
+    writer.writeStringValue("type", extensionsPutRequestBody.type);
 }
 /**
  * Serializes information the current object
+ * @param ExtensionsPutRequestBody_category The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensionsPutRequestBody_category(writer: SerializationWriter, extensionsPutRequestBody_category: Partial<ExtensionsPutRequestBody_category> | undefined | null = {}) : void {
-    if (extensionsPutRequestBody_category) {
-        writer.writeStringValue("id", extensionsPutRequestBody_category.id);
-        writer.writeObjectValue<ExtensionsPutRequestBody_category_labelIntl>("labelIntl", extensionsPutRequestBody_category.labelIntl, serializeExtensionsPutRequestBody_category_labelIntl);
-        writer.writeNumberValue("order", extensionsPutRequestBody_category.order);
-    }
+export function serializeExtensionsPutRequestBody_category(writer: SerializationWriter, extensionsPutRequestBody_category: Partial<ExtensionsPutRequestBody_category> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensionsPutRequestBody_category || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", extensionsPutRequestBody_category.id);
+    writer.writeObjectValue<ExtensionsPutRequestBody_category_labelIntl>("labelIntl", extensionsPutRequestBody_category.labelIntl, serializeExtensionsPutRequestBody_category_labelIntl);
+    writer.writeNumberValue("order", extensionsPutRequestBody_category.order);
 }
 /**
  * Serializes information the current object
+ * @param ExtensionsPutRequestBody_category_labelIntl The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensionsPutRequestBody_category_labelIntl(writer: SerializationWriter, extensionsPutRequestBody_category_labelIntl: Partial<ExtensionsPutRequestBody_category_labelIntl> | undefined | null = {}) : void {
-    if (extensionsPutRequestBody_category_labelIntl) {
-        writer.writeAdditionalData(extensionsPutRequestBody_category_labelIntl.additionalData);
-    }
+export function serializeExtensionsPutRequestBody_category_labelIntl(writer: SerializationWriter, extensionsPutRequestBody_category_labelIntl: Partial<ExtensionsPutRequestBody_category_labelIntl> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensionsPutRequestBody_category_labelIntl || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(extensionsPutRequestBody_category_labelIntl.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param ExtensionsPutRequestBody_destination The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensionsPutRequestBody_destination(writer: SerializationWriter, extensionsPutRequestBody_destination: Partial<ExtensionsPutRequestBody_destination> | undefined | null = {}) : void {
-    if (extensionsPutRequestBody_destination) {
-        writer.writeStringValue("id", extensionsPutRequestBody_destination.id);
-        writer.writeStringValue("path", extensionsPutRequestBody_destination.path);
-    }
+export function serializeExtensionsPutRequestBody_destination(writer: SerializationWriter, extensionsPutRequestBody_destination: Partial<ExtensionsPutRequestBody_destination> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensionsPutRequestBody_destination || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", extensionsPutRequestBody_destination.id);
+    writer.writeStringValue("path", extensionsPutRequestBody_destination.path);
 }
 /**
  * Serializes information the current object
+ * @param ExtensionsPutRequestBody_menu The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensionsPutRequestBody_menu(writer: SerializationWriter, extensionsPutRequestBody_menu: Partial<ExtensionsPutRequestBody_menu> | undefined | null = {}) : void {
-    if (extensionsPutRequestBody_menu) {
-        writer.writeStringValue("id", extensionsPutRequestBody_menu.id);
-        writer.writeObjectValue<ExtensionsPutRequestBody_menu_labelIntl>("labelIntl", extensionsPutRequestBody_menu.labelIntl, serializeExtensionsPutRequestBody_menu_labelIntl);
-        writer.writeNumberValue("order", extensionsPutRequestBody_menu.order);
-    }
+export function serializeExtensionsPutRequestBody_menu(writer: SerializationWriter, extensionsPutRequestBody_menu: Partial<ExtensionsPutRequestBody_menu> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensionsPutRequestBody_menu || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", extensionsPutRequestBody_menu.id);
+    writer.writeObjectValue<ExtensionsPutRequestBody_menu_labelIntl>("labelIntl", extensionsPutRequestBody_menu.labelIntl, serializeExtensionsPutRequestBody_menu_labelIntl);
+    writer.writeNumberValue("order", extensionsPutRequestBody_menu.order);
 }
 /**
  * Serializes information the current object
+ * @param ExtensionsPutRequestBody_menu_labelIntl The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensionsPutRequestBody_menu_labelIntl(writer: SerializationWriter, extensionsPutRequestBody_menu_labelIntl: Partial<ExtensionsPutRequestBody_menu_labelIntl> | undefined | null = {}) : void {
-    if (extensionsPutRequestBody_menu_labelIntl) {
-        writer.writeAdditionalData(extensionsPutRequestBody_menu_labelIntl.additionalData);
-    }
+export function serializeExtensionsPutRequestBody_menu_labelIntl(writer: SerializationWriter, extensionsPutRequestBody_menu_labelIntl: Partial<ExtensionsPutRequestBody_menu_labelIntl> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensionsPutRequestBody_menu_labelIntl || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(extensionsPutRequestBody_menu_labelIntl.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param ExtensionsPutResponse The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensionsPutResponse(writer: SerializationWriter, extensionsPutResponse: Partial<ExtensionsPutResponse> | undefined | null = {}) : void {
-    if (extensionsPutResponse) {
-        writer.writeStringValue("extensionId", extensionsPutResponse.extensionId);
-    }
+export function serializeExtensionsPutResponse(writer: SerializationWriter, extensionsPutResponse: Partial<ExtensionsPutResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensionsPutResponse || isSerializingDerivedType) { return; }
+    writer.writeStringValue("extensionId", extensionsPutResponse.extensionId);
 }
 /**
  * Uri template for the request builder.

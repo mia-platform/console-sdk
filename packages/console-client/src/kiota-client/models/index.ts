@@ -56,10 +56,6 @@ export interface CatalogCrd_resources extends Parsable {
 }
 export interface CatalogCrd_resources_controlledFields extends AdditionalDataHolder, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The jsonPath property
      */
     jsonPath?: string | null;
@@ -71,25 +67,13 @@ export interface CatalogCrd_resources_controlledFields extends AdditionalDataHol
 export type CatalogCrd_resources_validation = CatalogCrd_resources_validationMember1 | CatalogCrd_resources_validationMember2;
 export interface CatalogCrd_resources_validationMember1 extends AdditionalDataHolder, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The jsonSchema property
      */
     jsonSchema?: CatalogCrd_resources_validationMember1_jsonSchema | null;
 }
 export interface CatalogCrd_resources_validationMember1_jsonSchema extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
 }
 export interface CatalogCrd_resources_validationMember2 extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The validationWebhook property
      */
@@ -97,19 +81,11 @@ export interface CatalogCrd_resources_validationMember2 extends AdditionalDataHo
 }
 export interface CatalogCrd_resources_validationMember2_validationWebhook extends AdditionalDataHolder, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The urls property
      */
     urls?: CatalogCrd_resources_validationMember2_validationWebhook_urls | null;
 }
 export interface CatalogCrd_resources_validationMember2_validationWebhook_urls extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The schema property
      */
@@ -137,7 +113,7 @@ export interface CatalogItem extends Parsable {
      */
     documentation?: CatalogItem_documentation | null;
     /**
-     * The _id property
+     * The id property
      */
     id?: string | null;
     /**
@@ -217,10 +193,6 @@ export interface CatalogItem_category extends Parsable {
 }
 export interface CatalogItem_documentation extends AdditionalDataHolder, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The type property
      */
     type?: CatalogItem_documentation_type | null;
@@ -232,16 +204,8 @@ export interface CatalogItem_documentation extends AdditionalDataHolder, Parsabl
 export type CatalogItem_documentation_type = (typeof CatalogItem_documentation_typeObject)[keyof typeof CatalogItem_documentation_typeObject];
 export type CatalogItem_lifecycleStatus = (typeof CatalogItem_lifecycleStatusObject)[keyof typeof CatalogItem_lifecycleStatusObject];
 export interface CatalogItem_resources extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
 }
 export interface CatalogItem_version extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * Semantic version
      */
@@ -256,10 +220,6 @@ export interface CatalogItem_version extends AdditionalDataHolder, Parsable {
     security?: boolean | null;
 }
 export interface CatalogItem_visibility extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * If true, the item will be accessible to all companies
      */
@@ -345,10 +305,6 @@ export interface CatalogItemManifest extends Parsable {
 }
 export interface CatalogItemManifest_documentation extends AdditionalDataHolder, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The type property
      */
     type?: CatalogItemManifest_documentation_type | null;
@@ -360,16 +316,8 @@ export interface CatalogItemManifest_documentation extends AdditionalDataHolder,
 export type CatalogItemManifest_documentation_type = (typeof CatalogItemManifest_documentation_typeObject)[keyof typeof CatalogItemManifest_documentation_typeObject];
 export type CatalogItemManifest_lifecycleStatus = (typeof CatalogItemManifest_lifecycleStatusObject)[keyof typeof CatalogItemManifest_lifecycleStatusObject];
 export interface CatalogItemManifest_resources extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
 }
 export interface CatalogItemManifest_version extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The name property
      */
@@ -384,10 +332,6 @@ export interface CatalogItemManifest_version extends AdditionalDataHolder, Parsa
     security?: boolean | null;
 }
 export interface CatalogItemManifest_visibility extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The allTenants property
      */
@@ -443,10 +387,6 @@ export type CatalogRelease_lifecycleStatus = (typeof CatalogRelease_lifecycleSta
 export type CatalogRelease_version = (typeof CatalogRelease_versionObject)[keyof typeof CatalogRelease_versionObject];
 export interface CatalogRelease_visibility extends AdditionalDataHolder, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The allTenants property
      */
     allTenants?: boolean | null;
@@ -473,7 +413,7 @@ export interface CatalogVersionedItem extends Parsable {
      */
     documentation?: CatalogVersionedItem_documentation | null;
     /**
-     * The _id property
+     * The id property
      */
     id?: string | null;
     /**
@@ -553,10 +493,6 @@ export interface CatalogVersionedItem_category extends Parsable {
 }
 export interface CatalogVersionedItem_documentation extends AdditionalDataHolder, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The type property
      */
     type?: CatalogVersionedItem_documentation_type | null;
@@ -568,16 +504,8 @@ export interface CatalogVersionedItem_documentation extends AdditionalDataHolder
 export type CatalogVersionedItem_documentation_type = (typeof CatalogVersionedItem_documentation_typeObject)[keyof typeof CatalogVersionedItem_documentation_typeObject];
 export type CatalogVersionedItem_lifecycleStatus = (typeof CatalogVersionedItem_lifecycleStatusObject)[keyof typeof CatalogVersionedItem_lifecycleStatusObject];
 export interface CatalogVersionedItem_resources extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
 }
 export interface CatalogVersionedItem_version extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The name property
      */
@@ -592,10 +520,6 @@ export interface CatalogVersionedItem_version extends AdditionalDataHolder, Pars
     security?: boolean | null;
 }
 export interface CatalogVersionedItem_visibility extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The allTenants property
      */
@@ -877,6 +801,7 @@ export function createHttpErrorFromDiscriminatorValue(parseNode: ParseNode | und
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogCategory The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -888,6 +813,7 @@ export function deserializeIntoCatalogCategory(catalogCategory: Partial<CatalogC
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogCrd The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -902,6 +828,7 @@ export function deserializeIntoCatalogCrd(catalogCrd: Partial<CatalogCrd> | unde
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogCrd_resources The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -915,6 +842,7 @@ export function deserializeIntoCatalogCrd_resources(catalogCrd_resources: Partia
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogCrd_resources_controlledFields The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -926,6 +854,7 @@ export function deserializeIntoCatalogCrd_resources_controlledFields(catalogCrd_
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogCrd_resources_validation The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -937,6 +866,7 @@ export function deserializeIntoCatalogCrd_resources_validation(catalogCrd_resour
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogCrd_resources_validationMember1 The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -947,6 +877,7 @@ export function deserializeIntoCatalogCrd_resources_validationMember1(catalogCrd
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogCrd_resources_validationMember1_jsonSchema The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -956,6 +887,7 @@ export function deserializeIntoCatalogCrd_resources_validationMember1_jsonSchema
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogCrd_resources_validationMember2 The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -966,6 +898,7 @@ export function deserializeIntoCatalogCrd_resources_validationMember2(catalogCrd
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogCrd_resources_validationMember2_validationWebhook The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -976,6 +909,7 @@ export function deserializeIntoCatalogCrd_resources_validationMember2_validation
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogCrd_resources_validationMember2_validationWebhook_urls The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -987,13 +921,14 @@ export function deserializeIntoCatalogCrd_resources_validationMember2_validation
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogItem The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
 export function deserializeIntoCatalogItem(catalogItem: Partial<CatalogItem> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "category": n => { catalogItem.category = n.getObjectValue<CatalogItem_category>(createCatalogItem_categoryFromDiscriminatorValue); },
-        "componentsIds": n => { catalogItem.componentsIds = n.getCollectionOfPrimitiveValues<string>(); },
+        "componentsIds": n => { catalogItem.componentsIds = n.getCollectionOfPrimitiveValues<string>("string"); },
         "description": n => { catalogItem.description = n.getStringValue(); },
         "documentation": n => { catalogItem.documentation = n.getObjectValue<CatalogItem_documentation>(createCatalogItem_documentationFromDiscriminatorValue); },
         "_id": n => { catalogItem.id = n.getStringValue(); },
@@ -1017,6 +952,7 @@ export function deserializeIntoCatalogItem(catalogItem: Partial<CatalogItem> | u
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogItem_category The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -1028,6 +964,7 @@ export function deserializeIntoCatalogItem_category(catalogItem_category: Partia
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogItem_documentation The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -1039,6 +976,7 @@ export function deserializeIntoCatalogItem_documentation(catalogItem_documentati
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogItem_resources The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -1048,6 +986,7 @@ export function deserializeIntoCatalogItem_resources(catalogItem_resources: Part
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogItem_version The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -1060,17 +999,19 @@ export function deserializeIntoCatalogItem_version(catalogItem_version: Partial<
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogItem_visibility The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
 export function deserializeIntoCatalogItem_visibility(catalogItem_visibility: Partial<CatalogItem_visibility> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "allTenants": n => { catalogItem_visibility.allTenants = n.getBooleanValue(); },
-        "public": n => { catalogItem_visibility.public = n.getBooleanValue(); },
+        "allTenants": n => { catalogItem_visibility.allTenants = n.getBooleanValue() ?? false; },
+        "public": n => { catalogItem_visibility.public = n.getBooleanValue() ?? false; },
     }
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogItemManifest The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -1098,6 +1039,7 @@ export function deserializeIntoCatalogItemManifest(catalogItemManifest: Partial<
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogItemManifest_documentation The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -1109,6 +1051,7 @@ export function deserializeIntoCatalogItemManifest_documentation(catalogItemMani
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogItemManifest_resources The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -1118,6 +1061,7 @@ export function deserializeIntoCatalogItemManifest_resources(catalogItemManifest
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogItemManifest_version The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -1130,17 +1074,19 @@ export function deserializeIntoCatalogItemManifest_version(catalogItemManifest_v
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogItemManifest_visibility The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
 export function deserializeIntoCatalogItemManifest_visibility(catalogItemManifest_visibility: Partial<CatalogItemManifest_visibility> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "allTenants": n => { catalogItemManifest_visibility.allTenants = n.getBooleanValue(); },
-        "public": n => { catalogItemManifest_visibility.public = n.getBooleanValue(); },
+        "allTenants": n => { catalogItemManifest_visibility.allTenants = n.getBooleanValue() ?? false; },
+        "public": n => { catalogItemManifest_visibility.public = n.getBooleanValue() ?? false; },
     }
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogRelease The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -1160,24 +1106,26 @@ export function deserializeIntoCatalogRelease(catalogRelease: Partial<CatalogRel
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogRelease_visibility The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
 export function deserializeIntoCatalogRelease_visibility(catalogRelease_visibility: Partial<CatalogRelease_visibility> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "allTenants": n => { catalogRelease_visibility.allTenants = n.getBooleanValue(); },
-        "public": n => { catalogRelease_visibility.public = n.getBooleanValue(); },
+        "allTenants": n => { catalogRelease_visibility.allTenants = n.getBooleanValue() ?? false; },
+        "public": n => { catalogRelease_visibility.public = n.getBooleanValue() ?? false; },
     }
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogVersionedItem The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
 export function deserializeIntoCatalogVersionedItem(catalogVersionedItem: Partial<CatalogVersionedItem> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "category": n => { catalogVersionedItem.category = n.getObjectValue<CatalogVersionedItem_category>(createCatalogVersionedItem_categoryFromDiscriminatorValue); },
-        "componentsIds": n => { catalogVersionedItem.componentsIds = n.getCollectionOfPrimitiveValues<string>(); },
+        "componentsIds": n => { catalogVersionedItem.componentsIds = n.getCollectionOfPrimitiveValues<string>("string"); },
         "description": n => { catalogVersionedItem.description = n.getStringValue(); },
         "documentation": n => { catalogVersionedItem.documentation = n.getObjectValue<CatalogVersionedItem_documentation>(createCatalogVersionedItem_documentationFromDiscriminatorValue); },
         "_id": n => { catalogVersionedItem.id = n.getStringValue(); },
@@ -1201,6 +1149,7 @@ export function deserializeIntoCatalogVersionedItem(catalogVersionedItem: Partia
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogVersionedItem_category The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -1212,6 +1161,7 @@ export function deserializeIntoCatalogVersionedItem_category(catalogVersionedIte
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogVersionedItem_documentation The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -1223,6 +1173,7 @@ export function deserializeIntoCatalogVersionedItem_documentation(catalogVersion
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogVersionedItem_resources The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -1232,6 +1183,7 @@ export function deserializeIntoCatalogVersionedItem_resources(catalogVersionedIt
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogVersionedItem_version The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -1244,17 +1196,19 @@ export function deserializeIntoCatalogVersionedItem_version(catalogVersionedItem
 }
 /**
  * The deserialization information for the current model
+ * @param CatalogVersionedItem_visibility The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
 export function deserializeIntoCatalogVersionedItem_visibility(catalogVersionedItem_visibility: Partial<CatalogVersionedItem_visibility> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "allTenants": n => { catalogVersionedItem_visibility.allTenants = n.getBooleanValue(); },
-        "public": n => { catalogVersionedItem_visibility.public = n.getBooleanValue(); },
+        "allTenants": n => { catalogVersionedItem_visibility.allTenants = n.getBooleanValue() ?? false; },
+        "public": n => { catalogVersionedItem_visibility.public = n.getBooleanValue() ?? false; },
     }
 }
 /**
  * The deserialization information for the current model
+ * @param HttpError The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -1267,10 +1221,6 @@ export function deserializeIntoHttpError(httpError: Partial<HttpError> | undefin
     }
 }
 export interface HttpError extends AdditionalDataHolder, ApiError, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The code property
      */
@@ -1290,412 +1240,443 @@ export interface HttpError extends AdditionalDataHolder, ApiError, Parsable {
 }
 /**
  * Serializes information the current object
+ * @param CatalogCategory The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogCategory(writer: SerializationWriter, catalogCategory: Partial<CatalogCategory> | undefined | null = {}) : void {
-    if (catalogCategory) {
-        writer.writeStringValue("categoryId", catalogCategory.categoryId);
-        writer.writeStringValue("label", catalogCategory.label);
-    }
+export function serializeCatalogCategory(writer: SerializationWriter, catalogCategory: Partial<CatalogCategory> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogCategory || isSerializingDerivedType) { return; }
+    writer.writeStringValue("categoryId", catalogCategory.categoryId);
+    writer.writeStringValue("label", catalogCategory.label);
 }
 /**
  * Serializes information the current object
+ * @param CatalogCrd The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogCrd(writer: SerializationWriter, catalogCrd: Partial<CatalogCrd> | undefined | null = {}) : void {
-    if (catalogCrd) {
-        writer.writeStringValue("description", catalogCrd.description);
-        writer.writeStringValue("itemId", catalogCrd.itemId);
-        writer.writeStringValue("name", catalogCrd.name);
-        writer.writeObjectValue<CatalogCrd_resources>("resources", catalogCrd.resources, serializeCatalogCrd_resources);
-        writer.writeStringValue("tenantId", catalogCrd.tenantId);
-    }
+export function serializeCatalogCrd(writer: SerializationWriter, catalogCrd: Partial<CatalogCrd> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogCrd || isSerializingDerivedType) { return; }
+    writer.writeStringValue("description", catalogCrd.description);
+    writer.writeStringValue("itemId", catalogCrd.itemId);
+    writer.writeStringValue("name", catalogCrd.name);
+    writer.writeObjectValue<CatalogCrd_resources>("resources", catalogCrd.resources, serializeCatalogCrd_resources);
+    writer.writeStringValue("tenantId", catalogCrd.tenantId);
 }
 /**
  * Serializes information the current object
+ * @param CatalogCrd_resources The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogCrd_resources(writer: SerializationWriter, catalogCrd_resources: Partial<CatalogCrd_resources> | undefined | null = {}) : void {
-    if (catalogCrd_resources) {
-        writer.writeCollectionOfObjectValues<CatalogCrd_resources_controlledFields>("controlledFields", catalogCrd_resources.controlledFields, serializeCatalogCrd_resources_controlledFields);
-        writer.writeBooleanValue("isVersioningSupported", catalogCrd_resources.isVersioningSupported);
-        writer.writeStringValue("name", catalogCrd_resources.name);
-        writer.writeObjectValue<CatalogCrd_resources_validationMember1 | CatalogCrd_resources_validationMember2>("validation", catalogCrd_resources.validation, serializeCatalogCrd_resources_validation);
-    }
+export function serializeCatalogCrd_resources(writer: SerializationWriter, catalogCrd_resources: Partial<CatalogCrd_resources> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogCrd_resources || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfObjectValues<CatalogCrd_resources_controlledFields>("controlledFields", catalogCrd_resources.controlledFields, serializeCatalogCrd_resources_controlledFields);
+    writer.writeBooleanValue("isVersioningSupported", catalogCrd_resources.isVersioningSupported);
+    writer.writeStringValue("name", catalogCrd_resources.name);
+    writer.writeObjectValue<CatalogCrd_resources_validationMember1 | CatalogCrd_resources_validationMember2>("validation", catalogCrd_resources.validation, serializeCatalogCrd_resources_validation);
 }
 /**
  * Serializes information the current object
+ * @param CatalogCrd_resources_controlledFields The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogCrd_resources_controlledFields(writer: SerializationWriter, catalogCrd_resources_controlledFields: Partial<CatalogCrd_resources_controlledFields> | undefined | null = {}) : void {
-    if (catalogCrd_resources_controlledFields) {
-        writer.writeStringValue("jsonPath", catalogCrd_resources_controlledFields.jsonPath);
-        writer.writeStringValue("key", catalogCrd_resources_controlledFields.key);
-        writer.writeAdditionalData(catalogCrd_resources_controlledFields.additionalData);
-    }
+export function serializeCatalogCrd_resources_controlledFields(writer: SerializationWriter, catalogCrd_resources_controlledFields: Partial<CatalogCrd_resources_controlledFields> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogCrd_resources_controlledFields || isSerializingDerivedType) { return; }
+    writer.writeStringValue("jsonPath", catalogCrd_resources_controlledFields.jsonPath);
+    writer.writeStringValue("key", catalogCrd_resources_controlledFields.key);
+    writer.writeAdditionalData(catalogCrd_resources_controlledFields.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param CatalogCrd_resources_validation The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogCrd_resources_validation(writer: SerializationWriter, catalogCrd_resources_validation: Partial<CatalogCrd_resources_validationMember1 | CatalogCrd_resources_validationMember2> | undefined | null = {}) : void {
+export function serializeCatalogCrd_resources_validation(writer: SerializationWriter, catalogCrd_resources_validation: Partial<CatalogCrd_resources_validationMember1 | CatalogCrd_resources_validationMember2> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     serializeCatalogCrd_resources_validationMember1(writer, catalogCrd_resources_validation as CatalogCrd_resources_validationMember1);
     serializeCatalogCrd_resources_validationMember2(writer, catalogCrd_resources_validation as CatalogCrd_resources_validationMember2);
 }
 /**
  * Serializes information the current object
+ * @param CatalogCrd_resources_validationMember1 The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogCrd_resources_validationMember1(writer: SerializationWriter, catalogCrd_resources_validationMember1: Partial<CatalogCrd_resources_validationMember1> | undefined | null = {}) : void {
-    if (catalogCrd_resources_validationMember1) {
-        writer.writeObjectValue<CatalogCrd_resources_validationMember1_jsonSchema>("jsonSchema", catalogCrd_resources_validationMember1.jsonSchema, serializeCatalogCrd_resources_validationMember1_jsonSchema);
-        writer.writeAdditionalData(catalogCrd_resources_validationMember1.additionalData);
-    }
+export function serializeCatalogCrd_resources_validationMember1(writer: SerializationWriter, catalogCrd_resources_validationMember1: Partial<CatalogCrd_resources_validationMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogCrd_resources_validationMember1 || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<CatalogCrd_resources_validationMember1_jsonSchema>("jsonSchema", catalogCrd_resources_validationMember1.jsonSchema, serializeCatalogCrd_resources_validationMember1_jsonSchema);
+    writer.writeAdditionalData(catalogCrd_resources_validationMember1.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param CatalogCrd_resources_validationMember1_jsonSchema The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogCrd_resources_validationMember1_jsonSchema(writer: SerializationWriter, catalogCrd_resources_validationMember1_jsonSchema: Partial<CatalogCrd_resources_validationMember1_jsonSchema> | undefined | null = {}) : void {
-    if (catalogCrd_resources_validationMember1_jsonSchema) {
-        writer.writeAdditionalData(catalogCrd_resources_validationMember1_jsonSchema.additionalData);
-    }
+export function serializeCatalogCrd_resources_validationMember1_jsonSchema(writer: SerializationWriter, catalogCrd_resources_validationMember1_jsonSchema: Partial<CatalogCrd_resources_validationMember1_jsonSchema> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogCrd_resources_validationMember1_jsonSchema || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(catalogCrd_resources_validationMember1_jsonSchema.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param CatalogCrd_resources_validationMember2 The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogCrd_resources_validationMember2(writer: SerializationWriter, catalogCrd_resources_validationMember2: Partial<CatalogCrd_resources_validationMember2> | undefined | null = {}) : void {
-    if (catalogCrd_resources_validationMember2) {
-        writer.writeObjectValue<CatalogCrd_resources_validationMember2_validationWebhook>("validationWebhook", catalogCrd_resources_validationMember2.validationWebhook, serializeCatalogCrd_resources_validationMember2_validationWebhook);
-        writer.writeAdditionalData(catalogCrd_resources_validationMember2.additionalData);
-    }
+export function serializeCatalogCrd_resources_validationMember2(writer: SerializationWriter, catalogCrd_resources_validationMember2: Partial<CatalogCrd_resources_validationMember2> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogCrd_resources_validationMember2 || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<CatalogCrd_resources_validationMember2_validationWebhook>("validationWebhook", catalogCrd_resources_validationMember2.validationWebhook, serializeCatalogCrd_resources_validationMember2_validationWebhook);
+    writer.writeAdditionalData(catalogCrd_resources_validationMember2.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param CatalogCrd_resources_validationMember2_validationWebhook The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogCrd_resources_validationMember2_validationWebhook(writer: SerializationWriter, catalogCrd_resources_validationMember2_validationWebhook: Partial<CatalogCrd_resources_validationMember2_validationWebhook> | undefined | null = {}) : void {
-    if (catalogCrd_resources_validationMember2_validationWebhook) {
-        writer.writeObjectValue<CatalogCrd_resources_validationMember2_validationWebhook_urls>("urls", catalogCrd_resources_validationMember2_validationWebhook.urls, serializeCatalogCrd_resources_validationMember2_validationWebhook_urls);
-        writer.writeAdditionalData(catalogCrd_resources_validationMember2_validationWebhook.additionalData);
-    }
+export function serializeCatalogCrd_resources_validationMember2_validationWebhook(writer: SerializationWriter, catalogCrd_resources_validationMember2_validationWebhook: Partial<CatalogCrd_resources_validationMember2_validationWebhook> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogCrd_resources_validationMember2_validationWebhook || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<CatalogCrd_resources_validationMember2_validationWebhook_urls>("urls", catalogCrd_resources_validationMember2_validationWebhook.urls, serializeCatalogCrd_resources_validationMember2_validationWebhook_urls);
+    writer.writeAdditionalData(catalogCrd_resources_validationMember2_validationWebhook.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param CatalogCrd_resources_validationMember2_validationWebhook_urls The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogCrd_resources_validationMember2_validationWebhook_urls(writer: SerializationWriter, catalogCrd_resources_validationMember2_validationWebhook_urls: Partial<CatalogCrd_resources_validationMember2_validationWebhook_urls> | undefined | null = {}) : void {
-    if (catalogCrd_resources_validationMember2_validationWebhook_urls) {
-        writer.writeStringValue("schema", catalogCrd_resources_validationMember2_validationWebhook_urls.schema);
-        writer.writeStringValue("validation", catalogCrd_resources_validationMember2_validationWebhook_urls.validation);
-        writer.writeAdditionalData(catalogCrd_resources_validationMember2_validationWebhook_urls.additionalData);
-    }
+export function serializeCatalogCrd_resources_validationMember2_validationWebhook_urls(writer: SerializationWriter, catalogCrd_resources_validationMember2_validationWebhook_urls: Partial<CatalogCrd_resources_validationMember2_validationWebhook_urls> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogCrd_resources_validationMember2_validationWebhook_urls || isSerializingDerivedType) { return; }
+    writer.writeStringValue("schema", catalogCrd_resources_validationMember2_validationWebhook_urls.schema);
+    writer.writeStringValue("validation", catalogCrd_resources_validationMember2_validationWebhook_urls.validation);
+    writer.writeAdditionalData(catalogCrd_resources_validationMember2_validationWebhook_urls.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param CatalogItem The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogItem(writer: SerializationWriter, catalogItem: Partial<CatalogItem> | undefined | null = {}) : void {
-    if (catalogItem) {
-        writer.writeObjectValue<CatalogItem_category>("category", catalogItem.category, serializeCatalogItem_category);
-        writer.writeCollectionOfPrimitiveValues<string>("componentsIds", catalogItem.componentsIds);
-        writer.writeStringValue("description", catalogItem.description);
-        writer.writeObjectValue<CatalogItem_documentation>("documentation", catalogItem.documentation, serializeCatalogItem_documentation);
-        writer.writeStringValue("_id", catalogItem.id);
-        writer.writeStringValue("imageUrl", catalogItem.imageUrl);
-        writer.writeBooleanValue("isLatest", catalogItem.isLatest);
-        writer.writeStringValue("itemId", catalogItem.itemId);
-        writer.writeEnumValue<CatalogItem_lifecycleStatus>("lifecycleStatus", catalogItem.lifecycleStatus);
-        writer.writeStringValue("name", catalogItem.name);
-        writer.writeStringValue("providerId", catalogItem.providerId);
-        writer.writeBooleanValue("publishOnMiaDocumentation", catalogItem.publishOnMiaDocumentation);
-        writer.writeDateValue("releaseDate", catalogItem.releaseDate);
-        writer.writeStringValue("repositoryUrl", catalogItem.repositoryUrl);
-        writer.writeObjectValue<CatalogItem_resources>("resources", catalogItem.resources, serializeCatalogItem_resources);
-        writer.writeStringValue("supportedBy", catalogItem.supportedBy);
-        writer.writeStringValue("supportedByImageUrl", catalogItem.supportedByImageUrl);
-        writer.writeStringValue("tenantId", catalogItem.tenantId);
-        writer.writeStringValue("type", catalogItem.type);
-        writer.writeObjectValue<CatalogItem_version>("version", catalogItem.version, serializeCatalogItem_version);
-        writer.writeObjectValue<CatalogItem_visibility>("visibility", catalogItem.visibility, serializeCatalogItem_visibility);
-    }
+export function serializeCatalogItem(writer: SerializationWriter, catalogItem: Partial<CatalogItem> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogItem || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<CatalogItem_category>("category", catalogItem.category, serializeCatalogItem_category);
+    writer.writeCollectionOfPrimitiveValues<string>("componentsIds", catalogItem.componentsIds);
+    writer.writeStringValue("description", catalogItem.description);
+    writer.writeObjectValue<CatalogItem_documentation>("documentation", catalogItem.documentation, serializeCatalogItem_documentation);
+    writer.writeStringValue("_id", catalogItem.id);
+    writer.writeStringValue("imageUrl", catalogItem.imageUrl);
+    writer.writeBooleanValue("isLatest", catalogItem.isLatest);
+    writer.writeStringValue("itemId", catalogItem.itemId);
+    writer.writeEnumValue<CatalogItem_lifecycleStatus>("lifecycleStatus", catalogItem.lifecycleStatus);
+    writer.writeStringValue("name", catalogItem.name);
+    writer.writeStringValue("providerId", catalogItem.providerId);
+    writer.writeBooleanValue("publishOnMiaDocumentation", catalogItem.publishOnMiaDocumentation);
+    writer.writeDateValue("releaseDate", catalogItem.releaseDate);
+    writer.writeStringValue("repositoryUrl", catalogItem.repositoryUrl);
+    writer.writeObjectValue<CatalogItem_resources>("resources", catalogItem.resources, serializeCatalogItem_resources);
+    writer.writeStringValue("supportedBy", catalogItem.supportedBy);
+    writer.writeStringValue("supportedByImageUrl", catalogItem.supportedByImageUrl);
+    writer.writeStringValue("tenantId", catalogItem.tenantId);
+    writer.writeStringValue("type", catalogItem.type);
+    writer.writeObjectValue<CatalogItem_version>("version", catalogItem.version, serializeCatalogItem_version);
+    writer.writeObjectValue<CatalogItem_visibility>("visibility", catalogItem.visibility, serializeCatalogItem_visibility);
 }
 /**
  * Serializes information the current object
+ * @param CatalogItem_category The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogItem_category(writer: SerializationWriter, catalogItem_category: Partial<CatalogItem_category> | undefined | null = {}) : void {
-    if (catalogItem_category) {
-        writer.writeStringValue("id", catalogItem_category.id);
-        writer.writeStringValue("label", catalogItem_category.label);
-    }
+export function serializeCatalogItem_category(writer: SerializationWriter, catalogItem_category: Partial<CatalogItem_category> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogItem_category || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", catalogItem_category.id);
+    writer.writeStringValue("label", catalogItem_category.label);
 }
 /**
  * Serializes information the current object
+ * @param CatalogItem_documentation The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogItem_documentation(writer: SerializationWriter, catalogItem_documentation: Partial<CatalogItem_documentation> | undefined | null = {}) : void {
-    if (catalogItem_documentation) {
-        writer.writeEnumValue<CatalogItem_documentation_type>("type", catalogItem_documentation.type);
-        writer.writeStringValue("url", catalogItem_documentation.url);
-        writer.writeAdditionalData(catalogItem_documentation.additionalData);
-    }
+export function serializeCatalogItem_documentation(writer: SerializationWriter, catalogItem_documentation: Partial<CatalogItem_documentation> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogItem_documentation || isSerializingDerivedType) { return; }
+    writer.writeEnumValue<CatalogItem_documentation_type>("type", catalogItem_documentation.type);
+    writer.writeStringValue("url", catalogItem_documentation.url);
+    writer.writeAdditionalData(catalogItem_documentation.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param CatalogItem_resources The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogItem_resources(writer: SerializationWriter, catalogItem_resources: Partial<CatalogItem_resources> | undefined | null = {}) : void {
-    if (catalogItem_resources) {
-        writer.writeAdditionalData(catalogItem_resources.additionalData);
-    }
+export function serializeCatalogItem_resources(writer: SerializationWriter, catalogItem_resources: Partial<CatalogItem_resources> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogItem_resources || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(catalogItem_resources.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param CatalogItem_version The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogItem_version(writer: SerializationWriter, catalogItem_version: Partial<CatalogItem_version> | undefined | null = {}) : void {
-    if (catalogItem_version) {
-        writer.writeStringValue("name", catalogItem_version.name);
-        writer.writeStringValue("releaseNote", catalogItem_version.releaseNote);
-        writer.writeBooleanValue("security", catalogItem_version.security);
-        writer.writeAdditionalData(catalogItem_version.additionalData);
-    }
+export function serializeCatalogItem_version(writer: SerializationWriter, catalogItem_version: Partial<CatalogItem_version> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogItem_version || isSerializingDerivedType) { return; }
+    writer.writeStringValue("name", catalogItem_version.name);
+    writer.writeStringValue("releaseNote", catalogItem_version.releaseNote);
+    writer.writeBooleanValue("security", catalogItem_version.security);
+    writer.writeAdditionalData(catalogItem_version.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param CatalogItem_visibility The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogItem_visibility(writer: SerializationWriter, catalogItem_visibility: Partial<CatalogItem_visibility> | undefined | null = {}) : void {
-    if (catalogItem_visibility) {
-        writer.writeBooleanValue("allTenants", catalogItem_visibility.allTenants);
-        writer.writeBooleanValue("public", catalogItem_visibility.public);
-        writer.writeAdditionalData(catalogItem_visibility.additionalData);
-    }
+export function serializeCatalogItem_visibility(writer: SerializationWriter, catalogItem_visibility: Partial<CatalogItem_visibility> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogItem_visibility || isSerializingDerivedType) { return; }
+    writer.writeBooleanValue("allTenants", catalogItem_visibility.allTenants ?? false);
+    writer.writeBooleanValue("public", catalogItem_visibility.public ?? false);
+    writer.writeAdditionalData(catalogItem_visibility.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param CatalogItemManifest The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogItemManifest(writer: SerializationWriter, catalogItemManifest: Partial<CatalogItemManifest> | undefined | null = {}) : void {
-    if (catalogItemManifest) {
-        writer.writeStringValue("categoryId", catalogItemManifest.categoryId);
-        writer.writeStringValue("description", catalogItemManifest.description);
-        writer.writeObjectValue<CatalogItemManifest_documentation>("documentation", catalogItemManifest.documentation, serializeCatalogItemManifest_documentation);
-        writer.writeStringValue("imageUrl", catalogItemManifest.imageUrl);
-        writer.writeStringValue("itemId", catalogItemManifest.itemId);
-        writer.writeEnumValue<CatalogItemManifest_lifecycleStatus>("lifecycleStatus", catalogItemManifest.lifecycleStatus);
-        writer.writeStringValue("name", catalogItemManifest.name);
-        writer.writeStringValue("providerId", catalogItemManifest.providerId);
-        writer.writeBooleanValue("publishOnMiaDocumentation", catalogItemManifest.publishOnMiaDocumentation);
-        writer.writeDateValue("releaseDate", catalogItemManifest.releaseDate);
-        writer.writeStringValue("repositoryUrl", catalogItemManifest.repositoryUrl);
-        writer.writeObjectValue<CatalogItemManifest_resources>("resources", catalogItemManifest.resources, serializeCatalogItemManifest_resources);
-        writer.writeStringValue("supportedBy", catalogItemManifest.supportedBy);
-        writer.writeStringValue("supportedByImageUrl", catalogItemManifest.supportedByImageUrl);
-        writer.writeStringValue("tenantId", catalogItemManifest.tenantId);
-        writer.writeStringValue("type", catalogItemManifest.type);
-        writer.writeObjectValue<CatalogItemManifest_version>("version", catalogItemManifest.version, serializeCatalogItemManifest_version);
-        writer.writeObjectValue<CatalogItemManifest_visibility>("visibility", catalogItemManifest.visibility, serializeCatalogItemManifest_visibility);
-    }
+export function serializeCatalogItemManifest(writer: SerializationWriter, catalogItemManifest: Partial<CatalogItemManifest> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogItemManifest || isSerializingDerivedType) { return; }
+    writer.writeStringValue("categoryId", catalogItemManifest.categoryId);
+    writer.writeStringValue("description", catalogItemManifest.description);
+    writer.writeObjectValue<CatalogItemManifest_documentation>("documentation", catalogItemManifest.documentation, serializeCatalogItemManifest_documentation);
+    writer.writeStringValue("imageUrl", catalogItemManifest.imageUrl);
+    writer.writeStringValue("itemId", catalogItemManifest.itemId);
+    writer.writeEnumValue<CatalogItemManifest_lifecycleStatus>("lifecycleStatus", catalogItemManifest.lifecycleStatus);
+    writer.writeStringValue("name", catalogItemManifest.name);
+    writer.writeStringValue("providerId", catalogItemManifest.providerId);
+    writer.writeBooleanValue("publishOnMiaDocumentation", catalogItemManifest.publishOnMiaDocumentation);
+    writer.writeDateValue("releaseDate", catalogItemManifest.releaseDate);
+    writer.writeStringValue("repositoryUrl", catalogItemManifest.repositoryUrl);
+    writer.writeObjectValue<CatalogItemManifest_resources>("resources", catalogItemManifest.resources, serializeCatalogItemManifest_resources);
+    writer.writeStringValue("supportedBy", catalogItemManifest.supportedBy);
+    writer.writeStringValue("supportedByImageUrl", catalogItemManifest.supportedByImageUrl);
+    writer.writeStringValue("tenantId", catalogItemManifest.tenantId);
+    writer.writeStringValue("type", catalogItemManifest.type);
+    writer.writeObjectValue<CatalogItemManifest_version>("version", catalogItemManifest.version, serializeCatalogItemManifest_version);
+    writer.writeObjectValue<CatalogItemManifest_visibility>("visibility", catalogItemManifest.visibility, serializeCatalogItemManifest_visibility);
 }
 /**
  * Serializes information the current object
+ * @param CatalogItemManifest_documentation The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogItemManifest_documentation(writer: SerializationWriter, catalogItemManifest_documentation: Partial<CatalogItemManifest_documentation> | undefined | null = {}) : void {
-    if (catalogItemManifest_documentation) {
-        writer.writeEnumValue<CatalogItemManifest_documentation_type>("type", catalogItemManifest_documentation.type);
-        writer.writeStringValue("url", catalogItemManifest_documentation.url);
-        writer.writeAdditionalData(catalogItemManifest_documentation.additionalData);
-    }
+export function serializeCatalogItemManifest_documentation(writer: SerializationWriter, catalogItemManifest_documentation: Partial<CatalogItemManifest_documentation> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogItemManifest_documentation || isSerializingDerivedType) { return; }
+    writer.writeEnumValue<CatalogItemManifest_documentation_type>("type", catalogItemManifest_documentation.type);
+    writer.writeStringValue("url", catalogItemManifest_documentation.url);
+    writer.writeAdditionalData(catalogItemManifest_documentation.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param CatalogItemManifest_resources The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogItemManifest_resources(writer: SerializationWriter, catalogItemManifest_resources: Partial<CatalogItemManifest_resources> | undefined | null = {}) : void {
-    if (catalogItemManifest_resources) {
-        writer.writeAdditionalData(catalogItemManifest_resources.additionalData);
-    }
+export function serializeCatalogItemManifest_resources(writer: SerializationWriter, catalogItemManifest_resources: Partial<CatalogItemManifest_resources> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogItemManifest_resources || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(catalogItemManifest_resources.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param CatalogItemManifest_version The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogItemManifest_version(writer: SerializationWriter, catalogItemManifest_version: Partial<CatalogItemManifest_version> | undefined | null = {}) : void {
-    if (catalogItemManifest_version) {
-        writer.writeStringValue("name", catalogItemManifest_version.name);
-        writer.writeStringValue("releaseNote", catalogItemManifest_version.releaseNote);
-        writer.writeBooleanValue("security", catalogItemManifest_version.security);
-        writer.writeAdditionalData(catalogItemManifest_version.additionalData);
-    }
+export function serializeCatalogItemManifest_version(writer: SerializationWriter, catalogItemManifest_version: Partial<CatalogItemManifest_version> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogItemManifest_version || isSerializingDerivedType) { return; }
+    writer.writeStringValue("name", catalogItemManifest_version.name);
+    writer.writeStringValue("releaseNote", catalogItemManifest_version.releaseNote);
+    writer.writeBooleanValue("security", catalogItemManifest_version.security);
+    writer.writeAdditionalData(catalogItemManifest_version.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param CatalogItemManifest_visibility The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogItemManifest_visibility(writer: SerializationWriter, catalogItemManifest_visibility: Partial<CatalogItemManifest_visibility> | undefined | null = {}) : void {
-    if (catalogItemManifest_visibility) {
-        writer.writeBooleanValue("allTenants", catalogItemManifest_visibility.allTenants);
-        writer.writeBooleanValue("public", catalogItemManifest_visibility.public);
-        writer.writeAdditionalData(catalogItemManifest_visibility.additionalData);
-    }
+export function serializeCatalogItemManifest_visibility(writer: SerializationWriter, catalogItemManifest_visibility: Partial<CatalogItemManifest_visibility> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogItemManifest_visibility || isSerializingDerivedType) { return; }
+    writer.writeBooleanValue("allTenants", catalogItemManifest_visibility.allTenants ?? false);
+    writer.writeBooleanValue("public", catalogItemManifest_visibility.public ?? false);
+    writer.writeAdditionalData(catalogItemManifest_visibility.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param CatalogRelease The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogRelease(writer: SerializationWriter, catalogRelease: Partial<CatalogRelease> | undefined | null = {}) : void {
-    if (catalogRelease) {
-        writer.writeStringValue("description", catalogRelease.description);
-        writer.writeBooleanValue("isLatest", catalogRelease.isLatest);
-        writer.writeEnumValue<CatalogRelease_lifecycleStatus>("lifecycleStatus", catalogRelease.lifecycleStatus);
-        writer.writeStringValue("name", catalogRelease.name);
-        writer.writeStringValue("reference", catalogRelease.reference);
-        writer.writeDateValue("releaseDate", catalogRelease.releaseDate);
-        writer.writeStringValue("releaseNote", catalogRelease.releaseNote);
-        writer.writeBooleanValue("security", catalogRelease.security);
-        writer.writeEnumValue<CatalogRelease_version>("version", catalogRelease.version);
-        writer.writeObjectValue<CatalogRelease_visibility>("visibility", catalogRelease.visibility, serializeCatalogRelease_visibility);
-    }
+export function serializeCatalogRelease(writer: SerializationWriter, catalogRelease: Partial<CatalogRelease> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogRelease || isSerializingDerivedType) { return; }
+    writer.writeStringValue("description", catalogRelease.description);
+    writer.writeBooleanValue("isLatest", catalogRelease.isLatest);
+    writer.writeEnumValue<CatalogRelease_lifecycleStatus>("lifecycleStatus", catalogRelease.lifecycleStatus);
+    writer.writeStringValue("name", catalogRelease.name);
+    writer.writeStringValue("reference", catalogRelease.reference);
+    writer.writeDateValue("releaseDate", catalogRelease.releaseDate);
+    writer.writeStringValue("releaseNote", catalogRelease.releaseNote);
+    writer.writeBooleanValue("security", catalogRelease.security);
+    writer.writeEnumValue<CatalogRelease_version>("version", catalogRelease.version);
+    writer.writeObjectValue<CatalogRelease_visibility>("visibility", catalogRelease.visibility, serializeCatalogRelease_visibility);
 }
 /**
  * Serializes information the current object
+ * @param CatalogRelease_visibility The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogRelease_visibility(writer: SerializationWriter, catalogRelease_visibility: Partial<CatalogRelease_visibility> | undefined | null = {}) : void {
-    if (catalogRelease_visibility) {
-        writer.writeBooleanValue("allTenants", catalogRelease_visibility.allTenants);
-        writer.writeBooleanValue("public", catalogRelease_visibility.public);
-        writer.writeAdditionalData(catalogRelease_visibility.additionalData);
-    }
+export function serializeCatalogRelease_visibility(writer: SerializationWriter, catalogRelease_visibility: Partial<CatalogRelease_visibility> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogRelease_visibility || isSerializingDerivedType) { return; }
+    writer.writeBooleanValue("allTenants", catalogRelease_visibility.allTenants ?? false);
+    writer.writeBooleanValue("public", catalogRelease_visibility.public ?? false);
+    writer.writeAdditionalData(catalogRelease_visibility.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param CatalogVersionedItem The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogVersionedItem(writer: SerializationWriter, catalogVersionedItem: Partial<CatalogVersionedItem> | undefined | null = {}) : void {
-    if (catalogVersionedItem) {
-        writer.writeObjectValue<CatalogVersionedItem_category>("category", catalogVersionedItem.category, serializeCatalogVersionedItem_category);
-        writer.writeCollectionOfPrimitiveValues<string>("componentsIds", catalogVersionedItem.componentsIds);
-        writer.writeStringValue("description", catalogVersionedItem.description);
-        writer.writeObjectValue<CatalogVersionedItem_documentation>("documentation", catalogVersionedItem.documentation, serializeCatalogVersionedItem_documentation);
-        writer.writeStringValue("_id", catalogVersionedItem.id);
-        writer.writeStringValue("imageUrl", catalogVersionedItem.imageUrl);
-        writer.writeBooleanValue("isLatest", catalogVersionedItem.isLatest);
-        writer.writeStringValue("itemId", catalogVersionedItem.itemId);
-        writer.writeEnumValue<CatalogVersionedItem_lifecycleStatus>("lifecycleStatus", catalogVersionedItem.lifecycleStatus);
-        writer.writeStringValue("name", catalogVersionedItem.name);
-        writer.writeStringValue("providerId", catalogVersionedItem.providerId);
-        writer.writeBooleanValue("publishOnMiaDocumentation", catalogVersionedItem.publishOnMiaDocumentation);
-        writer.writeDateValue("releaseDate", catalogVersionedItem.releaseDate);
-        writer.writeStringValue("repositoryUrl", catalogVersionedItem.repositoryUrl);
-        writer.writeObjectValue<CatalogVersionedItem_resources>("resources", catalogVersionedItem.resources, serializeCatalogVersionedItem_resources);
-        writer.writeStringValue("supportedBy", catalogVersionedItem.supportedBy);
-        writer.writeStringValue("supportedByImageUrl", catalogVersionedItem.supportedByImageUrl);
-        writer.writeStringValue("tenantId", catalogVersionedItem.tenantId);
-        writer.writeStringValue("type", catalogVersionedItem.type);
-        writer.writeObjectValue<CatalogVersionedItem_version>("version", catalogVersionedItem.version, serializeCatalogVersionedItem_version);
-        writer.writeObjectValue<CatalogVersionedItem_visibility>("visibility", catalogVersionedItem.visibility, serializeCatalogVersionedItem_visibility);
-    }
+export function serializeCatalogVersionedItem(writer: SerializationWriter, catalogVersionedItem: Partial<CatalogVersionedItem> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogVersionedItem || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<CatalogVersionedItem_category>("category", catalogVersionedItem.category, serializeCatalogVersionedItem_category);
+    writer.writeCollectionOfPrimitiveValues<string>("componentsIds", catalogVersionedItem.componentsIds);
+    writer.writeStringValue("description", catalogVersionedItem.description);
+    writer.writeObjectValue<CatalogVersionedItem_documentation>("documentation", catalogVersionedItem.documentation, serializeCatalogVersionedItem_documentation);
+    writer.writeStringValue("_id", catalogVersionedItem.id);
+    writer.writeStringValue("imageUrl", catalogVersionedItem.imageUrl);
+    writer.writeBooleanValue("isLatest", catalogVersionedItem.isLatest);
+    writer.writeStringValue("itemId", catalogVersionedItem.itemId);
+    writer.writeEnumValue<CatalogVersionedItem_lifecycleStatus>("lifecycleStatus", catalogVersionedItem.lifecycleStatus);
+    writer.writeStringValue("name", catalogVersionedItem.name);
+    writer.writeStringValue("providerId", catalogVersionedItem.providerId);
+    writer.writeBooleanValue("publishOnMiaDocumentation", catalogVersionedItem.publishOnMiaDocumentation);
+    writer.writeDateValue("releaseDate", catalogVersionedItem.releaseDate);
+    writer.writeStringValue("repositoryUrl", catalogVersionedItem.repositoryUrl);
+    writer.writeObjectValue<CatalogVersionedItem_resources>("resources", catalogVersionedItem.resources, serializeCatalogVersionedItem_resources);
+    writer.writeStringValue("supportedBy", catalogVersionedItem.supportedBy);
+    writer.writeStringValue("supportedByImageUrl", catalogVersionedItem.supportedByImageUrl);
+    writer.writeStringValue("tenantId", catalogVersionedItem.tenantId);
+    writer.writeStringValue("type", catalogVersionedItem.type);
+    writer.writeObjectValue<CatalogVersionedItem_version>("version", catalogVersionedItem.version, serializeCatalogVersionedItem_version);
+    writer.writeObjectValue<CatalogVersionedItem_visibility>("visibility", catalogVersionedItem.visibility, serializeCatalogVersionedItem_visibility);
 }
 /**
  * Serializes information the current object
+ * @param CatalogVersionedItem_category The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogVersionedItem_category(writer: SerializationWriter, catalogVersionedItem_category: Partial<CatalogVersionedItem_category> | undefined | null = {}) : void {
-    if (catalogVersionedItem_category) {
-        writer.writeStringValue("id", catalogVersionedItem_category.id);
-        writer.writeStringValue("label", catalogVersionedItem_category.label);
-    }
+export function serializeCatalogVersionedItem_category(writer: SerializationWriter, catalogVersionedItem_category: Partial<CatalogVersionedItem_category> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogVersionedItem_category || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", catalogVersionedItem_category.id);
+    writer.writeStringValue("label", catalogVersionedItem_category.label);
 }
 /**
  * Serializes information the current object
+ * @param CatalogVersionedItem_documentation The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogVersionedItem_documentation(writer: SerializationWriter, catalogVersionedItem_documentation: Partial<CatalogVersionedItem_documentation> | undefined | null = {}) : void {
-    if (catalogVersionedItem_documentation) {
-        writer.writeEnumValue<CatalogVersionedItem_documentation_type>("type", catalogVersionedItem_documentation.type);
-        writer.writeStringValue("url", catalogVersionedItem_documentation.url);
-        writer.writeAdditionalData(catalogVersionedItem_documentation.additionalData);
-    }
+export function serializeCatalogVersionedItem_documentation(writer: SerializationWriter, catalogVersionedItem_documentation: Partial<CatalogVersionedItem_documentation> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogVersionedItem_documentation || isSerializingDerivedType) { return; }
+    writer.writeEnumValue<CatalogVersionedItem_documentation_type>("type", catalogVersionedItem_documentation.type);
+    writer.writeStringValue("url", catalogVersionedItem_documentation.url);
+    writer.writeAdditionalData(catalogVersionedItem_documentation.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param CatalogVersionedItem_resources The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogVersionedItem_resources(writer: SerializationWriter, catalogVersionedItem_resources: Partial<CatalogVersionedItem_resources> | undefined | null = {}) : void {
-    if (catalogVersionedItem_resources) {
-        writer.writeAdditionalData(catalogVersionedItem_resources.additionalData);
-    }
+export function serializeCatalogVersionedItem_resources(writer: SerializationWriter, catalogVersionedItem_resources: Partial<CatalogVersionedItem_resources> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogVersionedItem_resources || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(catalogVersionedItem_resources.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param CatalogVersionedItem_version The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogVersionedItem_version(writer: SerializationWriter, catalogVersionedItem_version: Partial<CatalogVersionedItem_version> | undefined | null = {}) : void {
-    if (catalogVersionedItem_version) {
-        writer.writeStringValue("name", catalogVersionedItem_version.name);
-        writer.writeStringValue("releaseNote", catalogVersionedItem_version.releaseNote);
-        writer.writeBooleanValue("security", catalogVersionedItem_version.security);
-        writer.writeAdditionalData(catalogVersionedItem_version.additionalData);
-    }
+export function serializeCatalogVersionedItem_version(writer: SerializationWriter, catalogVersionedItem_version: Partial<CatalogVersionedItem_version> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogVersionedItem_version || isSerializingDerivedType) { return; }
+    writer.writeStringValue("name", catalogVersionedItem_version.name);
+    writer.writeStringValue("releaseNote", catalogVersionedItem_version.releaseNote);
+    writer.writeBooleanValue("security", catalogVersionedItem_version.security);
+    writer.writeAdditionalData(catalogVersionedItem_version.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param CatalogVersionedItem_visibility The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCatalogVersionedItem_visibility(writer: SerializationWriter, catalogVersionedItem_visibility: Partial<CatalogVersionedItem_visibility> | undefined | null = {}) : void {
-    if (catalogVersionedItem_visibility) {
-        writer.writeBooleanValue("allTenants", catalogVersionedItem_visibility.allTenants);
-        writer.writeBooleanValue("public", catalogVersionedItem_visibility.public);
-        writer.writeAdditionalData(catalogVersionedItem_visibility.additionalData);
-    }
+export function serializeCatalogVersionedItem_visibility(writer: SerializationWriter, catalogVersionedItem_visibility: Partial<CatalogVersionedItem_visibility> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!catalogVersionedItem_visibility || isSerializingDerivedType) { return; }
+    writer.writeBooleanValue("allTenants", catalogVersionedItem_visibility.allTenants ?? false);
+    writer.writeBooleanValue("public", catalogVersionedItem_visibility.public ?? false);
+    writer.writeAdditionalData(catalogVersionedItem_visibility.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param HttpError The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeHttpError(writer: SerializationWriter, httpError: Partial<HttpError> | undefined | null = {}) : void {
-    if (httpError) {
-        writer.writeStringValue("code", httpError.code);
-        writer.writeStringValue("error", httpError.errorEscaped);
-        writer.writeStringValue("message", httpError.messageEscaped);
-        writer.writeNumberValue("statusCode", httpError.statusCode);
-        writer.writeAdditionalData(httpError.additionalData);
-    }
+export function serializeHttpError(writer: SerializationWriter, httpError: Partial<HttpError> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!httpError || isSerializingDerivedType) { return; }
+    writer.writeStringValue("code", httpError.code);
+    writer.writeStringValue("error", httpError.errorEscaped);
+    writer.writeStringValue("message", httpError.messageEscaped);
+    writer.writeNumberValue("statusCode", httpError.statusCode);
+    writer.writeAdditionalData(httpError.additionalData);
 }
 export const CatalogItem_documentation_typeObject = {
     ExternalLink: "externalLink",

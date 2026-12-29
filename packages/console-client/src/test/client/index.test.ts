@@ -425,6 +425,15 @@ describe('console-client', () => {
     assert.deepEqual(extensions, mockedExtensions)
   })
 
+  it('forwards query parameters to GET /marketplace', async(t) => {
+    const axiosMock = t.mock.method(axiosWrapper, 'axiosFn', async(_url: string) => Promise.resolve({ status: 200, data: [] }))
+
+    await new ConsoleClient(baseUrl).marketplace.get({ queryParameters: { tenantId: 'some-tenant-id', types: 'plugin' } })
+
+    const [axiosCall] = axiosMock.mock.calls
+    assert.equal(axiosCall.arguments[0], `${baseUrl}/api/marketplace?tenantId=some-tenant-id&types=plugin`)
+  })
+
   it('exposes extensibility fluent APIs correctly', async(t) => {
     const consoleClient = new ConsoleClient(baseUrl)
     const testTenantId = 'some-tenant-id'

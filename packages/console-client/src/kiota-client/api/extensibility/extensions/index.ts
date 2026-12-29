@@ -69,6 +69,7 @@ export function createExtensionsFromDiscriminatorValue(parseNode: ParseNode | un
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -84,6 +85,7 @@ export function deserializeIntoExtensions(extensions: Partial<Extensions> | unde
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions_configuration The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -93,6 +95,7 @@ export function deserializeIntoExtensions_configuration(extensions_configuration
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions_routes The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -111,6 +114,7 @@ export function deserializeIntoExtensions_routes(extensions_routes: Partial<Exte
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions_routes_icon The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -121,6 +125,7 @@ export function deserializeIntoExtensions_routes_icon(extensions_routes_icon: Pa
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions_routes_labelIntl The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -130,6 +135,7 @@ export function deserializeIntoExtensions_routes_labelIntl(extensions_routes_lab
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions400Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -142,6 +148,7 @@ export function deserializeIntoExtensions400Error(extensions400Error: Partial<Ex
 }
 /**
  * The deserialization information for the current model
+ * @param Extensions500Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -179,10 +186,6 @@ export interface Extensions extends Parsable {
     type?: string | null;
 }
 export interface Extensions_configuration extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
 }
 export interface Extensions_routes extends Parsable {
     /**
@@ -229,18 +232,10 @@ export interface Extensions_routes_icon extends Parsable {
     name?: string | null;
 }
 export interface Extensions_routes_labelIntl extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
 }
 export type Extensions_routes_locationId = (typeof Extensions_routes_locationIdObject)[keyof typeof Extensions_routes_locationIdObject];
 export type Extensions_routes_renderType = (typeof Extensions_routes_renderTypeObject)[keyof typeof Extensions_routes_renderTypeObject];
 export interface Extensions400Error extends AdditionalDataHolder, ApiError, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The error property
      */
@@ -255,10 +250,6 @@ export interface Extensions400Error extends AdditionalDataHolder, ApiError, Pars
     statusCode?: number | null;
 }
 export interface Extensions500Error extends AdditionalDataHolder, ApiError, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The error property
      */
@@ -296,92 +287,99 @@ export interface ExtensionsRequestBuilderGetQueryParameters {
 }
 /**
  * Serializes information the current object
+ * @param Extensions The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions(writer: SerializationWriter, extensions: Partial<Extensions> | undefined | null = {}) : void {
-    if (extensions) {
-        writer.writeObjectValue<Extensions_configuration>("configuration", extensions.configuration, serializeExtensions_configuration);
-        writer.writeStringValue("entry", extensions.entry);
-        writer.writeStringValue("microfrontendId", extensions.microfrontendId);
-        writer.writeCollectionOfObjectValues<Extensions_routes>("routes", extensions.routes, serializeExtensions_routes);
-        writer.writeBooleanValue("serverSideResolvedRoutes", extensions.serverSideResolvedRoutes);
-        writer.writeStringValue("type", extensions.type);
-    }
+export function serializeExtensions(writer: SerializationWriter, extensions: Partial<Extensions> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<Extensions_configuration>("configuration", extensions.configuration, serializeExtensions_configuration);
+    writer.writeStringValue("entry", extensions.entry);
+    writer.writeStringValue("microfrontendId", extensions.microfrontendId);
+    writer.writeCollectionOfObjectValues<Extensions_routes>("routes", extensions.routes, serializeExtensions_routes);
+    writer.writeBooleanValue("serverSideResolvedRoutes", extensions.serverSideResolvedRoutes);
+    writer.writeStringValue("type", extensions.type);
 }
 /**
  * Serializes information the current object
+ * @param Extensions_configuration The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions_configuration(writer: SerializationWriter, extensions_configuration: Partial<Extensions_configuration> | undefined | null = {}) : void {
-    if (extensions_configuration) {
-        writer.writeAdditionalData(extensions_configuration.additionalData);
-    }
+export function serializeExtensions_configuration(writer: SerializationWriter, extensions_configuration: Partial<Extensions_configuration> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions_configuration || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(extensions_configuration.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param Extensions_routes The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions_routes(writer: SerializationWriter, extensions_routes: Partial<Extensions_routes> | undefined | null = {}) : void {
-    if (extensions_routes) {
-        writer.writeStringValue("destinationPath", extensions_routes.destinationPath);
-        writer.writeObjectValue<Extensions_routes_icon>("icon", extensions_routes.icon, serializeExtensions_routes_icon);
-        writer.writeStringValue("id", extensions_routes.id);
-        writer.writeObjectValue<Extensions_routes_labelIntl>("labelIntl", extensions_routes.labelIntl, serializeExtensions_routes_labelIntl);
-        writer.writeEnumValue<Extensions_routes_locationId>("locationId", extensions_routes.locationId);
-        writer.writeBooleanValue("matchExactMountPath", extensions_routes.matchExactMountPath);
-        writer.writeNumberValue("order", extensions_routes.order);
-        writer.writeStringValue("parentId", extensions_routes.parentId);
-        writer.writeEnumValue<Extensions_routes_renderType>("renderType", extensions_routes.renderType);
-    }
+export function serializeExtensions_routes(writer: SerializationWriter, extensions_routes: Partial<Extensions_routes> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions_routes || isSerializingDerivedType) { return; }
+    writer.writeStringValue("destinationPath", extensions_routes.destinationPath);
+    writer.writeObjectValue<Extensions_routes_icon>("icon", extensions_routes.icon, serializeExtensions_routes_icon);
+    writer.writeStringValue("id", extensions_routes.id);
+    writer.writeObjectValue<Extensions_routes_labelIntl>("labelIntl", extensions_routes.labelIntl, serializeExtensions_routes_labelIntl);
+    writer.writeEnumValue<Extensions_routes_locationId>("locationId", extensions_routes.locationId);
+    writer.writeBooleanValue("matchExactMountPath", extensions_routes.matchExactMountPath);
+    writer.writeNumberValue("order", extensions_routes.order);
+    writer.writeStringValue("parentId", extensions_routes.parentId);
+    writer.writeEnumValue<Extensions_routes_renderType>("renderType", extensions_routes.renderType);
 }
 /**
  * Serializes information the current object
+ * @param Extensions_routes_icon The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions_routes_icon(writer: SerializationWriter, extensions_routes_icon: Partial<Extensions_routes_icon> | undefined | null = {}) : void {
-    if (extensions_routes_icon) {
-        writer.writeStringValue("name", extensions_routes_icon.name);
-    }
+export function serializeExtensions_routes_icon(writer: SerializationWriter, extensions_routes_icon: Partial<Extensions_routes_icon> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions_routes_icon || isSerializingDerivedType) { return; }
+    writer.writeStringValue("name", extensions_routes_icon.name);
 }
 /**
  * Serializes information the current object
+ * @param Extensions_routes_labelIntl The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions_routes_labelIntl(writer: SerializationWriter, extensions_routes_labelIntl: Partial<Extensions_routes_labelIntl> | undefined | null = {}) : void {
-    if (extensions_routes_labelIntl) {
-        writer.writeAdditionalData(extensions_routes_labelIntl.additionalData);
-    }
+export function serializeExtensions_routes_labelIntl(writer: SerializationWriter, extensions_routes_labelIntl: Partial<Extensions_routes_labelIntl> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions_routes_labelIntl || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(extensions_routes_labelIntl.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param Extensions400Error The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions400Error(writer: SerializationWriter, extensions400Error: Partial<Extensions400Error> | undefined | null = {}) : void {
-    if (extensions400Error) {
-        writer.writeStringValue("error", extensions400Error.errorEscaped);
-        writer.writeStringValue("message", extensions400Error.messageEscaped);
-        writer.writeNumberValue("statusCode", extensions400Error.statusCode);
-        writer.writeAdditionalData(extensions400Error.additionalData);
-    }
+export function serializeExtensions400Error(writer: SerializationWriter, extensions400Error: Partial<Extensions400Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions400Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", extensions400Error.errorEscaped);
+    writer.writeStringValue("message", extensions400Error.messageEscaped);
+    writer.writeNumberValue("statusCode", extensions400Error.statusCode);
+    writer.writeAdditionalData(extensions400Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param Extensions500Error The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeExtensions500Error(writer: SerializationWriter, extensions500Error: Partial<Extensions500Error> | undefined | null = {}) : void {
-    if (extensions500Error) {
-        writer.writeStringValue("error", extensions500Error.errorEscaped);
-        writer.writeStringValue("message", extensions500Error.messageEscaped);
-        writer.writeNumberValue("statusCode", extensions500Error.statusCode);
-        writer.writeAdditionalData(extensions500Error.additionalData);
-    }
+export function serializeExtensions500Error(writer: SerializationWriter, extensions500Error: Partial<Extensions500Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!extensions500Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", extensions500Error.errorEscaped);
+    writer.writeStringValue("message", extensions500Error.messageEscaped);
+    writer.writeNumberValue("statusCode", extensions500Error.statusCode);
+    writer.writeAdditionalData(extensions500Error.additionalData);
 }
 /**
  * Uri template for the request builder.

@@ -53,6 +53,9 @@ E.g.
 kiota generate -l typescript -d ./oas-schema/console-apis-schema.json -o ./src/kiota-client/ -c ConsoleClient
 ```
 
+> [!IMPORTANT]
+> Before generating, remove the trailing slash from any path in the OAS file (e.g. `/api/marketplace/`). Kiota generates a separate builder for these paths, which overwrites the expected one.
+
 That's it, now you have your client generated!
 
 ## Which APIs are exposed from the console-client?

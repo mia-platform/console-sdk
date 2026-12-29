@@ -17,6 +17,7 @@ export function createFilesPostResponseFromDiscriminatorValue(parseNode: ParseNo
 }
 /**
  * The deserialization information for the current model
+ * @param FilesPostResponse The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -31,15 +32,11 @@ export function deserializeIntoFilesPostResponse(filesPostResponse: Partial<File
 }
 export interface FilesPostResponse extends AdditionalDataHolder, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The file property
      */
     file?: string | null;
     /**
-     * The _id property
+     * The id property
      */
     id?: string | null;
     /**
@@ -75,18 +72,19 @@ export interface FilesRequestBuilder extends BaseRequestBuilder<FilesRequestBuil
 }
 /**
  * Serializes information the current object
+ * @param FilesPostResponse The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeFilesPostResponse(writer: SerializationWriter, filesPostResponse: Partial<FilesPostResponse> | undefined | null = {}) : void {
-    if (filesPostResponse) {
-        writer.writeStringValue("file", filesPostResponse.file);
-        writer.writeStringValue("_id", filesPostResponse.id);
-        writer.writeStringValue("location", filesPostResponse.location);
-        writer.writeStringValue("name", filesPostResponse.name);
-        writer.writeNumberValue("size", filesPostResponse.size);
-        writer.writeAdditionalData(filesPostResponse.additionalData);
-    }
+export function serializeFilesPostResponse(writer: SerializationWriter, filesPostResponse: Partial<FilesPostResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!filesPostResponse || isSerializingDerivedType) { return; }
+    writer.writeStringValue("file", filesPostResponse.file);
+    writer.writeStringValue("_id", filesPostResponse.id);
+    writer.writeStringValue("location", filesPostResponse.location);
+    writer.writeStringValue("name", filesPostResponse.name);
+    writer.writeNumberValue("size", filesPostResponse.size);
+    writer.writeAdditionalData(filesPostResponse.additionalData);
 }
 /**
  * Uri template for the request builder.

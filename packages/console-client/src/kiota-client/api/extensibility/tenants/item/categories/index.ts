@@ -19,16 +19,8 @@ export interface Categories extends Parsable {
     locationId?: string | null;
 }
 export interface Categories_labelIntl extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
 }
 export interface Categories500Error extends AdditionalDataHolder, ApiError, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The error property
      */
@@ -90,6 +82,7 @@ export function createCategoriesFromDiscriminatorValue(parseNode: ParseNode | un
 }
 /**
  * The deserialization information for the current model
+ * @param Categories The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -102,6 +95,7 @@ export function deserializeIntoCategories(categories: Partial<Categories> | unde
 }
 /**
  * The deserialization information for the current model
+ * @param Categories_labelIntl The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -111,6 +105,7 @@ export function deserializeIntoCategories_labelIntl(categories_labelIntl: Partia
 }
 /**
  * The deserialization information for the current model
+ * @param Categories500Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -123,38 +118,41 @@ export function deserializeIntoCategories500Error(categories500Error: Partial<Ca
 }
 /**
  * Serializes information the current object
+ * @param Categories The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCategories(writer: SerializationWriter, categories: Partial<Categories> | undefined | null = {}) : void {
-    if (categories) {
-        writer.writeStringValue("id", categories.id);
-        writer.writeObjectValue<Categories_labelIntl>("labelIntl", categories.labelIntl, serializeCategories_labelIntl);
-        writer.writeStringValue("locationId", categories.locationId);
-    }
+export function serializeCategories(writer: SerializationWriter, categories: Partial<Categories> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!categories || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", categories.id);
+    writer.writeObjectValue<Categories_labelIntl>("labelIntl", categories.labelIntl, serializeCategories_labelIntl);
+    writer.writeStringValue("locationId", categories.locationId);
 }
 /**
  * Serializes information the current object
+ * @param Categories_labelIntl The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCategories_labelIntl(writer: SerializationWriter, categories_labelIntl: Partial<Categories_labelIntl> | undefined | null = {}) : void {
-    if (categories_labelIntl) {
-        writer.writeAdditionalData(categories_labelIntl.additionalData);
-    }
+export function serializeCategories_labelIntl(writer: SerializationWriter, categories_labelIntl: Partial<Categories_labelIntl> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!categories_labelIntl || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(categories_labelIntl.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param Categories500Error The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeCategories500Error(writer: SerializationWriter, categories500Error: Partial<Categories500Error> | undefined | null = {}) : void {
-    if (categories500Error) {
-        writer.writeStringValue("error", categories500Error.errorEscaped);
-        writer.writeStringValue("message", categories500Error.messageEscaped);
-        writer.writeNumberValue("statusCode", categories500Error.statusCode);
-        writer.writeAdditionalData(categories500Error.additionalData);
-    }
+export function serializeCategories500Error(writer: SerializationWriter, categories500Error: Partial<Categories500Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!categories500Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", categories500Error.errorEscaped);
+    writer.writeStringValue("message", categories500Error.messageEscaped);
+    writer.writeNumberValue("statusCode", categories500Error.statusCode);
+    writer.writeAdditionalData(categories500Error.additionalData);
 }
 /**
  * Uri template for the request builder.

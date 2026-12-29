@@ -55,6 +55,7 @@ export function createItemsPostResponseFromDiscriminatorValue(parseNode: ParseNo
 }
 /**
  * The deserialization information for the current model
+ * @param ItemsPostRequestBody The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -65,6 +66,7 @@ export function deserializeIntoItemsPostRequestBody(itemsPostRequestBody: Partia
 }
 /**
  * The deserialization information for the current model
+ * @param ItemsPostResponse The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -84,6 +86,7 @@ export function deserializeIntoItemsPostResponse(itemsPostResponse: Partial<Item
 }
 /**
  * The deserialization information for the current model
+ * @param ItemsPostResponse_errors The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -95,6 +98,7 @@ export function deserializeIntoItemsPostResponse_errors(itemsPostResponse_errors
 }
 /**
  * The deserialization information for the current model
+ * @param ItemsPostResponse_errors_ajvError The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -109,6 +113,7 @@ export function deserializeIntoItemsPostResponse_errors_ajvError(itemsPostRespon
 }
 /**
  * The deserialization information for the current model
+ * @param ItemsPostResponse_errors_ajvError_params The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -124,10 +129,6 @@ export interface ItemsPostRequestBody extends Parsable {
 }
 export interface ItemsPostResponse extends AdditionalDataHolder, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The done property
      */
     done?: boolean | null;
@@ -136,7 +137,7 @@ export interface ItemsPostResponse extends AdditionalDataHolder, Parsable {
      */
     errors?: ItemsPostResponse_errors[] | null;
     /**
-     * The _id property
+     * The id property
      */
     id?: string | null;
     /**
@@ -170,10 +171,6 @@ export interface ItemsPostResponse extends AdditionalDataHolder, Parsable {
 }
 export interface ItemsPostResponse_errors extends AdditionalDataHolder, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The ajvError property
      */
     ajvError?: ItemsPostResponse_errors_ajvError | null;
@@ -205,10 +202,6 @@ export interface ItemsPostResponse_errors_ajvError extends Parsable {
     schemaPath?: string | null;
 }
 export interface ItemsPostResponse_errors_ajvError_params extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
 }
 /**
  * Builds and executes requests for operations under /api/tenants/{tenantId}/marketplace/items
@@ -236,69 +229,74 @@ export interface ItemsRequestBuilder extends BaseRequestBuilder<ItemsRequestBuil
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ItemsPostRequestBody The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeItemsPostRequestBody(writer: SerializationWriter, itemsPostRequestBody: Partial<ItemsPostRequestBody> | undefined | null = {}) : void {
-    if (itemsPostRequestBody) {
-        writer.writeCollectionOfObjectValues<CatalogItemManifest>("resources", itemsPostRequestBody.resources, serializeCatalogItemManifest);
-    }
+export function serializeItemsPostRequestBody(writer: SerializationWriter, itemsPostRequestBody: Partial<ItemsPostRequestBody> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!itemsPostRequestBody || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfObjectValues<CatalogItemManifest>("resources", itemsPostRequestBody.resources, serializeCatalogItemManifest);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ItemsPostResponse The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeItemsPostResponse(writer: SerializationWriter, itemsPostResponse: Partial<ItemsPostResponse> | undefined | null = {}) : void {
-    if (itemsPostResponse) {
-        writer.writeBooleanValue("done", itemsPostResponse.done);
-        writer.writeCollectionOfObjectValues<ItemsPostResponse_errors>("errors", itemsPostResponse.errors, serializeItemsPostResponse_errors);
-        writer.writeStringValue("_id", itemsPostResponse.id);
-        writer.writeBooleanValue("inserted", itemsPostResponse.inserted);
-        writer.writeBooleanValue("isLatest", itemsPostResponse.isLatest);
-        writer.writeBooleanValue("isUsingVersion", itemsPostResponse.isUsingVersion);
-        writer.writeStringValue("itemId", itemsPostResponse.itemId);
-        writer.writeStringValue("name", itemsPostResponse.name);
-        writer.writeBooleanValue("updated", itemsPostResponse.updated);
-        writer.writeStringValue("version", itemsPostResponse.version);
-        writer.writeAdditionalData(itemsPostResponse.additionalData);
-    }
+export function serializeItemsPostResponse(writer: SerializationWriter, itemsPostResponse: Partial<ItemsPostResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!itemsPostResponse || isSerializingDerivedType) { return; }
+    writer.writeBooleanValue("done", itemsPostResponse.done);
+    writer.writeCollectionOfObjectValues<ItemsPostResponse_errors>("errors", itemsPostResponse.errors, serializeItemsPostResponse_errors);
+    writer.writeStringValue("_id", itemsPostResponse.id);
+    writer.writeBooleanValue("inserted", itemsPostResponse.inserted);
+    writer.writeBooleanValue("isLatest", itemsPostResponse.isLatest);
+    writer.writeBooleanValue("isUsingVersion", itemsPostResponse.isUsingVersion);
+    writer.writeStringValue("itemId", itemsPostResponse.itemId);
+    writer.writeStringValue("name", itemsPostResponse.name);
+    writer.writeBooleanValue("updated", itemsPostResponse.updated);
+    writer.writeStringValue("version", itemsPostResponse.version);
+    writer.writeAdditionalData(itemsPostResponse.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ItemsPostResponse_errors The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeItemsPostResponse_errors(writer: SerializationWriter, itemsPostResponse_errors: Partial<ItemsPostResponse_errors> | undefined | null = {}) : void {
-    if (itemsPostResponse_errors) {
-        writer.writeObjectValue<ItemsPostResponse_errors_ajvError>("ajvError", itemsPostResponse_errors.ajvError, serializeItemsPostResponse_errors_ajvError);
-        writer.writeStringValue("message", itemsPostResponse_errors.message);
-        writer.writeAdditionalData(itemsPostResponse_errors.additionalData);
-    }
+export function serializeItemsPostResponse_errors(writer: SerializationWriter, itemsPostResponse_errors: Partial<ItemsPostResponse_errors> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!itemsPostResponse_errors || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<ItemsPostResponse_errors_ajvError>("ajvError", itemsPostResponse_errors.ajvError, serializeItemsPostResponse_errors_ajvError);
+    writer.writeStringValue("message", itemsPostResponse_errors.message);
+    writer.writeAdditionalData(itemsPostResponse_errors.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ItemsPostResponse_errors_ajvError The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeItemsPostResponse_errors_ajvError(writer: SerializationWriter, itemsPostResponse_errors_ajvError: Partial<ItemsPostResponse_errors_ajvError> | undefined | null = {}) : void {
-    if (itemsPostResponse_errors_ajvError) {
-        writer.writeStringValue("instancePath", itemsPostResponse_errors_ajvError.instancePath);
-        writer.writeStringValue("keyword", itemsPostResponse_errors_ajvError.keyword);
-        writer.writeStringValue("message", itemsPostResponse_errors_ajvError.message);
-        writer.writeObjectValue<ItemsPostResponse_errors_ajvError_params>("params", itemsPostResponse_errors_ajvError.params, serializeItemsPostResponse_errors_ajvError_params);
-        writer.writeStringValue("schemaPath", itemsPostResponse_errors_ajvError.schemaPath);
-    }
+export function serializeItemsPostResponse_errors_ajvError(writer: SerializationWriter, itemsPostResponse_errors_ajvError: Partial<ItemsPostResponse_errors_ajvError> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!itemsPostResponse_errors_ajvError || isSerializingDerivedType) { return; }
+    writer.writeStringValue("instancePath", itemsPostResponse_errors_ajvError.instancePath);
+    writer.writeStringValue("keyword", itemsPostResponse_errors_ajvError.keyword);
+    writer.writeStringValue("message", itemsPostResponse_errors_ajvError.message);
+    writer.writeObjectValue<ItemsPostResponse_errors_ajvError_params>("params", itemsPostResponse_errors_ajvError.params, serializeItemsPostResponse_errors_ajvError_params);
+    writer.writeStringValue("schemaPath", itemsPostResponse_errors_ajvError.schemaPath);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ItemsPostResponse_errors_ajvError_params The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeItemsPostResponse_errors_ajvError_params(writer: SerializationWriter, itemsPostResponse_errors_ajvError_params: Partial<ItemsPostResponse_errors_ajvError_params> | undefined | null = {}) : void {
-    if (itemsPostResponse_errors_ajvError_params) {
-        writer.writeAdditionalData(itemsPostResponse_errors_ajvError_params.additionalData);
-    }
+export function serializeItemsPostResponse_errors_ajvError_params(writer: SerializationWriter, itemsPostResponse_errors_ajvError_params: Partial<ItemsPostResponse_errors_ajvError_params> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!itemsPostResponse_errors_ajvError_params || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(itemsPostResponse_errors_ajvError_params.additionalData);
 }
 /**
  * Uri template for the request builder.

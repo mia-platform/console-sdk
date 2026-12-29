@@ -6,10 +6,6 @@ import { type AdditionalDataHolder, type ApiError, type BaseRequestBuilder, type
 
 export interface Bulk400Error extends AdditionalDataHolder, ApiError, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The error property
      */
     errorEscaped?: string | null;
@@ -23,10 +19,6 @@ export interface Bulk400Error extends AdditionalDataHolder, ApiError, Parsable {
     statusCode?: number | null;
 }
 export interface Bulk500Error extends AdditionalDataHolder, ApiError, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The error property
      */
@@ -79,6 +71,7 @@ export function createBulk500ErrorFromDiscriminatorValue(parseNode: ParseNode | 
 }
 /**
  * The deserialization information for the current model
+ * @param Bulk400Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -91,6 +84,7 @@ export function deserializeIntoBulk400Error(bulk400Error: Partial<Bulk400Error> 
 }
 /**
  * The deserialization information for the current model
+ * @param Bulk500Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -103,29 +97,31 @@ export function deserializeIntoBulk500Error(bulk500Error: Partial<Bulk500Error> 
 }
 /**
  * Serializes information the current object
+ * @param Bulk400Error The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeBulk400Error(writer: SerializationWriter, bulk400Error: Partial<Bulk400Error> | undefined | null = {}) : void {
-    if (bulk400Error) {
-        writer.writeStringValue("error", bulk400Error.errorEscaped);
-        writer.writeStringValue("message", bulk400Error.messageEscaped);
-        writer.writeNumberValue("statusCode", bulk400Error.statusCode);
-        writer.writeAdditionalData(bulk400Error.additionalData);
-    }
+export function serializeBulk400Error(writer: SerializationWriter, bulk400Error: Partial<Bulk400Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!bulk400Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", bulk400Error.errorEscaped);
+    writer.writeStringValue("message", bulk400Error.messageEscaped);
+    writer.writeNumberValue("statusCode", bulk400Error.statusCode);
+    writer.writeAdditionalData(bulk400Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param Bulk500Error The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeBulk500Error(writer: SerializationWriter, bulk500Error: Partial<Bulk500Error> | undefined | null = {}) : void {
-    if (bulk500Error) {
-        writer.writeStringValue("error", bulk500Error.errorEscaped);
-        writer.writeStringValue("message", bulk500Error.messageEscaped);
-        writer.writeNumberValue("statusCode", bulk500Error.statusCode);
-        writer.writeAdditionalData(bulk500Error.additionalData);
-    }
+export function serializeBulk500Error(writer: SerializationWriter, bulk500Error: Partial<Bulk500Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!bulk500Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", bulk500Error.errorEscaped);
+    writer.writeStringValue("message", bulk500Error.messageEscaped);
+    writer.writeNumberValue("statusCode", bulk500Error.statusCode);
+    writer.writeAdditionalData(bulk500Error.additionalData);
 }
 /**
  * Uri template for the request builder.

@@ -62,6 +62,7 @@ export function createMetadataPatchRequestBodyFromDiscriminatorValue(parseNode: 
 }
 /**
  * The deserialization information for the current model
+ * @param MetadataPatchRequestBody The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -73,6 +74,7 @@ export function deserializeIntoMetadataPatchRequestBody(metadataPatchRequestBody
 }
 /**
  * The deserialization information for the current model
+ * @param MetadataPatchRequestBody_Set The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -96,6 +98,7 @@ export function deserializeIntoMetadataPatchRequestBody_Set(metadataPatchRequest
 }
 /**
  * The deserialization information for the current model
+ * @param MetadataPatchRequestBody_Set_documentation The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -107,6 +110,7 @@ export function deserializeIntoMetadataPatchRequestBody_Set_documentation(metada
 }
 /**
  * The deserialization information for the current model
+ * @param MetadataPatchRequestBody_Set_version The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -117,17 +121,19 @@ export function deserializeIntoMetadataPatchRequestBody_Set_version(metadataPatc
 }
 /**
  * The deserialization information for the current model
+ * @param MetadataPatchRequestBody_Set_visibility The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
 export function deserializeIntoMetadataPatchRequestBody_Set_visibility(metadataPatchRequestBody_Set_visibility: Partial<MetadataPatchRequestBody_Set_visibility> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "allTenants": n => { metadataPatchRequestBody_Set_visibility.allTenants = n.getBooleanValue(); },
-        "public": n => { metadataPatchRequestBody_Set_visibility.public = n.getBooleanValue(); },
+        "allTenants": n => { metadataPatchRequestBody_Set_visibility.allTenants = n.getBooleanValue() ?? false; },
+        "public": n => { metadataPatchRequestBody_Set_visibility.public = n.getBooleanValue() ?? false; },
     }
 }
 /**
  * The deserialization information for the current model
+ * @param MetadataPatchRequestBody_Unset The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -215,10 +221,6 @@ export interface MetadataPatchRequestBody_Set extends Parsable {
 }
 export interface MetadataPatchRequestBody_Set_documentation extends AdditionalDataHolder, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The type property
      */
     type?: MetadataPatchRequestBody_Set_documentation_type | null;
@@ -236,10 +238,6 @@ export interface MetadataPatchRequestBody_Set_version extends Parsable {
     releaseNote?: string | null;
 }
 export interface MetadataPatchRequestBody_Set_visibility extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The allTenants property
      */
@@ -313,90 +311,96 @@ export interface MetadataRequestBuilder extends BaseRequestBuilder<MetadataReque
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param MetadataPatchRequestBody The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeMetadataPatchRequestBody(writer: SerializationWriter, metadataPatchRequestBody: Partial<MetadataPatchRequestBody> | undefined | null = {}) : void {
-    if (metadataPatchRequestBody) {
-        writer.writeObjectValue<MetadataPatchRequestBody_Set>("$set", metadataPatchRequestBody.set, serializeMetadataPatchRequestBody_Set);
-        writer.writeObjectValue<MetadataPatchRequestBody_Unset>("$unset", metadataPatchRequestBody.unset, serializeMetadataPatchRequestBody_Unset);
-    }
+export function serializeMetadataPatchRequestBody(writer: SerializationWriter, metadataPatchRequestBody: Partial<MetadataPatchRequestBody> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!metadataPatchRequestBody || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<MetadataPatchRequestBody_Set>("$set", metadataPatchRequestBody.set, serializeMetadataPatchRequestBody_Set);
+    writer.writeObjectValue<MetadataPatchRequestBody_Unset>("$unset", metadataPatchRequestBody.unset, serializeMetadataPatchRequestBody_Unset);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param MetadataPatchRequestBody_Set The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeMetadataPatchRequestBody_Set(writer: SerializationWriter, metadataPatchRequestBody_Set: Partial<MetadataPatchRequestBody_Set> | undefined | null = {}) : void {
-    if (metadataPatchRequestBody_Set) {
-        writer.writeStringValue("categoryId", metadataPatchRequestBody_Set.categoryId);
-        writer.writeStringValue("description", metadataPatchRequestBody_Set.description);
-        writer.writeObjectValue<MetadataPatchRequestBody_Set_documentation>("documentation", metadataPatchRequestBody_Set.documentation, serializeMetadataPatchRequestBody_Set_documentation);
-        writer.writeStringValue("imageUrl", metadataPatchRequestBody_Set.imageUrl);
-        writer.writeEnumValue<MetadataPatchRequestBody_Set_lifecycleStatus>("lifecycleStatus", metadataPatchRequestBody_Set.lifecycleStatus);
-        writer.writeStringValue("name", metadataPatchRequestBody_Set.name);
-        writer.writeStringValue("providerId", metadataPatchRequestBody_Set.providerId);
-        writer.writeBooleanValue("publishOnMiaDocumentation", metadataPatchRequestBody_Set.publishOnMiaDocumentation);
-        writer.writeDateValue("releaseDate", metadataPatchRequestBody_Set.releaseDate);
-        writer.writeStringValue("repositoryUrl", metadataPatchRequestBody_Set.repositoryUrl);
-        writer.writeStringValue("supportedBy", metadataPatchRequestBody_Set.supportedBy);
-        writer.writeStringValue("supportedByImageUrl", metadataPatchRequestBody_Set.supportedByImageUrl);
-        writer.writeObjectValue<MetadataPatchRequestBody_Set_version>("version", metadataPatchRequestBody_Set.version, serializeMetadataPatchRequestBody_Set_version);
-        writer.writeObjectValue<MetadataPatchRequestBody_Set_visibility>("visibility", metadataPatchRequestBody_Set.visibility, serializeMetadataPatchRequestBody_Set_visibility);
-    }
+export function serializeMetadataPatchRequestBody_Set(writer: SerializationWriter, metadataPatchRequestBody_Set: Partial<MetadataPatchRequestBody_Set> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!metadataPatchRequestBody_Set || isSerializingDerivedType) { return; }
+    writer.writeStringValue("categoryId", metadataPatchRequestBody_Set.categoryId);
+    writer.writeStringValue("description", metadataPatchRequestBody_Set.description);
+    writer.writeObjectValue<MetadataPatchRequestBody_Set_documentation>("documentation", metadataPatchRequestBody_Set.documentation, serializeMetadataPatchRequestBody_Set_documentation);
+    writer.writeStringValue("imageUrl", metadataPatchRequestBody_Set.imageUrl);
+    writer.writeEnumValue<MetadataPatchRequestBody_Set_lifecycleStatus>("lifecycleStatus", metadataPatchRequestBody_Set.lifecycleStatus);
+    writer.writeStringValue("name", metadataPatchRequestBody_Set.name);
+    writer.writeStringValue("providerId", metadataPatchRequestBody_Set.providerId);
+    writer.writeBooleanValue("publishOnMiaDocumentation", metadataPatchRequestBody_Set.publishOnMiaDocumentation);
+    writer.writeDateValue("releaseDate", metadataPatchRequestBody_Set.releaseDate);
+    writer.writeStringValue("repositoryUrl", metadataPatchRequestBody_Set.repositoryUrl);
+    writer.writeStringValue("supportedBy", metadataPatchRequestBody_Set.supportedBy);
+    writer.writeStringValue("supportedByImageUrl", metadataPatchRequestBody_Set.supportedByImageUrl);
+    writer.writeObjectValue<MetadataPatchRequestBody_Set_version>("version", metadataPatchRequestBody_Set.version, serializeMetadataPatchRequestBody_Set_version);
+    writer.writeObjectValue<MetadataPatchRequestBody_Set_visibility>("visibility", metadataPatchRequestBody_Set.visibility, serializeMetadataPatchRequestBody_Set_visibility);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param MetadataPatchRequestBody_Set_documentation The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeMetadataPatchRequestBody_Set_documentation(writer: SerializationWriter, metadataPatchRequestBody_Set_documentation: Partial<MetadataPatchRequestBody_Set_documentation> | undefined | null = {}) : void {
-    if (metadataPatchRequestBody_Set_documentation) {
-        writer.writeEnumValue<MetadataPatchRequestBody_Set_documentation_type>("type", metadataPatchRequestBody_Set_documentation.type);
-        writer.writeStringValue("url", metadataPatchRequestBody_Set_documentation.url);
-        writer.writeAdditionalData(metadataPatchRequestBody_Set_documentation.additionalData);
-    }
+export function serializeMetadataPatchRequestBody_Set_documentation(writer: SerializationWriter, metadataPatchRequestBody_Set_documentation: Partial<MetadataPatchRequestBody_Set_documentation> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!metadataPatchRequestBody_Set_documentation || isSerializingDerivedType) { return; }
+    writer.writeEnumValue<MetadataPatchRequestBody_Set_documentation_type>("type", metadataPatchRequestBody_Set_documentation.type);
+    writer.writeStringValue("url", metadataPatchRequestBody_Set_documentation.url);
+    writer.writeAdditionalData(metadataPatchRequestBody_Set_documentation.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param MetadataPatchRequestBody_Set_version The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeMetadataPatchRequestBody_Set_version(writer: SerializationWriter, metadataPatchRequestBody_Set_version: Partial<MetadataPatchRequestBody_Set_version> | undefined | null = {}) : void {
-    if (metadataPatchRequestBody_Set_version) {
-        writer.writeStringValue("releaseNote", metadataPatchRequestBody_Set_version.releaseNote);
-    }
+export function serializeMetadataPatchRequestBody_Set_version(writer: SerializationWriter, metadataPatchRequestBody_Set_version: Partial<MetadataPatchRequestBody_Set_version> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!metadataPatchRequestBody_Set_version || isSerializingDerivedType) { return; }
+    writer.writeStringValue("releaseNote", metadataPatchRequestBody_Set_version.releaseNote);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param MetadataPatchRequestBody_Set_visibility The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeMetadataPatchRequestBody_Set_visibility(writer: SerializationWriter, metadataPatchRequestBody_Set_visibility: Partial<MetadataPatchRequestBody_Set_visibility> | undefined | null = {}) : void {
-    if (metadataPatchRequestBody_Set_visibility) {
-        writer.writeBooleanValue("allTenants", metadataPatchRequestBody_Set_visibility.allTenants);
-        writer.writeBooleanValue("public", metadataPatchRequestBody_Set_visibility.public);
-        writer.writeAdditionalData(metadataPatchRequestBody_Set_visibility.additionalData);
-    }
+export function serializeMetadataPatchRequestBody_Set_visibility(writer: SerializationWriter, metadataPatchRequestBody_Set_visibility: Partial<MetadataPatchRequestBody_Set_visibility> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!metadataPatchRequestBody_Set_visibility || isSerializingDerivedType) { return; }
+    writer.writeBooleanValue("allTenants", metadataPatchRequestBody_Set_visibility.allTenants ?? false);
+    writer.writeBooleanValue("public", metadataPatchRequestBody_Set_visibility.public ?? false);
+    writer.writeAdditionalData(metadataPatchRequestBody_Set_visibility.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param MetadataPatchRequestBody_Unset The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeMetadataPatchRequestBody_Unset(writer: SerializationWriter, metadataPatchRequestBody_Unset: Partial<MetadataPatchRequestBody_Unset> | undefined | null = {}) : void {
-    if (metadataPatchRequestBody_Unset) {
-        writer.writeObjectValue("categoryId", metadataPatchRequestBody_Unset.categoryId);
-        writer.writeObjectValue("description", metadataPatchRequestBody_Unset.description);
-        writer.writeObjectValue("documentation", metadataPatchRequestBody_Unset.documentation);
-        writer.writeObjectValue("imageUrl", metadataPatchRequestBody_Unset.imageUrl);
-        writer.writeObjectValue("providerId", metadataPatchRequestBody_Unset.providerId);
-        writer.writeObjectValue("publishOnMiaDocumentation", metadataPatchRequestBody_Unset.publishOnMiaDocumentation);
-        writer.writeObjectValue("repositoryUrl", metadataPatchRequestBody_Unset.repositoryUrl);
-        writer.writeObjectValue("supportedBy", metadataPatchRequestBody_Unset.supportedBy);
-        writer.writeObjectValue("supportedByImageUrl", metadataPatchRequestBody_Unset.supportedByImageUrl);
-        writer.writeObjectValue("visibility", metadataPatchRequestBody_Unset.visibility);
-    }
+export function serializeMetadataPatchRequestBody_Unset(writer: SerializationWriter, metadataPatchRequestBody_Unset: Partial<MetadataPatchRequestBody_Unset> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!metadataPatchRequestBody_Unset || isSerializingDerivedType) { return; }
+    writer.writeObjectValue("categoryId", metadataPatchRequestBody_Unset.categoryId);
+    writer.writeObjectValue("description", metadataPatchRequestBody_Unset.description);
+    writer.writeObjectValue("documentation", metadataPatchRequestBody_Unset.documentation);
+    writer.writeObjectValue("imageUrl", metadataPatchRequestBody_Unset.imageUrl);
+    writer.writeObjectValue("providerId", metadataPatchRequestBody_Unset.providerId);
+    writer.writeObjectValue("publishOnMiaDocumentation", metadataPatchRequestBody_Unset.publishOnMiaDocumentation);
+    writer.writeObjectValue("repositoryUrl", metadataPatchRequestBody_Unset.repositoryUrl);
+    writer.writeObjectValue("supportedBy", metadataPatchRequestBody_Unset.supportedBy);
+    writer.writeObjectValue("supportedByImageUrl", metadataPatchRequestBody_Unset.supportedByImageUrl);
+    writer.writeObjectValue("visibility", metadataPatchRequestBody_Unset.visibility);
 }
 /**
  * Uri template for the request builder.

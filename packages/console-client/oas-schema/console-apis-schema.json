@@ -3029,7 +3029,7 @@
                 ]
             }
         },
-        "/api/marketplace/": {
+        "/api/marketplace": {
             "get": {
                 "tags": [
                     "marketplace"

@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "0068993F6432DD7CD9266EE4DB67B7E5B60E43FF517352FB041AE48D1169106E62FD0E33A22CD1FA6B5B7DE05A81993390377D14B76841B47E992BDBD3889CC4",
+  "descriptionHash": "E14422719C43573899B4A716E05A1F4F183A65E574883A0589258A45807218148C2F31D8138B131A93BFE81F6DF47C939980CF7B07195DD890B190715DB2F35F",
   "descriptionLocation": "../../oas-schema/console-apis-schema.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.21.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "ConsoleClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "ApiSdk",
@@ -30,5 +30,6 @@
   ],
   "includePatterns": [],
   "excludePatterns": [],
-  "disabledValidationRules": []
+  "disabledValidationRules": [],
+  "allowedExternalOrigins": []
 }

@@ -6,10 +6,6 @@ import { type AdditionalDataHolder, type ApiError, type BaseRequestBuilder, type
 
 export interface Activation400Error extends AdditionalDataHolder, ApiError, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The error property
      */
     errorEscaped?: string | null;
@@ -23,10 +19,6 @@ export interface Activation400Error extends AdditionalDataHolder, ApiError, Pars
     statusCode?: number | null;
 }
 export interface Activation500Error extends AdditionalDataHolder, ApiError, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The error property
      */
@@ -76,6 +68,7 @@ export function createActivation500ErrorFromDiscriminatorValue(parseNode: ParseN
 }
 /**
  * The deserialization information for the current model
+ * @param Activation400Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -88,6 +81,7 @@ export function deserializeIntoActivation400Error(activation400Error: Partial<Ac
 }
 /**
  * The deserialization information for the current model
+ * @param Activation500Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -100,29 +94,31 @@ export function deserializeIntoActivation500Error(activation500Error: Partial<Ac
 }
 /**
  * Serializes information the current object
+ * @param Activation400Error The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeActivation400Error(writer: SerializationWriter, activation400Error: Partial<Activation400Error> | undefined | null = {}) : void {
-    if (activation400Error) {
-        writer.writeStringValue("error", activation400Error.errorEscaped);
-        writer.writeStringValue("message", activation400Error.messageEscaped);
-        writer.writeNumberValue("statusCode", activation400Error.statusCode);
-        writer.writeAdditionalData(activation400Error.additionalData);
-    }
+export function serializeActivation400Error(writer: SerializationWriter, activation400Error: Partial<Activation400Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!activation400Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", activation400Error.errorEscaped);
+    writer.writeStringValue("message", activation400Error.messageEscaped);
+    writer.writeNumberValue("statusCode", activation400Error.statusCode);
+    writer.writeAdditionalData(activation400Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param Activation500Error The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeActivation500Error(writer: SerializationWriter, activation500Error: Partial<Activation500Error> | undefined | null = {}) : void {
-    if (activation500Error) {
-        writer.writeStringValue("error", activation500Error.errorEscaped);
-        writer.writeStringValue("message", activation500Error.messageEscaped);
-        writer.writeNumberValue("statusCode", activation500Error.statusCode);
-        writer.writeAdditionalData(activation500Error.additionalData);
-    }
+export function serializeActivation500Error(writer: SerializationWriter, activation500Error: Partial<Activation500Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!activation500Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", activation500Error.errorEscaped);
+    writer.writeStringValue("message", activation500Error.messageEscaped);
+    writer.writeNumberValue("statusCode", activation500Error.statusCode);
+    writer.writeAdditionalData(activation500Error.additionalData);
 }
 /**
  * Uri template for the request builder.

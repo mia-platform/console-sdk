@@ -42,6 +42,7 @@ export function createWithAppPatchResponseFromDiscriminatorValue(parseNode: Pars
 }
 /**
  * The deserialization information for the current model
+ * @param WithApp400Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -54,6 +55,7 @@ export function deserializeIntoWithApp400Error(withApp400Error: Partial<WithApp4
 }
 /**
  * The deserialization information for the current model
+ * @param WithApp500Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -66,6 +68,7 @@ export function deserializeIntoWithApp500Error(withApp500Error: Partial<WithApp5
 }
 /**
  * The deserialization information for the current model
+ * @param WithAppPatchRequestBody The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -76,6 +79,7 @@ export function deserializeIntoWithAppPatchRequestBody(withAppPatchRequestBody: 
 }
 /**
  * The deserialization information for the current model
+ * @param WithAppPatchResponse The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -86,55 +90,55 @@ export function deserializeIntoWithAppPatchResponse(withAppPatchResponse: Partia
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WithApp400Error The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeWithApp400Error(writer: SerializationWriter, withApp400Error: Partial<WithApp400Error> | undefined | null = {}) : void {
-    if (withApp400Error) {
-        writer.writeStringValue("error", withApp400Error.errorEscaped);
-        writer.writeStringValue("message", withApp400Error.messageEscaped);
-        writer.writeNumberValue("statusCode", withApp400Error.statusCode);
-        writer.writeAdditionalData(withApp400Error.additionalData);
-    }
+export function serializeWithApp400Error(writer: SerializationWriter, withApp400Error: Partial<WithApp400Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!withApp400Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", withApp400Error.errorEscaped);
+    writer.writeStringValue("message", withApp400Error.messageEscaped);
+    writer.writeNumberValue("statusCode", withApp400Error.statusCode);
+    writer.writeAdditionalData(withApp400Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WithApp500Error The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeWithApp500Error(writer: SerializationWriter, withApp500Error: Partial<WithApp500Error> | undefined | null = {}) : void {
-    if (withApp500Error) {
-        writer.writeStringValue("error", withApp500Error.errorEscaped);
-        writer.writeStringValue("message", withApp500Error.messageEscaped);
-        writer.writeNumberValue("statusCode", withApp500Error.statusCode);
-        writer.writeAdditionalData(withApp500Error.additionalData);
-    }
+export function serializeWithApp500Error(writer: SerializationWriter, withApp500Error: Partial<WithApp500Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!withApp500Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", withApp500Error.errorEscaped);
+    writer.writeStringValue("message", withApp500Error.messageEscaped);
+    writer.writeNumberValue("statusCode", withApp500Error.statusCode);
+    writer.writeAdditionalData(withApp500Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WithAppPatchRequestBody The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeWithAppPatchRequestBody(writer: SerializationWriter, withAppPatchRequestBody: Partial<WithAppPatchRequestBody> | undefined | null = {}) : void {
-    if (withAppPatchRequestBody) {
-        writer.writeStringValue("callbackUrl", withAppPatchRequestBody.callbackUrl);
-    }
+export function serializeWithAppPatchRequestBody(writer: SerializationWriter, withAppPatchRequestBody: Partial<WithAppPatchRequestBody> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!withAppPatchRequestBody || isSerializingDerivedType) { return; }
+    writer.writeStringValue("callbackUrl", withAppPatchRequestBody.callbackUrl);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WithAppPatchResponse The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeWithAppPatchResponse(writer: SerializationWriter, withAppPatchResponse: Partial<WithAppPatchResponse> | undefined | null = {}) : void {
-    if (withAppPatchResponse) {
-        writer.writeStringValue("id", withAppPatchResponse.id);
-    }
+export function serializeWithAppPatchResponse(writer: SerializationWriter, withAppPatchResponse: Partial<WithAppPatchResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!withAppPatchResponse || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", withAppPatchResponse.id);
 }
 export interface WithApp400Error extends AdditionalDataHolder, ApiError, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The error property
      */
@@ -149,10 +153,6 @@ export interface WithApp400Error extends AdditionalDataHolder, ApiError, Parsabl
     statusCode?: number | null;
 }
 export interface WithApp500Error extends AdditionalDataHolder, ApiError, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The error property
      */

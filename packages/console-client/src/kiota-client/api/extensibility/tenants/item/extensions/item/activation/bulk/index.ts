@@ -6,10 +6,6 @@ import { type AdditionalDataHolder, type ApiError, type BaseRequestBuilder, type
 
 export interface Bulk400Error extends AdditionalDataHolder, ApiError, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The error property
      */
     errorEscaped?: string | null;
@@ -24,10 +20,6 @@ export interface Bulk400Error extends AdditionalDataHolder, ApiError, Parsable {
 }
 export interface Bulk404Error extends AdditionalDataHolder, ApiError, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The error property
      */
     errorEscaped?: string | null;
@@ -41,10 +33,6 @@ export interface Bulk404Error extends AdditionalDataHolder, ApiError, Parsable {
     statusCode?: number | null;
 }
 export interface Bulk500Error extends AdditionalDataHolder, ApiError, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The error property
      */
@@ -98,10 +86,6 @@ export interface BulkPostRequestBody_overrides_icon extends Parsable {
     name?: string | null;
 }
 export interface BulkPostRequestBody_overrides_labelIntl extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
 }
 export interface BulkPostResponse extends Parsable {
     /**
@@ -203,6 +187,7 @@ export function createBulkPostResponseFromDiscriminatorValue(parseNode: ParseNod
 }
 /**
  * The deserialization information for the current model
+ * @param Bulk400Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -215,6 +200,7 @@ export function deserializeIntoBulk400Error(bulk400Error: Partial<Bulk400Error> 
 }
 /**
  * The deserialization information for the current model
+ * @param Bulk404Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -227,6 +213,7 @@ export function deserializeIntoBulk404Error(bulk404Error: Partial<Bulk404Error> 
 }
 /**
  * The deserialization information for the current model
+ * @param Bulk500Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -239,18 +226,20 @@ export function deserializeIntoBulk500Error(bulk500Error: Partial<Bulk500Error> 
 }
 /**
  * The deserialization information for the current model
+ * @param BulkPostRequestBody The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
 export function deserializeIntoBulkPostRequestBody(bulkPostRequestBody: Partial<BulkPostRequestBody> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "contextIds": n => { bulkPostRequestBody.contextIds = n.getCollectionOfPrimitiveValues<string>(); },
+        "contextIds": n => { bulkPostRequestBody.contextIds = n.getCollectionOfPrimitiveValues<string>("string"); },
         "contextType": n => { bulkPostRequestBody.contextType = n.getEnumValue<BulkPostRequestBody_contextType>(BulkPostRequestBody_contextTypeObject); },
         "overrides": n => { bulkPostRequestBody.overrides = n.getCollectionOfObjectValues<BulkPostRequestBody_overrides>(createBulkPostRequestBody_overridesFromDiscriminatorValue); },
     }
 }
 /**
  * The deserialization information for the current model
+ * @param BulkPostRequestBody_overrides The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -264,6 +253,7 @@ export function deserializeIntoBulkPostRequestBody_overrides(bulkPostRequestBody
 }
 /**
  * The deserialization information for the current model
+ * @param BulkPostRequestBody_overrides_icon The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -274,6 +264,7 @@ export function deserializeIntoBulkPostRequestBody_overrides_icon(bulkPostReques
 }
 /**
  * The deserialization information for the current model
+ * @param BulkPostRequestBody_overrides_labelIntl The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -283,107 +274,116 @@ export function deserializeIntoBulkPostRequestBody_overrides_labelIntl(bulkPostR
 }
 /**
  * The deserialization information for the current model
+ * @param BulkPostResponse The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
 export function deserializeIntoBulkPostResponse(bulkPostResponse: Partial<BulkPostResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "activationIds": n => { bulkPostResponse.activationIds = n.getCollectionOfPrimitiveValues<string>(); },
+        "activationIds": n => { bulkPostResponse.activationIds = n.getCollectionOfPrimitiveValues<string>("string"); },
     }
 }
 /**
  * Serializes information the current object
+ * @param Bulk400Error The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeBulk400Error(writer: SerializationWriter, bulk400Error: Partial<Bulk400Error> | undefined | null = {}) : void {
-    if (bulk400Error) {
-        writer.writeStringValue("error", bulk400Error.errorEscaped);
-        writer.writeStringValue("message", bulk400Error.messageEscaped);
-        writer.writeNumberValue("statusCode", bulk400Error.statusCode);
-        writer.writeAdditionalData(bulk400Error.additionalData);
-    }
+export function serializeBulk400Error(writer: SerializationWriter, bulk400Error: Partial<Bulk400Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!bulk400Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", bulk400Error.errorEscaped);
+    writer.writeStringValue("message", bulk400Error.messageEscaped);
+    writer.writeNumberValue("statusCode", bulk400Error.statusCode);
+    writer.writeAdditionalData(bulk400Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param Bulk404Error The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeBulk404Error(writer: SerializationWriter, bulk404Error: Partial<Bulk404Error> | undefined | null = {}) : void {
-    if (bulk404Error) {
-        writer.writeStringValue("error", bulk404Error.errorEscaped);
-        writer.writeStringValue("message", bulk404Error.messageEscaped);
-        writer.writeNumberValue("statusCode", bulk404Error.statusCode);
-        writer.writeAdditionalData(bulk404Error.additionalData);
-    }
+export function serializeBulk404Error(writer: SerializationWriter, bulk404Error: Partial<Bulk404Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!bulk404Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", bulk404Error.errorEscaped);
+    writer.writeStringValue("message", bulk404Error.messageEscaped);
+    writer.writeNumberValue("statusCode", bulk404Error.statusCode);
+    writer.writeAdditionalData(bulk404Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param Bulk500Error The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeBulk500Error(writer: SerializationWriter, bulk500Error: Partial<Bulk500Error> | undefined | null = {}) : void {
-    if (bulk500Error) {
-        writer.writeStringValue("error", bulk500Error.errorEscaped);
-        writer.writeStringValue("message", bulk500Error.messageEscaped);
-        writer.writeNumberValue("statusCode", bulk500Error.statusCode);
-        writer.writeAdditionalData(bulk500Error.additionalData);
-    }
+export function serializeBulk500Error(writer: SerializationWriter, bulk500Error: Partial<Bulk500Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!bulk500Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", bulk500Error.errorEscaped);
+    writer.writeStringValue("message", bulk500Error.messageEscaped);
+    writer.writeNumberValue("statusCode", bulk500Error.statusCode);
+    writer.writeAdditionalData(bulk500Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param BulkPostRequestBody The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeBulkPostRequestBody(writer: SerializationWriter, bulkPostRequestBody: Partial<BulkPostRequestBody> | undefined | null = {}) : void {
-    if (bulkPostRequestBody) {
-        writer.writeCollectionOfPrimitiveValues<string>("contextIds", bulkPostRequestBody.contextIds);
-        writer.writeEnumValue<BulkPostRequestBody_contextType>("contextType", bulkPostRequestBody.contextType);
-        writer.writeCollectionOfObjectValues<BulkPostRequestBody_overrides>("overrides", bulkPostRequestBody.overrides, serializeBulkPostRequestBody_overrides);
-    }
+export function serializeBulkPostRequestBody(writer: SerializationWriter, bulkPostRequestBody: Partial<BulkPostRequestBody> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!bulkPostRequestBody || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfPrimitiveValues<string>("contextIds", bulkPostRequestBody.contextIds);
+    writer.writeEnumValue<BulkPostRequestBody_contextType>("contextType", bulkPostRequestBody.contextType);
+    writer.writeCollectionOfObjectValues<BulkPostRequestBody_overrides>("overrides", bulkPostRequestBody.overrides, serializeBulkPostRequestBody_overrides);
 }
 /**
  * Serializes information the current object
+ * @param BulkPostRequestBody_overrides The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeBulkPostRequestBody_overrides(writer: SerializationWriter, bulkPostRequestBody_overrides: Partial<BulkPostRequestBody_overrides> | undefined | null = {}) : void {
-    if (bulkPostRequestBody_overrides) {
-        writer.writeObjectValue<BulkPostRequestBody_overrides_icon>("icon", bulkPostRequestBody_overrides.icon, serializeBulkPostRequestBody_overrides_icon);
-        writer.writeObjectValue<BulkPostRequestBody_overrides_labelIntl>("labelIntl", bulkPostRequestBody_overrides.labelIntl, serializeBulkPostRequestBody_overrides_labelIntl);
-        writer.writeNumberValue("order", bulkPostRequestBody_overrides.order);
-        writer.writeStringValue("routeId", bulkPostRequestBody_overrides.routeId);
-    }
+export function serializeBulkPostRequestBody_overrides(writer: SerializationWriter, bulkPostRequestBody_overrides: Partial<BulkPostRequestBody_overrides> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!bulkPostRequestBody_overrides || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<BulkPostRequestBody_overrides_icon>("icon", bulkPostRequestBody_overrides.icon, serializeBulkPostRequestBody_overrides_icon);
+    writer.writeObjectValue<BulkPostRequestBody_overrides_labelIntl>("labelIntl", bulkPostRequestBody_overrides.labelIntl, serializeBulkPostRequestBody_overrides_labelIntl);
+    writer.writeNumberValue("order", bulkPostRequestBody_overrides.order);
+    writer.writeStringValue("routeId", bulkPostRequestBody_overrides.routeId);
 }
 /**
  * Serializes information the current object
+ * @param BulkPostRequestBody_overrides_icon The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeBulkPostRequestBody_overrides_icon(writer: SerializationWriter, bulkPostRequestBody_overrides_icon: Partial<BulkPostRequestBody_overrides_icon> | undefined | null = {}) : void {
-    if (bulkPostRequestBody_overrides_icon) {
-        writer.writeStringValue("name", bulkPostRequestBody_overrides_icon.name);
-    }
+export function serializeBulkPostRequestBody_overrides_icon(writer: SerializationWriter, bulkPostRequestBody_overrides_icon: Partial<BulkPostRequestBody_overrides_icon> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!bulkPostRequestBody_overrides_icon || isSerializingDerivedType) { return; }
+    writer.writeStringValue("name", bulkPostRequestBody_overrides_icon.name);
 }
 /**
  * Serializes information the current object
+ * @param BulkPostRequestBody_overrides_labelIntl The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeBulkPostRequestBody_overrides_labelIntl(writer: SerializationWriter, bulkPostRequestBody_overrides_labelIntl: Partial<BulkPostRequestBody_overrides_labelIntl> | undefined | null = {}) : void {
-    if (bulkPostRequestBody_overrides_labelIntl) {
-        writer.writeAdditionalData(bulkPostRequestBody_overrides_labelIntl.additionalData);
-    }
+export function serializeBulkPostRequestBody_overrides_labelIntl(writer: SerializationWriter, bulkPostRequestBody_overrides_labelIntl: Partial<BulkPostRequestBody_overrides_labelIntl> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!bulkPostRequestBody_overrides_labelIntl || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(bulkPostRequestBody_overrides_labelIntl.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param BulkPostResponse The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeBulkPostResponse(writer: SerializationWriter, bulkPostResponse: Partial<BulkPostResponse> | undefined | null = {}) : void {
-    if (bulkPostResponse) {
-        writer.writeCollectionOfPrimitiveValues<string>("activationIds", bulkPostResponse.activationIds);
-    }
+export function serializeBulkPostResponse(writer: SerializationWriter, bulkPostResponse: Partial<BulkPostResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!bulkPostResponse || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfPrimitiveValues<string>("activationIds", bulkPostResponse.activationIds);
 }
 /**
  * Uri template for the request builder.
