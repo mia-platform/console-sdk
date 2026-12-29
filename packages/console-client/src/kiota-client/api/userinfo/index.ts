@@ -51,6 +51,7 @@ export function createUserinfoGetResponseFromDiscriminatorValue(parseNode: Parse
 }
 /**
  * The deserialization information for the current model
+ * @param Userinfo400Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -63,6 +64,7 @@ export function deserializeIntoUserinfo400Error(userinfo400Error: Partial<Userin
 }
 /**
  * The deserialization information for the current model
+ * @param Userinfo401Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -74,6 +76,7 @@ export function deserializeIntoUserinfo401Error(userinfo401Error: Partial<Userin
 }
 /**
  * The deserialization information for the current model
+ * @param Userinfo500Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -86,16 +89,17 @@ export function deserializeIntoUserinfo500Error(userinfo500Error: Partial<Userin
 }
 /**
  * The deserialization information for the current model
+ * @param UserinfoGetResponse The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
 export function deserializeIntoUserinfoGetResponse(userinfoGetResponse: Partial<UserinfoGetResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "email": n => { userinfoGetResponse.email = n.getStringValue(); },
-        "groups": n => { userinfoGetResponse.groups = n.getCollectionOfPrimitiveValues<string>(); },
+        "groups": n => { userinfoGetResponse.groups = n.getCollectionOfPrimitiveValues<string>("string"); },
         "metadata": n => { userinfoGetResponse.metadata = n.getObjectValue<UserinfoGetResponse_metadata>(createUserinfoGetResponse_metadataFromDiscriminatorValue); },
         "name": n => { userinfoGetResponse.name = n.getStringValue(); },
-        "permissions": n => { userinfoGetResponse.permissions = n.getCollectionOfPrimitiveValues<string>(); },
+        "permissions": n => { userinfoGetResponse.permissions = n.getCollectionOfPrimitiveValues<string>("string"); },
         "providerUserId": n => { userinfoGetResponse.providerUserId = n.getStringValue(); },
         "userId": n => { userinfoGetResponse.userId = n.getStringValue(); },
         "userSettingsURL": n => { userinfoGetResponse.userSettingsURL = n.getStringValue(); },
@@ -103,6 +107,7 @@ export function deserializeIntoUserinfoGetResponse(userinfoGetResponse: Partial<
 }
 /**
  * The deserialization information for the current model
+ * @param UserinfoGetResponse_metadata The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -112,75 +117,76 @@ export function deserializeIntoUserinfoGetResponse_metadata(userinfoGetResponse_
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param Userinfo400Error The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeUserinfo400Error(writer: SerializationWriter, userinfo400Error: Partial<Userinfo400Error> | undefined | null = {}) : void {
-    if (userinfo400Error) {
-        writer.writeStringValue("error", userinfo400Error.errorEscaped);
-        writer.writeStringValue("message", userinfo400Error.messageEscaped);
-        writer.writeNumberValue("statusCode", userinfo400Error.statusCode);
-        writer.writeAdditionalData(userinfo400Error.additionalData);
-    }
+export function serializeUserinfo400Error(writer: SerializationWriter, userinfo400Error: Partial<Userinfo400Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!userinfo400Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", userinfo400Error.errorEscaped);
+    writer.writeStringValue("message", userinfo400Error.messageEscaped);
+    writer.writeNumberValue("statusCode", userinfo400Error.statusCode);
+    writer.writeAdditionalData(userinfo400Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param Userinfo401Error The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeUserinfo401Error(writer: SerializationWriter, userinfo401Error: Partial<Userinfo401Error> | undefined | null = {}) : void {
-    if (userinfo401Error) {
-        writer.writeNumberValue("description", userinfo401Error.description);
-        writer.writeStringValue("message", userinfo401Error.messageEscaped);
-        writer.writeAdditionalData(userinfo401Error.additionalData);
-    }
+export function serializeUserinfo401Error(writer: SerializationWriter, userinfo401Error: Partial<Userinfo401Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!userinfo401Error || isSerializingDerivedType) { return; }
+    writer.writeNumberValue("description", userinfo401Error.description);
+    writer.writeStringValue("message", userinfo401Error.messageEscaped);
+    writer.writeAdditionalData(userinfo401Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param Userinfo500Error The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeUserinfo500Error(writer: SerializationWriter, userinfo500Error: Partial<Userinfo500Error> | undefined | null = {}) : void {
-    if (userinfo500Error) {
-        writer.writeStringValue("error", userinfo500Error.errorEscaped);
-        writer.writeStringValue("message", userinfo500Error.messageEscaped);
-        writer.writeNumberValue("statusCode", userinfo500Error.statusCode);
-        writer.writeAdditionalData(userinfo500Error.additionalData);
-    }
+export function serializeUserinfo500Error(writer: SerializationWriter, userinfo500Error: Partial<Userinfo500Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!userinfo500Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", userinfo500Error.errorEscaped);
+    writer.writeStringValue("message", userinfo500Error.messageEscaped);
+    writer.writeNumberValue("statusCode", userinfo500Error.statusCode);
+    writer.writeAdditionalData(userinfo500Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param UserinfoGetResponse The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeUserinfoGetResponse(writer: SerializationWriter, userinfoGetResponse: Partial<UserinfoGetResponse> | undefined | null = {}) : void {
-    if (userinfoGetResponse) {
-        writer.writeStringValue("email", userinfoGetResponse.email);
-        writer.writeCollectionOfPrimitiveValues<string>("groups", userinfoGetResponse.groups);
-        writer.writeObjectValue<UserinfoGetResponse_metadata>("metadata", userinfoGetResponse.metadata, serializeUserinfoGetResponse_metadata);
-        writer.writeStringValue("name", userinfoGetResponse.name);
-        writer.writeCollectionOfPrimitiveValues<string>("permissions", userinfoGetResponse.permissions);
-        writer.writeStringValue("providerUserId", userinfoGetResponse.providerUserId);
-        writer.writeStringValue("userId", userinfoGetResponse.userId);
-        writer.writeStringValue("userSettingsURL", userinfoGetResponse.userSettingsURL);
-        writer.writeAdditionalData(userinfoGetResponse.additionalData);
-    }
+export function serializeUserinfoGetResponse(writer: SerializationWriter, userinfoGetResponse: Partial<UserinfoGetResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!userinfoGetResponse || isSerializingDerivedType) { return; }
+    writer.writeStringValue("email", userinfoGetResponse.email);
+    writer.writeCollectionOfPrimitiveValues<string>("groups", userinfoGetResponse.groups);
+    writer.writeObjectValue<UserinfoGetResponse_metadata>("metadata", userinfoGetResponse.metadata, serializeUserinfoGetResponse_metadata);
+    writer.writeStringValue("name", userinfoGetResponse.name);
+    writer.writeCollectionOfPrimitiveValues<string>("permissions", userinfoGetResponse.permissions);
+    writer.writeStringValue("providerUserId", userinfoGetResponse.providerUserId);
+    writer.writeStringValue("userId", userinfoGetResponse.userId);
+    writer.writeStringValue("userSettingsURL", userinfoGetResponse.userSettingsURL);
+    writer.writeAdditionalData(userinfoGetResponse.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param UserinfoGetResponse_metadata The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeUserinfoGetResponse_metadata(writer: SerializationWriter, userinfoGetResponse_metadata: Partial<UserinfoGetResponse_metadata> | undefined | null = {}) : void {
-    if (userinfoGetResponse_metadata) {
-        writer.writeAdditionalData(userinfoGetResponse_metadata.additionalData);
-    }
+export function serializeUserinfoGetResponse_metadata(writer: SerializationWriter, userinfoGetResponse_metadata: Partial<UserinfoGetResponse_metadata> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!userinfoGetResponse_metadata || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(userinfoGetResponse_metadata.additionalData);
 }
 export interface Userinfo400Error extends AdditionalDataHolder, ApiError, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The error property
      */
@@ -196,10 +202,6 @@ export interface Userinfo400Error extends AdditionalDataHolder, ApiError, Parsab
 }
 export interface Userinfo401Error extends AdditionalDataHolder, ApiError, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The description property
      */
     description?: number | null;
@@ -209,10 +211,6 @@ export interface Userinfo401Error extends AdditionalDataHolder, ApiError, Parsab
     messageEscaped?: string | null;
 }
 export interface Userinfo500Error extends AdditionalDataHolder, ApiError, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The error property
      */
@@ -227,10 +225,6 @@ export interface Userinfo500Error extends AdditionalDataHolder, ApiError, Parsab
     statusCode?: number | null;
 }
 export interface UserinfoGetResponse extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The email property
      */
@@ -265,10 +259,6 @@ export interface UserinfoGetResponse extends AdditionalDataHolder, Parsable {
     userSettingsURL?: string | null;
 }
 export interface UserinfoGetResponse_metadata extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
 }
 /**
  * Builds and executes requests for operations under /api/userinfo

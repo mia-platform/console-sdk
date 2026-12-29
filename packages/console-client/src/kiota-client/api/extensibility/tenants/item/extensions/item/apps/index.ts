@@ -26,10 +26,6 @@ export interface Apps extends Parsable {
 }
 export interface Apps400Error extends AdditionalDataHolder, ApiError, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The error property
      */
     errorEscaped?: string | null;
@@ -43,10 +39,6 @@ export interface Apps400Error extends AdditionalDataHolder, ApiError, Parsable {
     statusCode?: number | null;
 }
 export interface Apps500Error extends AdditionalDataHolder, ApiError, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The error property
      */
@@ -156,12 +148,13 @@ export function createAppsPostResponseFromDiscriminatorValue(parseNode: ParseNod
 }
 /**
  * The deserialization information for the current model
+ * @param Apps The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
 export function deserializeIntoApps(apps: Partial<Apps> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "audience": n => { apps.audience = n.getCollectionOfPrimitiveValues<string>(); },
+        "audience": n => { apps.audience = n.getCollectionOfPrimitiveValues<string>("string"); },
         "id": n => { apps.id = n.getStringValue(); },
         "name": n => { apps.name = n.getStringValue(); },
         "redirectUrl": n => { apps.redirectUrl = n.getStringValue(); },
@@ -169,6 +162,7 @@ export function deserializeIntoApps(apps: Partial<Apps> | undefined = {}) : Reco
 }
 /**
  * The deserialization information for the current model
+ * @param Apps400Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -181,6 +175,7 @@ export function deserializeIntoApps400Error(apps400Error: Partial<Apps400Error> 
 }
 /**
  * The deserialization information for the current model
+ * @param Apps500Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -193,6 +188,7 @@ export function deserializeIntoApps500Error(apps500Error: Partial<Apps500Error> 
 }
 /**
  * The deserialization information for the current model
+ * @param AppsPostRequestBody The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -203,6 +199,7 @@ export function deserializeIntoAppsPostRequestBody(appsPostRequestBody: Partial<
 }
 /**
  * The deserialization information for the current model
+ * @param AppsPostResponse The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -213,62 +210,67 @@ export function deserializeIntoAppsPostResponse(appsPostResponse: Partial<AppsPo
 }
 /**
  * Serializes information the current object
+ * @param Apps The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeApps(writer: SerializationWriter, apps: Partial<Apps> | undefined | null = {}) : void {
-    if (apps) {
-        writer.writeCollectionOfPrimitiveValues<string>("audience", apps.audience);
-        writer.writeStringValue("id", apps.id);
-        writer.writeStringValue("name", apps.name);
-        writer.writeStringValue("redirectUrl", apps.redirectUrl);
-    }
+export function serializeApps(writer: SerializationWriter, apps: Partial<Apps> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!apps || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfPrimitiveValues<string>("audience", apps.audience);
+    writer.writeStringValue("id", apps.id);
+    writer.writeStringValue("name", apps.name);
+    writer.writeStringValue("redirectUrl", apps.redirectUrl);
 }
 /**
  * Serializes information the current object
+ * @param Apps400Error The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeApps400Error(writer: SerializationWriter, apps400Error: Partial<Apps400Error> | undefined | null = {}) : void {
-    if (apps400Error) {
-        writer.writeStringValue("error", apps400Error.errorEscaped);
-        writer.writeStringValue("message", apps400Error.messageEscaped);
-        writer.writeNumberValue("statusCode", apps400Error.statusCode);
-        writer.writeAdditionalData(apps400Error.additionalData);
-    }
+export function serializeApps400Error(writer: SerializationWriter, apps400Error: Partial<Apps400Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!apps400Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", apps400Error.errorEscaped);
+    writer.writeStringValue("message", apps400Error.messageEscaped);
+    writer.writeNumberValue("statusCode", apps400Error.statusCode);
+    writer.writeAdditionalData(apps400Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param Apps500Error The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeApps500Error(writer: SerializationWriter, apps500Error: Partial<Apps500Error> | undefined | null = {}) : void {
-    if (apps500Error) {
-        writer.writeStringValue("error", apps500Error.errorEscaped);
-        writer.writeStringValue("message", apps500Error.messageEscaped);
-        writer.writeNumberValue("statusCode", apps500Error.statusCode);
-        writer.writeAdditionalData(apps500Error.additionalData);
-    }
+export function serializeApps500Error(writer: SerializationWriter, apps500Error: Partial<Apps500Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!apps500Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", apps500Error.errorEscaped);
+    writer.writeStringValue("message", apps500Error.messageEscaped);
+    writer.writeNumberValue("statusCode", apps500Error.statusCode);
+    writer.writeAdditionalData(apps500Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param AppsPostRequestBody The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeAppsPostRequestBody(writer: SerializationWriter, appsPostRequestBody: Partial<AppsPostRequestBody> | undefined | null = {}) : void {
-    if (appsPostRequestBody) {
-        writer.writeStringValue("callbackUrl", appsPostRequestBody.callbackUrl);
-    }
+export function serializeAppsPostRequestBody(writer: SerializationWriter, appsPostRequestBody: Partial<AppsPostRequestBody> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!appsPostRequestBody || isSerializingDerivedType) { return; }
+    writer.writeStringValue("callbackUrl", appsPostRequestBody.callbackUrl);
 }
 /**
  * Serializes information the current object
+ * @param AppsPostResponse The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeAppsPostResponse(writer: SerializationWriter, appsPostResponse: Partial<AppsPostResponse> | undefined | null = {}) : void {
-    if (appsPostResponse) {
-        writer.writeStringValue("id", appsPostResponse.id);
-    }
+export function serializeAppsPostResponse(writer: SerializationWriter, appsPostResponse: Partial<AppsPostResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!appsPostResponse || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", appsPostResponse.id);
 }
 /**
  * Uri template for the request builder.

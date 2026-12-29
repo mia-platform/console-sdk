@@ -8,10 +8,6 @@ import { type AdditionalDataHolder, type ApiError, type BaseRequestBuilder, type
 
 export interface Activation400Error extends AdditionalDataHolder, ApiError, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The error property
      */
     errorEscaped?: string | null;
@@ -26,10 +22,6 @@ export interface Activation400Error extends AdditionalDataHolder, ApiError, Pars
 }
 export interface Activation404Error extends AdditionalDataHolder, ApiError, Parsable {
     /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
-    /**
      * The error property
      */
     errorEscaped?: string | null;
@@ -43,10 +35,6 @@ export interface Activation404Error extends AdditionalDataHolder, ApiError, Pars
     statusCode?: number | null;
 }
 export interface Activation500Error extends AdditionalDataHolder, ApiError, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The error property
      */
@@ -100,10 +88,6 @@ export interface ActivationPostRequestBody_overrides_icon extends Parsable {
     name?: string | null;
 }
 export interface ActivationPostRequestBody_overrides_labelIntl extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
 }
 export interface ActivationPostResponse extends Parsable {
     /**
@@ -209,6 +193,7 @@ export function createActivationPostResponseFromDiscriminatorValue(parseNode: Pa
 }
 /**
  * The deserialization information for the current model
+ * @param Activation400Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -221,6 +206,7 @@ export function deserializeIntoActivation400Error(activation400Error: Partial<Ac
 }
 /**
  * The deserialization information for the current model
+ * @param Activation404Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -233,6 +219,7 @@ export function deserializeIntoActivation404Error(activation404Error: Partial<Ac
 }
 /**
  * The deserialization information for the current model
+ * @param Activation500Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -245,6 +232,7 @@ export function deserializeIntoActivation500Error(activation500Error: Partial<Ac
 }
 /**
  * The deserialization information for the current model
+ * @param ActivationPostRequestBody The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -257,6 +245,7 @@ export function deserializeIntoActivationPostRequestBody(activationPostRequestBo
 }
 /**
  * The deserialization information for the current model
+ * @param ActivationPostRequestBody_overrides The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -270,6 +259,7 @@ export function deserializeIntoActivationPostRequestBody_overrides(activationPos
 }
 /**
  * The deserialization information for the current model
+ * @param ActivationPostRequestBody_overrides_icon The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -280,6 +270,7 @@ export function deserializeIntoActivationPostRequestBody_overrides_icon(activati
 }
 /**
  * The deserialization information for the current model
+ * @param ActivationPostRequestBody_overrides_labelIntl The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -289,6 +280,7 @@ export function deserializeIntoActivationPostRequestBody_overrides_labelIntl(act
 }
 /**
  * The deserialization information for the current model
+ * @param ActivationPostResponse The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -299,97 +291,105 @@ export function deserializeIntoActivationPostResponse(activationPostResponse: Pa
 }
 /**
  * Serializes information the current object
+ * @param Activation400Error The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeActivation400Error(writer: SerializationWriter, activation400Error: Partial<Activation400Error> | undefined | null = {}) : void {
-    if (activation400Error) {
-        writer.writeStringValue("error", activation400Error.errorEscaped);
-        writer.writeStringValue("message", activation400Error.messageEscaped);
-        writer.writeNumberValue("statusCode", activation400Error.statusCode);
-        writer.writeAdditionalData(activation400Error.additionalData);
-    }
+export function serializeActivation400Error(writer: SerializationWriter, activation400Error: Partial<Activation400Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!activation400Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", activation400Error.errorEscaped);
+    writer.writeStringValue("message", activation400Error.messageEscaped);
+    writer.writeNumberValue("statusCode", activation400Error.statusCode);
+    writer.writeAdditionalData(activation400Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param Activation404Error The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeActivation404Error(writer: SerializationWriter, activation404Error: Partial<Activation404Error> | undefined | null = {}) : void {
-    if (activation404Error) {
-        writer.writeStringValue("error", activation404Error.errorEscaped);
-        writer.writeStringValue("message", activation404Error.messageEscaped);
-        writer.writeNumberValue("statusCode", activation404Error.statusCode);
-        writer.writeAdditionalData(activation404Error.additionalData);
-    }
+export function serializeActivation404Error(writer: SerializationWriter, activation404Error: Partial<Activation404Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!activation404Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", activation404Error.errorEscaped);
+    writer.writeStringValue("message", activation404Error.messageEscaped);
+    writer.writeNumberValue("statusCode", activation404Error.statusCode);
+    writer.writeAdditionalData(activation404Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param Activation500Error The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeActivation500Error(writer: SerializationWriter, activation500Error: Partial<Activation500Error> | undefined | null = {}) : void {
-    if (activation500Error) {
-        writer.writeStringValue("error", activation500Error.errorEscaped);
-        writer.writeStringValue("message", activation500Error.messageEscaped);
-        writer.writeNumberValue("statusCode", activation500Error.statusCode);
-        writer.writeAdditionalData(activation500Error.additionalData);
-    }
+export function serializeActivation500Error(writer: SerializationWriter, activation500Error: Partial<Activation500Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!activation500Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", activation500Error.errorEscaped);
+    writer.writeStringValue("message", activation500Error.messageEscaped);
+    writer.writeNumberValue("statusCode", activation500Error.statusCode);
+    writer.writeAdditionalData(activation500Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param ActivationPostRequestBody The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeActivationPostRequestBody(writer: SerializationWriter, activationPostRequestBody: Partial<ActivationPostRequestBody> | undefined | null = {}) : void {
-    if (activationPostRequestBody) {
-        writer.writeStringValue("contextId", activationPostRequestBody.contextId);
-        writer.writeEnumValue<ActivationPostRequestBody_contextType>("contextType", activationPostRequestBody.contextType);
-        writer.writeCollectionOfObjectValues<ActivationPostRequestBody_overrides>("overrides", activationPostRequestBody.overrides, serializeActivationPostRequestBody_overrides);
-    }
+export function serializeActivationPostRequestBody(writer: SerializationWriter, activationPostRequestBody: Partial<ActivationPostRequestBody> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!activationPostRequestBody || isSerializingDerivedType) { return; }
+    writer.writeStringValue("contextId", activationPostRequestBody.contextId);
+    writer.writeEnumValue<ActivationPostRequestBody_contextType>("contextType", activationPostRequestBody.contextType);
+    writer.writeCollectionOfObjectValues<ActivationPostRequestBody_overrides>("overrides", activationPostRequestBody.overrides, serializeActivationPostRequestBody_overrides);
 }
 /**
  * Serializes information the current object
+ * @param ActivationPostRequestBody_overrides The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeActivationPostRequestBody_overrides(writer: SerializationWriter, activationPostRequestBody_overrides: Partial<ActivationPostRequestBody_overrides> | undefined | null = {}) : void {
-    if (activationPostRequestBody_overrides) {
-        writer.writeObjectValue<ActivationPostRequestBody_overrides_icon>("icon", activationPostRequestBody_overrides.icon, serializeActivationPostRequestBody_overrides_icon);
-        writer.writeObjectValue<ActivationPostRequestBody_overrides_labelIntl>("labelIntl", activationPostRequestBody_overrides.labelIntl, serializeActivationPostRequestBody_overrides_labelIntl);
-        writer.writeNumberValue("order", activationPostRequestBody_overrides.order);
-        writer.writeStringValue("routeId", activationPostRequestBody_overrides.routeId);
-    }
+export function serializeActivationPostRequestBody_overrides(writer: SerializationWriter, activationPostRequestBody_overrides: Partial<ActivationPostRequestBody_overrides> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!activationPostRequestBody_overrides || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<ActivationPostRequestBody_overrides_icon>("icon", activationPostRequestBody_overrides.icon, serializeActivationPostRequestBody_overrides_icon);
+    writer.writeObjectValue<ActivationPostRequestBody_overrides_labelIntl>("labelIntl", activationPostRequestBody_overrides.labelIntl, serializeActivationPostRequestBody_overrides_labelIntl);
+    writer.writeNumberValue("order", activationPostRequestBody_overrides.order);
+    writer.writeStringValue("routeId", activationPostRequestBody_overrides.routeId);
 }
 /**
  * Serializes information the current object
+ * @param ActivationPostRequestBody_overrides_icon The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeActivationPostRequestBody_overrides_icon(writer: SerializationWriter, activationPostRequestBody_overrides_icon: Partial<ActivationPostRequestBody_overrides_icon> | undefined | null = {}) : void {
-    if (activationPostRequestBody_overrides_icon) {
-        writer.writeStringValue("name", activationPostRequestBody_overrides_icon.name);
-    }
+export function serializeActivationPostRequestBody_overrides_icon(writer: SerializationWriter, activationPostRequestBody_overrides_icon: Partial<ActivationPostRequestBody_overrides_icon> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!activationPostRequestBody_overrides_icon || isSerializingDerivedType) { return; }
+    writer.writeStringValue("name", activationPostRequestBody_overrides_icon.name);
 }
 /**
  * Serializes information the current object
+ * @param ActivationPostRequestBody_overrides_labelIntl The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeActivationPostRequestBody_overrides_labelIntl(writer: SerializationWriter, activationPostRequestBody_overrides_labelIntl: Partial<ActivationPostRequestBody_overrides_labelIntl> | undefined | null = {}) : void {
-    if (activationPostRequestBody_overrides_labelIntl) {
-        writer.writeAdditionalData(activationPostRequestBody_overrides_labelIntl.additionalData);
-    }
+export function serializeActivationPostRequestBody_overrides_labelIntl(writer: SerializationWriter, activationPostRequestBody_overrides_labelIntl: Partial<ActivationPostRequestBody_overrides_labelIntl> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!activationPostRequestBody_overrides_labelIntl || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(activationPostRequestBody_overrides_labelIntl.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param ActivationPostResponse The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeActivationPostResponse(writer: SerializationWriter, activationPostResponse: Partial<ActivationPostResponse> | undefined | null = {}) : void {
-    if (activationPostResponse) {
-        writer.writeStringValue("activationId", activationPostResponse.activationId);
-    }
+export function serializeActivationPostResponse(writer: SerializationWriter, activationPostResponse: Partial<ActivationPostResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!activationPostResponse || isSerializingDerivedType) { return; }
+    writer.writeStringValue("activationId", activationPostResponse.activationId);
 }
 /**
  * Uri template for the request builder.

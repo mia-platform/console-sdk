@@ -93,7 +93,7 @@ export interface MarketplaceRequestBuilderGetQueryParameters {
 /**
  * Uri template for the request builder.
  */
-export const MarketplaceRequestBuilderUriTemplate = "{+baseurl}/api/marketplace";
+export const MarketplaceRequestBuilderUriTemplate = "{+baseurl}/api/marketplace{?availableTo*,category*,includeTenantId*,itemUrns*,lifecycleStatus*,name*,page*,perPage*,per_page*,publishOnMiaDocumentation*,resolveResourcesData*,sort*,tenantId*,types*}";
 export const GetSortQueryParameterTypeObject = {
     Name: "name",
     Minus_name: "-name",

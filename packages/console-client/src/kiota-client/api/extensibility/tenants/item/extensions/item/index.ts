@@ -124,6 +124,7 @@ export function createWithExtensionGetResponseFromDiscriminatorValue(parseNode: 
 }
 /**
  * The deserialization information for the current model
+ * @param WithExtension500Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -136,12 +137,13 @@ export function deserializeIntoWithExtension500Error(withExtension500Error: Part
 }
 /**
  * The deserialization information for the current model
+ * @param WithExtensionGetResponse The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
 export function deserializeIntoWithExtensionGetResponse(withExtensionGetResponse: Partial<WithExtensionGetResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "activationContexts": n => { withExtensionGetResponse.activationContexts = n.getCollectionOfPrimitiveValues<string>(); },
+        "activationContexts": n => { withExtensionGetResponse.activationContexts = n.getCollectionOfPrimitiveValues<string>("string"); },
         "category": n => { withExtensionGetResponse.category = n.getObjectValue<WithExtensionGetResponse_category>(createWithExtensionGetResponse_categoryFromDiscriminatorValue); },
         "configuration": n => { withExtensionGetResponse.configuration = n.getStringValue(); },
         "description": n => { withExtensionGetResponse.description = n.getStringValue(); },
@@ -153,9 +155,9 @@ export function deserializeIntoWithExtensionGetResponse(withExtensionGetResponse
         "menu": n => { withExtensionGetResponse.menu = n.getObjectValue<WithExtensionGetResponse_menu>(createWithExtensionGetResponse_menuFromDiscriminatorValue); },
         "name": n => { withExtensionGetResponse.name = n.getStringValue(); },
         "oauth2App": n => { withExtensionGetResponse.oauth2App = n.getObjectValue<WithExtensionGetResponse_oauth2App>(createWithExtensionGetResponse_oauth2AppFromDiscriminatorValue); },
-        "permissions": n => { withExtensionGetResponse.permissions = n.getCollectionOfPrimitiveValues<string>(); },
+        "permissions": n => { withExtensionGetResponse.permissions = n.getCollectionOfPrimitiveValues<string>("string"); },
         "proxy": n => { withExtensionGetResponse.proxy = n.getObjectValue<WithExtensionGetResponse_proxy>(createWithExtensionGetResponse_proxyFromDiscriminatorValue); },
-        "roleIds": n => { withExtensionGetResponse.roleIds = n.getCollectionOfPrimitiveValues<string>(); },
+        "roleIds": n => { withExtensionGetResponse.roleIds = n.getCollectionOfPrimitiveValues<string>("string"); },
         "serviceAccount": n => { withExtensionGetResponse.serviceAccount = n.getObjectValue<WithExtensionGetResponse_serviceAccount>(createWithExtensionGetResponse_serviceAccountFromDiscriminatorValue); },
         "type": n => { withExtensionGetResponse.type = n.getStringValue(); },
         "visibilities": n => { withExtensionGetResponse.visibilities = n.getCollectionOfObjectValues<WithExtensionGetResponse_visibilities>(createWithExtensionGetResponse_visibilitiesFromDiscriminatorValue); },
@@ -163,6 +165,7 @@ export function deserializeIntoWithExtensionGetResponse(withExtensionGetResponse
 }
 /**
  * The deserialization information for the current model
+ * @param WithExtensionGetResponse_category The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -175,6 +178,7 @@ export function deserializeIntoWithExtensionGetResponse_category(withExtensionGe
 }
 /**
  * The deserialization information for the current model
+ * @param WithExtensionGetResponse_category_labelIntl The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -184,6 +188,7 @@ export function deserializeIntoWithExtensionGetResponse_category_labelIntl(withE
 }
 /**
  * The deserialization information for the current model
+ * @param WithExtensionGetResponse_destination The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -195,6 +200,7 @@ export function deserializeIntoWithExtensionGetResponse_destination(withExtensio
 }
 /**
  * The deserialization information for the current model
+ * @param WithExtensionGetResponse_menu The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -207,6 +213,7 @@ export function deserializeIntoWithExtensionGetResponse_menu(withExtensionGetRes
 }
 /**
  * The deserialization information for the current model
+ * @param WithExtensionGetResponse_menu_labelIntl The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -216,12 +223,13 @@ export function deserializeIntoWithExtensionGetResponse_menu_labelIntl(withExten
 }
 /**
  * The deserialization information for the current model
+ * @param WithExtensionGetResponse_oauth2App The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
 export function deserializeIntoWithExtensionGetResponse_oauth2App(withExtensionGetResponse_oauth2App: Partial<WithExtensionGetResponse_oauth2App> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "audience": n => { withExtensionGetResponse_oauth2App.audience = n.getCollectionOfPrimitiveValues<string>(); },
+        "audience": n => { withExtensionGetResponse_oauth2App.audience = n.getCollectionOfPrimitiveValues<string>("string"); },
         "id": n => { withExtensionGetResponse_oauth2App.id = n.getStringValue(); },
         "name": n => { withExtensionGetResponse_oauth2App.name = n.getStringValue(); },
         "redirectUrl": n => { withExtensionGetResponse_oauth2App.redirectUrl = n.getStringValue(); },
@@ -229,6 +237,7 @@ export function deserializeIntoWithExtensionGetResponse_oauth2App(withExtensionG
 }
 /**
  * The deserialization information for the current model
+ * @param WithExtensionGetResponse_proxy The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -239,7 +248,7 @@ export function deserializeIntoWithExtensionGetResponse_proxy(withExtensionGetRe
         "basePath": n => { withExtensionGetResponse_proxy.basePath = n.getStringValue(); },
         "clientId": n => { withExtensionGetResponse_proxy.clientId = n.getStringValue(); },
         "grantType": n => { withExtensionGetResponse_proxy.grantType = n.getStringValue(); },
-        "headersToProxy": n => { withExtensionGetResponse_proxy.headersToProxy = n.getCollectionOfPrimitiveValues<string>(); },
+        "headersToProxy": n => { withExtensionGetResponse_proxy.headersToProxy = n.getCollectionOfPrimitiveValues<string>("string"); },
         "targetBaseUrl": n => { withExtensionGetResponse_proxy.targetBaseUrl = n.getStringValue(); },
         "tokenIssuerUrl": n => { withExtensionGetResponse_proxy.tokenIssuerUrl = n.getStringValue(); },
         "username": n => { withExtensionGetResponse_proxy.username = n.getStringValue(); },
@@ -247,6 +256,7 @@ export function deserializeIntoWithExtensionGetResponse_proxy(withExtensionGetRe
 }
 /**
  * The deserialization information for the current model
+ * @param WithExtensionGetResponse_serviceAccount The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -254,7 +264,7 @@ export function deserializeIntoWithExtensionGetResponse_serviceAccount(withExten
     return {
         "authMethod": n => { withExtensionGetResponse_serviceAccount.authMethod = n.getStringValue(); },
         "clientId": n => { withExtensionGetResponse_serviceAccount.clientId = n.getStringValue(); },
-        "companyRoles": n => { withExtensionGetResponse_serviceAccount.companyRoles = n.getCollectionOfPrimitiveValues<string>(); },
+        "companyRoles": n => { withExtensionGetResponse_serviceAccount.companyRoles = n.getCollectionOfPrimitiveValues<string>("string"); },
         "lastLogin": n => { withExtensionGetResponse_serviceAccount.lastLogin = n.getStringValue(); },
         "metadata": n => { withExtensionGetResponse_serviceAccount.metadata = n.getObjectValue<WithExtensionGetResponse_serviceAccount_metadata>(createWithExtensionGetResponse_serviceAccount_metadataFromDiscriminatorValue); },
         "name": n => { withExtensionGetResponse_serviceAccount.name = n.getStringValue(); },
@@ -262,6 +272,7 @@ export function deserializeIntoWithExtensionGetResponse_serviceAccount(withExten
 }
 /**
  * The deserialization information for the current model
+ * @param WithExtensionGetResponse_serviceAccount_metadata The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -274,6 +285,7 @@ export function deserializeIntoWithExtensionGetResponse_serviceAccount_metadata(
 }
 /**
  * The deserialization information for the current model
+ * @param WithExtensionGetResponse_visibilities The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -285,173 +297,181 @@ export function deserializeIntoWithExtensionGetResponse_visibilities(withExtensi
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WithExtension500Error The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeWithExtension500Error(writer: SerializationWriter, withExtension500Error: Partial<WithExtension500Error> | undefined | null = {}) : void {
-    if (withExtension500Error) {
-        writer.writeStringValue("error", withExtension500Error.errorEscaped);
-        writer.writeStringValue("message", withExtension500Error.messageEscaped);
-        writer.writeNumberValue("statusCode", withExtension500Error.statusCode);
-        writer.writeAdditionalData(withExtension500Error.additionalData);
-    }
+export function serializeWithExtension500Error(writer: SerializationWriter, withExtension500Error: Partial<WithExtension500Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!withExtension500Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", withExtension500Error.errorEscaped);
+    writer.writeStringValue("message", withExtension500Error.messageEscaped);
+    writer.writeNumberValue("statusCode", withExtension500Error.statusCode);
+    writer.writeAdditionalData(withExtension500Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WithExtensionGetResponse The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeWithExtensionGetResponse(writer: SerializationWriter, withExtensionGetResponse: Partial<WithExtensionGetResponse> | undefined | null = {}) : void {
-    if (withExtensionGetResponse) {
-        writer.writeCollectionOfPrimitiveValues<string>("activationContexts", withExtensionGetResponse.activationContexts);
-        writer.writeObjectValue<WithExtensionGetResponse_category>("category", withExtensionGetResponse.category, serializeWithExtensionGetResponse_category);
-        writer.writeStringValue("configuration", withExtensionGetResponse.configuration);
-        writer.writeStringValue("description", withExtensionGetResponse.description);
-        writer.writeObjectValue<WithExtensionGetResponse_destination>("destination", withExtensionGetResponse.destination, serializeWithExtensionGetResponse_destination);
-        writer.writeStringValue("entry", withExtensionGetResponse.entry);
-        writer.writeStringValue("extensionId", withExtensionGetResponse.extensionId);
-        writer.writeStringValue("iconName", withExtensionGetResponse.iconName);
-        writer.writeStringValue("_id", withExtensionGetResponse.id);
-        writer.writeObjectValue<WithExtensionGetResponse_menu>("menu", withExtensionGetResponse.menu, serializeWithExtensionGetResponse_menu);
-        writer.writeStringValue("name", withExtensionGetResponse.name);
-        writer.writeObjectValue<WithExtensionGetResponse_oauth2App>("oauth2App", withExtensionGetResponse.oauth2App, serializeWithExtensionGetResponse_oauth2App);
-        writer.writeCollectionOfPrimitiveValues<string>("permissions", withExtensionGetResponse.permissions);
-        writer.writeObjectValue<WithExtensionGetResponse_proxy>("proxy", withExtensionGetResponse.proxy, serializeWithExtensionGetResponse_proxy);
-        writer.writeCollectionOfPrimitiveValues<string>("roleIds", withExtensionGetResponse.roleIds);
-        writer.writeObjectValue<WithExtensionGetResponse_serviceAccount>("serviceAccount", withExtensionGetResponse.serviceAccount, serializeWithExtensionGetResponse_serviceAccount);
-        writer.writeStringValue("type", withExtensionGetResponse.type);
-        writer.writeCollectionOfObjectValues<WithExtensionGetResponse_visibilities>("visibilities", withExtensionGetResponse.visibilities, serializeWithExtensionGetResponse_visibilities);
-    }
+export function serializeWithExtensionGetResponse(writer: SerializationWriter, withExtensionGetResponse: Partial<WithExtensionGetResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!withExtensionGetResponse || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfPrimitiveValues<string>("activationContexts", withExtensionGetResponse.activationContexts);
+    writer.writeObjectValue<WithExtensionGetResponse_category>("category", withExtensionGetResponse.category, serializeWithExtensionGetResponse_category);
+    writer.writeStringValue("configuration", withExtensionGetResponse.configuration);
+    writer.writeStringValue("description", withExtensionGetResponse.description);
+    writer.writeObjectValue<WithExtensionGetResponse_destination>("destination", withExtensionGetResponse.destination, serializeWithExtensionGetResponse_destination);
+    writer.writeStringValue("entry", withExtensionGetResponse.entry);
+    writer.writeStringValue("extensionId", withExtensionGetResponse.extensionId);
+    writer.writeStringValue("iconName", withExtensionGetResponse.iconName);
+    writer.writeStringValue("_id", withExtensionGetResponse.id);
+    writer.writeObjectValue<WithExtensionGetResponse_menu>("menu", withExtensionGetResponse.menu, serializeWithExtensionGetResponse_menu);
+    writer.writeStringValue("name", withExtensionGetResponse.name);
+    writer.writeObjectValue<WithExtensionGetResponse_oauth2App>("oauth2App", withExtensionGetResponse.oauth2App, serializeWithExtensionGetResponse_oauth2App);
+    writer.writeCollectionOfPrimitiveValues<string>("permissions", withExtensionGetResponse.permissions);
+    writer.writeObjectValue<WithExtensionGetResponse_proxy>("proxy", withExtensionGetResponse.proxy, serializeWithExtensionGetResponse_proxy);
+    writer.writeCollectionOfPrimitiveValues<string>("roleIds", withExtensionGetResponse.roleIds);
+    writer.writeObjectValue<WithExtensionGetResponse_serviceAccount>("serviceAccount", withExtensionGetResponse.serviceAccount, serializeWithExtensionGetResponse_serviceAccount);
+    writer.writeStringValue("type", withExtensionGetResponse.type);
+    writer.writeCollectionOfObjectValues<WithExtensionGetResponse_visibilities>("visibilities", withExtensionGetResponse.visibilities, serializeWithExtensionGetResponse_visibilities);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WithExtensionGetResponse_category The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeWithExtensionGetResponse_category(writer: SerializationWriter, withExtensionGetResponse_category: Partial<WithExtensionGetResponse_category> | undefined | null = {}) : void {
-    if (withExtensionGetResponse_category) {
-        writer.writeStringValue("id", withExtensionGetResponse_category.id);
-        writer.writeObjectValue<WithExtensionGetResponse_category_labelIntl>("labelIntl", withExtensionGetResponse_category.labelIntl, serializeWithExtensionGetResponse_category_labelIntl);
-        writer.writeNumberValue("order", withExtensionGetResponse_category.order);
-    }
+export function serializeWithExtensionGetResponse_category(writer: SerializationWriter, withExtensionGetResponse_category: Partial<WithExtensionGetResponse_category> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!withExtensionGetResponse_category || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", withExtensionGetResponse_category.id);
+    writer.writeObjectValue<WithExtensionGetResponse_category_labelIntl>("labelIntl", withExtensionGetResponse_category.labelIntl, serializeWithExtensionGetResponse_category_labelIntl);
+    writer.writeNumberValue("order", withExtensionGetResponse_category.order);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WithExtensionGetResponse_category_labelIntl The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeWithExtensionGetResponse_category_labelIntl(writer: SerializationWriter, withExtensionGetResponse_category_labelIntl: Partial<WithExtensionGetResponse_category_labelIntl> | undefined | null = {}) : void {
-    if (withExtensionGetResponse_category_labelIntl) {
-        writer.writeAdditionalData(withExtensionGetResponse_category_labelIntl.additionalData);
-    }
+export function serializeWithExtensionGetResponse_category_labelIntl(writer: SerializationWriter, withExtensionGetResponse_category_labelIntl: Partial<WithExtensionGetResponse_category_labelIntl> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!withExtensionGetResponse_category_labelIntl || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(withExtensionGetResponse_category_labelIntl.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WithExtensionGetResponse_destination The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeWithExtensionGetResponse_destination(writer: SerializationWriter, withExtensionGetResponse_destination: Partial<WithExtensionGetResponse_destination> | undefined | null = {}) : void {
-    if (withExtensionGetResponse_destination) {
-        writer.writeStringValue("id", withExtensionGetResponse_destination.id);
-        writer.writeStringValue("path", withExtensionGetResponse_destination.path);
-    }
+export function serializeWithExtensionGetResponse_destination(writer: SerializationWriter, withExtensionGetResponse_destination: Partial<WithExtensionGetResponse_destination> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!withExtensionGetResponse_destination || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", withExtensionGetResponse_destination.id);
+    writer.writeStringValue("path", withExtensionGetResponse_destination.path);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WithExtensionGetResponse_menu The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeWithExtensionGetResponse_menu(writer: SerializationWriter, withExtensionGetResponse_menu: Partial<WithExtensionGetResponse_menu> | undefined | null = {}) : void {
-    if (withExtensionGetResponse_menu) {
-        writer.writeStringValue("id", withExtensionGetResponse_menu.id);
-        writer.writeObjectValue<WithExtensionGetResponse_menu_labelIntl>("labelIntl", withExtensionGetResponse_menu.labelIntl, serializeWithExtensionGetResponse_menu_labelIntl);
-        writer.writeNumberValue("order", withExtensionGetResponse_menu.order);
-    }
+export function serializeWithExtensionGetResponse_menu(writer: SerializationWriter, withExtensionGetResponse_menu: Partial<WithExtensionGetResponse_menu> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!withExtensionGetResponse_menu || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", withExtensionGetResponse_menu.id);
+    writer.writeObjectValue<WithExtensionGetResponse_menu_labelIntl>("labelIntl", withExtensionGetResponse_menu.labelIntl, serializeWithExtensionGetResponse_menu_labelIntl);
+    writer.writeNumberValue("order", withExtensionGetResponse_menu.order);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WithExtensionGetResponse_menu_labelIntl The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeWithExtensionGetResponse_menu_labelIntl(writer: SerializationWriter, withExtensionGetResponse_menu_labelIntl: Partial<WithExtensionGetResponse_menu_labelIntl> | undefined | null = {}) : void {
-    if (withExtensionGetResponse_menu_labelIntl) {
-        writer.writeAdditionalData(withExtensionGetResponse_menu_labelIntl.additionalData);
-    }
+export function serializeWithExtensionGetResponse_menu_labelIntl(writer: SerializationWriter, withExtensionGetResponse_menu_labelIntl: Partial<WithExtensionGetResponse_menu_labelIntl> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!withExtensionGetResponse_menu_labelIntl || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(withExtensionGetResponse_menu_labelIntl.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WithExtensionGetResponse_oauth2App The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeWithExtensionGetResponse_oauth2App(writer: SerializationWriter, withExtensionGetResponse_oauth2App: Partial<WithExtensionGetResponse_oauth2App> | undefined | null = {}) : void {
-    if (withExtensionGetResponse_oauth2App) {
-        writer.writeCollectionOfPrimitiveValues<string>("audience", withExtensionGetResponse_oauth2App.audience);
-        writer.writeStringValue("id", withExtensionGetResponse_oauth2App.id);
-        writer.writeStringValue("name", withExtensionGetResponse_oauth2App.name);
-        writer.writeStringValue("redirectUrl", withExtensionGetResponse_oauth2App.redirectUrl);
-    }
+export function serializeWithExtensionGetResponse_oauth2App(writer: SerializationWriter, withExtensionGetResponse_oauth2App: Partial<WithExtensionGetResponse_oauth2App> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!withExtensionGetResponse_oauth2App || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfPrimitiveValues<string>("audience", withExtensionGetResponse_oauth2App.audience);
+    writer.writeStringValue("id", withExtensionGetResponse_oauth2App.id);
+    writer.writeStringValue("name", withExtensionGetResponse_oauth2App.name);
+    writer.writeStringValue("redirectUrl", withExtensionGetResponse_oauth2App.redirectUrl);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WithExtensionGetResponse_proxy The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeWithExtensionGetResponse_proxy(writer: SerializationWriter, withExtensionGetResponse_proxy: Partial<WithExtensionGetResponse_proxy> | undefined | null = {}) : void {
-    if (withExtensionGetResponse_proxy) {
-        writer.writeStringValue("authentication", withExtensionGetResponse_proxy.authentication);
-        writer.writeStringValue("authType", withExtensionGetResponse_proxy.authType);
-        writer.writeStringValue("basePath", withExtensionGetResponse_proxy.basePath);
-        writer.writeStringValue("clientId", withExtensionGetResponse_proxy.clientId);
-        writer.writeStringValue("grantType", withExtensionGetResponse_proxy.grantType);
-        writer.writeCollectionOfPrimitiveValues<string>("headersToProxy", withExtensionGetResponse_proxy.headersToProxy);
-        writer.writeStringValue("targetBaseUrl", withExtensionGetResponse_proxy.targetBaseUrl);
-        writer.writeStringValue("tokenIssuerUrl", withExtensionGetResponse_proxy.tokenIssuerUrl);
-        writer.writeStringValue("username", withExtensionGetResponse_proxy.username);
-    }
+export function serializeWithExtensionGetResponse_proxy(writer: SerializationWriter, withExtensionGetResponse_proxy: Partial<WithExtensionGetResponse_proxy> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!withExtensionGetResponse_proxy || isSerializingDerivedType) { return; }
+    writer.writeStringValue("authentication", withExtensionGetResponse_proxy.authentication);
+    writer.writeStringValue("authType", withExtensionGetResponse_proxy.authType);
+    writer.writeStringValue("basePath", withExtensionGetResponse_proxy.basePath);
+    writer.writeStringValue("clientId", withExtensionGetResponse_proxy.clientId);
+    writer.writeStringValue("grantType", withExtensionGetResponse_proxy.grantType);
+    writer.writeCollectionOfPrimitiveValues<string>("headersToProxy", withExtensionGetResponse_proxy.headersToProxy);
+    writer.writeStringValue("targetBaseUrl", withExtensionGetResponse_proxy.targetBaseUrl);
+    writer.writeStringValue("tokenIssuerUrl", withExtensionGetResponse_proxy.tokenIssuerUrl);
+    writer.writeStringValue("username", withExtensionGetResponse_proxy.username);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WithExtensionGetResponse_serviceAccount The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeWithExtensionGetResponse_serviceAccount(writer: SerializationWriter, withExtensionGetResponse_serviceAccount: Partial<WithExtensionGetResponse_serviceAccount> | undefined | null = {}) : void {
-    if (withExtensionGetResponse_serviceAccount) {
-        writer.writeStringValue("authMethod", withExtensionGetResponse_serviceAccount.authMethod);
-        writer.writeStringValue("clientId", withExtensionGetResponse_serviceAccount.clientId);
-        writer.writeCollectionOfPrimitiveValues<string>("companyRoles", withExtensionGetResponse_serviceAccount.companyRoles);
-        writer.writeStringValue("lastLogin", withExtensionGetResponse_serviceAccount.lastLogin);
-        writer.writeObjectValue<WithExtensionGetResponse_serviceAccount_metadata>("metadata", withExtensionGetResponse_serviceAccount.metadata, serializeWithExtensionGetResponse_serviceAccount_metadata);
-        writer.writeStringValue("name", withExtensionGetResponse_serviceAccount.name);
-    }
+export function serializeWithExtensionGetResponse_serviceAccount(writer: SerializationWriter, withExtensionGetResponse_serviceAccount: Partial<WithExtensionGetResponse_serviceAccount> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!withExtensionGetResponse_serviceAccount || isSerializingDerivedType) { return; }
+    writer.writeStringValue("authMethod", withExtensionGetResponse_serviceAccount.authMethod);
+    writer.writeStringValue("clientId", withExtensionGetResponse_serviceAccount.clientId);
+    writer.writeCollectionOfPrimitiveValues<string>("companyRoles", withExtensionGetResponse_serviceAccount.companyRoles);
+    writer.writeStringValue("lastLogin", withExtensionGetResponse_serviceAccount.lastLogin);
+    writer.writeObjectValue<WithExtensionGetResponse_serviceAccount_metadata>("metadata", withExtensionGetResponse_serviceAccount.metadata, serializeWithExtensionGetResponse_serviceAccount_metadata);
+    writer.writeStringValue("name", withExtensionGetResponse_serviceAccount.name);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WithExtensionGetResponse_serviceAccount_metadata The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeWithExtensionGetResponse_serviceAccount_metadata(writer: SerializationWriter, withExtensionGetResponse_serviceAccount_metadata: Partial<WithExtensionGetResponse_serviceAccount_metadata> | undefined | null = {}) : void {
-    if (withExtensionGetResponse_serviceAccount_metadata) {
-        writer.writeStringValue("ownerId", withExtensionGetResponse_serviceAccount_metadata.ownerId);
-        writer.writeStringValue("ownerType", withExtensionGetResponse_serviceAccount_metadata.ownerType);
-        writer.writeStringValue("tenantId", withExtensionGetResponse_serviceAccount_metadata.tenantId);
-    }
+export function serializeWithExtensionGetResponse_serviceAccount_metadata(writer: SerializationWriter, withExtensionGetResponse_serviceAccount_metadata: Partial<WithExtensionGetResponse_serviceAccount_metadata> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!withExtensionGetResponse_serviceAccount_metadata || isSerializingDerivedType) { return; }
+    writer.writeStringValue("ownerId", withExtensionGetResponse_serviceAccount_metadata.ownerId);
+    writer.writeStringValue("ownerType", withExtensionGetResponse_serviceAccount_metadata.ownerType);
+    writer.writeStringValue("tenantId", withExtensionGetResponse_serviceAccount_metadata.tenantId);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WithExtensionGetResponse_visibilities The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeWithExtensionGetResponse_visibilities(writer: SerializationWriter, withExtensionGetResponse_visibilities: Partial<WithExtensionGetResponse_visibilities> | undefined | null = {}) : void {
-    if (withExtensionGetResponse_visibilities) {
-        writer.writeStringValue("contextId", withExtensionGetResponse_visibilities.contextId);
-        writer.writeStringValue("contextType", withExtensionGetResponse_visibilities.contextType);
-    }
+export function serializeWithExtensionGetResponse_visibilities(writer: SerializationWriter, withExtensionGetResponse_visibilities: Partial<WithExtensionGetResponse_visibilities> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!withExtensionGetResponse_visibilities || isSerializingDerivedType) { return; }
+    writer.writeStringValue("contextId", withExtensionGetResponse_visibilities.contextId);
+    writer.writeStringValue("contextType", withExtensionGetResponse_visibilities.contextType);
 }
 export interface WithExtension500Error extends AdditionalDataHolder, ApiError, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The error property
      */
@@ -499,7 +519,7 @@ export interface WithExtensionGetResponse extends Parsable {
      */
     iconName?: string | null;
     /**
-     * The _id property
+     * The id property
      */
     id?: string | null;
     /**
@@ -554,10 +574,6 @@ export interface WithExtensionGetResponse_category extends Parsable {
     order?: number | null;
 }
 export interface WithExtensionGetResponse_category_labelIntl extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
 }
 export interface WithExtensionGetResponse_destination extends Parsable {
     /**
@@ -584,10 +600,6 @@ export interface WithExtensionGetResponse_menu extends Parsable {
     order?: number | null;
 }
 export interface WithExtensionGetResponse_menu_labelIntl extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
 }
 export interface WithExtensionGetResponse_oauth2App extends Parsable {
     /**

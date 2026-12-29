@@ -78,6 +78,7 @@ export function createServiceAccountPostResponseFromDiscriminatorValue(parseNode
 }
 /**
  * The deserialization information for the current model
+ * @param ServiceAccount400Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -90,6 +91,7 @@ export function deserializeIntoServiceAccount400Error(serviceAccount400Error: Pa
 }
 /**
  * The deserialization information for the current model
+ * @param ServiceAccount500Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -102,6 +104,7 @@ export function deserializeIntoServiceAccount500Error(serviceAccount500Error: Pa
 }
 /**
  * The deserialization information for the current model
+ * @param ServiceAccountPostRequestBody The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -116,6 +119,7 @@ export function deserializeIntoServiceAccountPostRequestBody(serviceAccountPostR
 }
 /**
  * The deserialization information for the current model
+ * @param ServiceAccountPostRequestBody_projectsRole The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -128,6 +132,7 @@ export function deserializeIntoServiceAccountPostRequestBody_projectsRole(servic
 }
 /**
  * The deserialization information for the current model
+ * @param ServiceAccountPostRequestBody_projectsRole_environmentsRole The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -139,6 +144,7 @@ export function deserializeIntoServiceAccountPostRequestBody_projectsRole_enviro
 }
 /**
  * The deserialization information for the current model
+ * @param ServiceAccountPostRequestBody_publicKey The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -148,6 +154,7 @@ export function deserializeIntoServiceAccountPostRequestBody_publicKey(serviceAc
 }
 /**
  * The deserialization information for the current model
+ * @param ServiceAccountPostResponse The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -163,6 +170,7 @@ export function deserializeIntoServiceAccountPostResponse(serviceAccountPostResp
 }
 /**
  * The deserialization information for the current model
+ * @param ServiceAccountPostResponse_projects The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -172,107 +180,111 @@ export function deserializeIntoServiceAccountPostResponse_projects(serviceAccoun
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ServiceAccount400Error The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeServiceAccount400Error(writer: SerializationWriter, serviceAccount400Error: Partial<ServiceAccount400Error> | undefined | null = {}) : void {
-    if (serviceAccount400Error) {
-        writer.writeStringValue("error", serviceAccount400Error.errorEscaped);
-        writer.writeStringValue("message", serviceAccount400Error.messageEscaped);
-        writer.writeNumberValue("statusCode", serviceAccount400Error.statusCode);
-        writer.writeAdditionalData(serviceAccount400Error.additionalData);
-    }
+export function serializeServiceAccount400Error(writer: SerializationWriter, serviceAccount400Error: Partial<ServiceAccount400Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!serviceAccount400Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", serviceAccount400Error.errorEscaped);
+    writer.writeStringValue("message", serviceAccount400Error.messageEscaped);
+    writer.writeNumberValue("statusCode", serviceAccount400Error.statusCode);
+    writer.writeAdditionalData(serviceAccount400Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ServiceAccount500Error The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeServiceAccount500Error(writer: SerializationWriter, serviceAccount500Error: Partial<ServiceAccount500Error> | undefined | null = {}) : void {
-    if (serviceAccount500Error) {
-        writer.writeStringValue("error", serviceAccount500Error.errorEscaped);
-        writer.writeStringValue("message", serviceAccount500Error.messageEscaped);
-        writer.writeNumberValue("statusCode", serviceAccount500Error.statusCode);
-        writer.writeAdditionalData(serviceAccount500Error.additionalData);
-    }
+export function serializeServiceAccount500Error(writer: SerializationWriter, serviceAccount500Error: Partial<ServiceAccount500Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!serviceAccount500Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", serviceAccount500Error.errorEscaped);
+    writer.writeStringValue("message", serviceAccount500Error.messageEscaped);
+    writer.writeNumberValue("statusCode", serviceAccount500Error.statusCode);
+    writer.writeAdditionalData(serviceAccount500Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ServiceAccountPostRequestBody The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeServiceAccountPostRequestBody(writer: SerializationWriter, serviceAccountPostRequestBody: Partial<ServiceAccountPostRequestBody> | undefined | null = {}) : void {
-    if (serviceAccountPostRequestBody) {
-        writer.writeStringValue("name", serviceAccountPostRequestBody.name);
-        writer.writeCollectionOfObjectValues<ServiceAccountPostRequestBody_projectsRole>("projectsRole", serviceAccountPostRequestBody.projectsRole, serializeServiceAccountPostRequestBody_projectsRole);
-        writer.writeObjectValue<ServiceAccountPostRequestBody_publicKey>("publicKey", serviceAccountPostRequestBody.publicKey, serializeServiceAccountPostRequestBody_publicKey);
-        writer.writeStringValue("role", serviceAccountPostRequestBody.role);
-        writer.writeStringValue("tokenEndpointAuthMethod", serviceAccountPostRequestBody.tokenEndpointAuthMethod);
-    }
+export function serializeServiceAccountPostRequestBody(writer: SerializationWriter, serviceAccountPostRequestBody: Partial<ServiceAccountPostRequestBody> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!serviceAccountPostRequestBody || isSerializingDerivedType) { return; }
+    writer.writeStringValue("name", serviceAccountPostRequestBody.name);
+    writer.writeCollectionOfObjectValues<ServiceAccountPostRequestBody_projectsRole>("projectsRole", serviceAccountPostRequestBody.projectsRole, serializeServiceAccountPostRequestBody_projectsRole);
+    writer.writeObjectValue<ServiceAccountPostRequestBody_publicKey>("publicKey", serviceAccountPostRequestBody.publicKey, serializeServiceAccountPostRequestBody_publicKey);
+    writer.writeStringValue("role", serviceAccountPostRequestBody.role);
+    writer.writeStringValue("tokenEndpointAuthMethod", serviceAccountPostRequestBody.tokenEndpointAuthMethod);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ServiceAccountPostRequestBody_projectsRole The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeServiceAccountPostRequestBody_projectsRole(writer: SerializationWriter, serviceAccountPostRequestBody_projectsRole: Partial<ServiceAccountPostRequestBody_projectsRole> | undefined | null = {}) : void {
-    if (serviceAccountPostRequestBody_projectsRole) {
-        writer.writeCollectionOfObjectValues<ServiceAccountPostRequestBody_projectsRole_environmentsRole>("environmentsRole", serviceAccountPostRequestBody_projectsRole.environmentsRole, serializeServiceAccountPostRequestBody_projectsRole_environmentsRole);
-        writer.writeStringValue("projectId", serviceAccountPostRequestBody_projectsRole.projectId);
-        writer.writeStringValue("role", serviceAccountPostRequestBody_projectsRole.role);
-    }
+export function serializeServiceAccountPostRequestBody_projectsRole(writer: SerializationWriter, serviceAccountPostRequestBody_projectsRole: Partial<ServiceAccountPostRequestBody_projectsRole> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!serviceAccountPostRequestBody_projectsRole || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfObjectValues<ServiceAccountPostRequestBody_projectsRole_environmentsRole>("environmentsRole", serviceAccountPostRequestBody_projectsRole.environmentsRole, serializeServiceAccountPostRequestBody_projectsRole_environmentsRole);
+    writer.writeStringValue("projectId", serviceAccountPostRequestBody_projectsRole.projectId);
+    writer.writeStringValue("role", serviceAccountPostRequestBody_projectsRole.role);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ServiceAccountPostRequestBody_projectsRole_environmentsRole The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeServiceAccountPostRequestBody_projectsRole_environmentsRole(writer: SerializationWriter, serviceAccountPostRequestBody_projectsRole_environmentsRole: Partial<ServiceAccountPostRequestBody_projectsRole_environmentsRole> | undefined | null = {}) : void {
-    if (serviceAccountPostRequestBody_projectsRole_environmentsRole) {
-        writer.writeStringValue("envId", serviceAccountPostRequestBody_projectsRole_environmentsRole.envId);
-        writer.writeStringValue("role", serviceAccountPostRequestBody_projectsRole_environmentsRole.role);
-    }
+export function serializeServiceAccountPostRequestBody_projectsRole_environmentsRole(writer: SerializationWriter, serviceAccountPostRequestBody_projectsRole_environmentsRole: Partial<ServiceAccountPostRequestBody_projectsRole_environmentsRole> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!serviceAccountPostRequestBody_projectsRole_environmentsRole || isSerializingDerivedType) { return; }
+    writer.writeStringValue("envId", serviceAccountPostRequestBody_projectsRole_environmentsRole.envId);
+    writer.writeStringValue("role", serviceAccountPostRequestBody_projectsRole_environmentsRole.role);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ServiceAccountPostRequestBody_publicKey The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeServiceAccountPostRequestBody_publicKey(writer: SerializationWriter, serviceAccountPostRequestBody_publicKey: Partial<ServiceAccountPostRequestBody_publicKey> | undefined | null = {}) : void {
-    if (serviceAccountPostRequestBody_publicKey) {
-        writer.writeAdditionalData(serviceAccountPostRequestBody_publicKey.additionalData);
-    }
+export function serializeServiceAccountPostRequestBody_publicKey(writer: SerializationWriter, serviceAccountPostRequestBody_publicKey: Partial<ServiceAccountPostRequestBody_publicKey> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!serviceAccountPostRequestBody_publicKey || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(serviceAccountPostRequestBody_publicKey.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ServiceAccountPostResponse The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeServiceAccountPostResponse(writer: SerializationWriter, serviceAccountPostResponse: Partial<ServiceAccountPostResponse> | undefined | null = {}) : void {
-    if (serviceAccountPostResponse) {
-        writer.writeStringValue("clientId", serviceAccountPostResponse.clientId);
-        writer.writeNumberValue("clientIdIssuedAt", serviceAccountPostResponse.clientIdIssuedAt);
-        writer.writeStringValue("clientSecret", serviceAccountPostResponse.clientSecret);
-        writer.writeNumberValue("clientSecretExpiresAt", serviceAccountPostResponse.clientSecretExpiresAt);
-        writer.writeStringValue("company", serviceAccountPostResponse.company);
-        writer.writeObjectValue<ServiceAccountPostResponse_projects>("projects", serviceAccountPostResponse.projects, serializeServiceAccountPostResponse_projects);
-    }
+export function serializeServiceAccountPostResponse(writer: SerializationWriter, serviceAccountPostResponse: Partial<ServiceAccountPostResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!serviceAccountPostResponse || isSerializingDerivedType) { return; }
+    writer.writeStringValue("clientId", serviceAccountPostResponse.clientId);
+    writer.writeNumberValue("clientIdIssuedAt", serviceAccountPostResponse.clientIdIssuedAt);
+    writer.writeStringValue("clientSecret", serviceAccountPostResponse.clientSecret);
+    writer.writeNumberValue("clientSecretExpiresAt", serviceAccountPostResponse.clientSecretExpiresAt);
+    writer.writeStringValue("company", serviceAccountPostResponse.company);
+    writer.writeObjectValue<ServiceAccountPostResponse_projects>("projects", serviceAccountPostResponse.projects, serializeServiceAccountPostResponse_projects);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ServiceAccountPostResponse_projects The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeServiceAccountPostResponse_projects(writer: SerializationWriter, serviceAccountPostResponse_projects: Partial<ServiceAccountPostResponse_projects> | undefined | null = {}) : void {
-    if (serviceAccountPostResponse_projects) {
-        writer.writeAdditionalData(serviceAccountPostResponse_projects.additionalData);
-    }
+export function serializeServiceAccountPostResponse_projects(writer: SerializationWriter, serviceAccountPostResponse_projects: Partial<ServiceAccountPostResponse_projects> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!serviceAccountPostResponse_projects || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(serviceAccountPostResponse_projects.additionalData);
 }
 export interface ServiceAccount400Error extends AdditionalDataHolder, ApiError, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The error property
      */
@@ -287,10 +299,6 @@ export interface ServiceAccount400Error extends AdditionalDataHolder, ApiError, 
     statusCode?: number | null;
 }
 export interface ServiceAccount500Error extends AdditionalDataHolder, ApiError, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The error property
      */
@@ -351,10 +359,6 @@ export interface ServiceAccountPostRequestBody_projectsRole_environmentsRole ext
     role?: string | null;
 }
 export interface ServiceAccountPostRequestBody_publicKey extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
 }
 export interface ServiceAccountPostResponse extends Parsable {
     /**
@@ -383,10 +387,6 @@ export interface ServiceAccountPostResponse extends Parsable {
     projects?: ServiceAccountPostResponse_projects | null;
 }
 export interface ServiceAccountPostResponse_projects extends AdditionalDataHolder, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
 }
 /**
  * Builds and executes requests for operations under /api/extensibility/tenants/{tenantId}/extensions/{extensionId}/service-account

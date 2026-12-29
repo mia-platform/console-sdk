@@ -17,7 +17,7 @@
  */
 
 /* eslint-disable max-len */
-import { AuthenticationProvider, BackingStoreFactory, ErrorMappings, Parsable, ParsableFactory, ParseNodeFactory, ParseNodeFactoryRegistry, PrimitiveTypesForDeserialization, PrimitiveTypesForDeserializationType, RequestAdapter, RequestInformation, SerializationWriterFactory, SerializationWriterFactoryRegistry } from '@microsoft/kiota-abstractions'
+import { AuthenticationProvider, BackingStoreFactory, ErrorMappings, InMemoryBackingStoreFactory, Parsable, ParsableFactory, ParseNodeFactory, ParseNodeFactoryRegistry, PrimitiveTypesForDeserialization, PrimitiveTypesForDeserializationType, RequestAdapter, RequestInformation, SerializationWriterFactory, SerializationWriterFactoryRegistry } from '@microsoft/kiota-abstractions'
 import { AxiosRequestHeaders } from 'axios'
 
 import { AxiosClientRequestConfig, AxiosClientResponse } from '.'
@@ -26,6 +26,8 @@ import { InvalidArgumentError } from './errors'
 
 export class AxiosRequestAdapter implements RequestAdapter {
   public baseUrl = ''
+
+  private readonly backingStoreFactory: BackingStoreFactory = new InMemoryBackingStoreFactory()
 
   private defaultRequestConfig = {
     headers: {
@@ -37,8 +39,8 @@ export class AxiosRequestAdapter implements RequestAdapter {
 
   public constructor(
     public readonly authenticationProvider: AuthenticationProvider,
-    private parseNodeFactory: ParseNodeFactory = ParseNodeFactoryRegistry.defaultInstance,
-    private serializationWriterFactory: SerializationWriterFactory = SerializationWriterFactoryRegistry.defaultInstance,
+    private parseNodeFactory: ParseNodeFactory = new ParseNodeFactoryRegistry(),
+    private serializationWriterFactory: SerializationWriterFactory = new SerializationWriterFactoryRegistry(),
     private readonly httpClient: AxiosHttpClient = new AxiosHttpClient(),
   ) {
     InvalidArgumentError.Assert('authenticationProvider', authenticationProvider)
@@ -49,6 +51,14 @@ export class AxiosRequestAdapter implements RequestAdapter {
 
   public getSerializationWriterFactory(): SerializationWriterFactory {
     return this.serializationWriterFactory
+  }
+
+  public getParseNodeFactory(): ParseNodeFactory {
+    return this.parseNodeFactory
+  }
+
+  public getBackingStoreFactory(): BackingStoreFactory {
+    return this.backingStoreFactory
   }
 
   public async send<ModelType extends Parsable>(

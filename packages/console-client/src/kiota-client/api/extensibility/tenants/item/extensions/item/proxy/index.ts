@@ -60,6 +60,7 @@ export function createProxyPostResponseFromDiscriminatorValue(parseNode: ParseNo
 }
 /**
  * The deserialization information for the current model
+ * @param Proxy400Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -72,6 +73,7 @@ export function deserializeIntoProxy400Error(proxy400Error: Partial<Proxy400Erro
 }
 /**
  * The deserialization information for the current model
+ * @param Proxy500Error The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -84,6 +86,7 @@ export function deserializeIntoProxy500Error(proxy500Error: Partial<Proxy500Erro
 }
 /**
  * The deserialization information for the current model
+ * @param ProxyPatchRequestBody The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -94,7 +97,7 @@ export function deserializeIntoProxyPatchRequestBody(proxyPatchRequestBody: Part
         "clientId": n => { proxyPatchRequestBody.clientId = n.getStringValue(); },
         "clientSecret": n => { proxyPatchRequestBody.clientSecret = n.getStringValue(); },
         "grantType": n => { proxyPatchRequestBody.grantType = n.getStringValue(); },
-        "headersToProxy": n => { proxyPatchRequestBody.headersToProxy = n.getCollectionOfPrimitiveValues<string>(); },
+        "headersToProxy": n => { proxyPatchRequestBody.headersToProxy = n.getCollectionOfPrimitiveValues<string>("string"); },
         "password": n => { proxyPatchRequestBody.password = n.getStringValue(); },
         "targetBaseUrl": n => { proxyPatchRequestBody.targetBaseUrl = n.getStringValue(); },
         "tokenIssuerUrl": n => { proxyPatchRequestBody.tokenIssuerUrl = n.getStringValue(); },
@@ -103,6 +106,7 @@ export function deserializeIntoProxyPatchRequestBody(proxyPatchRequestBody: Part
 }
 /**
  * The deserialization information for the current model
+ * @param ProxyPatchResponse The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -113,7 +117,7 @@ export function deserializeIntoProxyPatchResponse(proxyPatchResponse: Partial<Pr
         "basePath": n => { proxyPatchResponse.basePath = n.getStringValue(); },
         "clientId": n => { proxyPatchResponse.clientId = n.getStringValue(); },
         "grantType": n => { proxyPatchResponse.grantType = n.getStringValue(); },
-        "headersToProxy": n => { proxyPatchResponse.headersToProxy = n.getCollectionOfPrimitiveValues<string>(); },
+        "headersToProxy": n => { proxyPatchResponse.headersToProxy = n.getCollectionOfPrimitiveValues<string>("string"); },
         "targetBaseUrl": n => { proxyPatchResponse.targetBaseUrl = n.getStringValue(); },
         "tokenIssuerUrl": n => { proxyPatchResponse.tokenIssuerUrl = n.getStringValue(); },
         "username": n => { proxyPatchResponse.username = n.getStringValue(); },
@@ -121,6 +125,7 @@ export function deserializeIntoProxyPatchResponse(proxyPatchResponse: Partial<Pr
 }
 /**
  * The deserialization information for the current model
+ * @param ProxyPostRequestBody The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -131,7 +136,7 @@ export function deserializeIntoProxyPostRequestBody(proxyPostRequestBody: Partia
         "clientId": n => { proxyPostRequestBody.clientId = n.getStringValue(); },
         "clientSecret": n => { proxyPostRequestBody.clientSecret = n.getStringValue(); },
         "grantType": n => { proxyPostRequestBody.grantType = n.getStringValue(); },
-        "headersToProxy": n => { proxyPostRequestBody.headersToProxy = n.getCollectionOfPrimitiveValues<string>(); },
+        "headersToProxy": n => { proxyPostRequestBody.headersToProxy = n.getCollectionOfPrimitiveValues<string>("string"); },
         "password": n => { proxyPostRequestBody.password = n.getStringValue(); },
         "targetBaseUrl": n => { proxyPostRequestBody.targetBaseUrl = n.getStringValue(); },
         "tokenIssuerUrl": n => { proxyPostRequestBody.tokenIssuerUrl = n.getStringValue(); },
@@ -140,6 +145,7 @@ export function deserializeIntoProxyPostRequestBody(proxyPostRequestBody: Partia
 }
 /**
  * The deserialization information for the current model
+ * @param ProxyPostResponse The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
@@ -149,10 +155,6 @@ export function deserializeIntoProxyPostResponse(proxyPostResponse: Partial<Prox
     }
 }
 export interface Proxy400Error extends AdditionalDataHolder, ApiError, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The error property
      */
@@ -167,10 +169,6 @@ export interface Proxy400Error extends AdditionalDataHolder, ApiError, Parsable 
     statusCode?: number | null;
 }
 export interface Proxy500Error extends AdditionalDataHolder, ApiError, Parsable {
-    /**
-     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     */
-    additionalData?: Record<string, unknown>;
     /**
      * The error property
      */
@@ -358,95 +356,101 @@ export interface ProxyRequestBuilder extends BaseRequestBuilder<ProxyRequestBuil
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param Proxy400Error The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeProxy400Error(writer: SerializationWriter, proxy400Error: Partial<Proxy400Error> | undefined | null = {}) : void {
-    if (proxy400Error) {
-        writer.writeStringValue("error", proxy400Error.errorEscaped);
-        writer.writeStringValue("message", proxy400Error.messageEscaped);
-        writer.writeNumberValue("statusCode", proxy400Error.statusCode);
-        writer.writeAdditionalData(proxy400Error.additionalData);
-    }
+export function serializeProxy400Error(writer: SerializationWriter, proxy400Error: Partial<Proxy400Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!proxy400Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", proxy400Error.errorEscaped);
+    writer.writeStringValue("message", proxy400Error.messageEscaped);
+    writer.writeNumberValue("statusCode", proxy400Error.statusCode);
+    writer.writeAdditionalData(proxy400Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param Proxy500Error The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeProxy500Error(writer: SerializationWriter, proxy500Error: Partial<Proxy500Error> | undefined | null = {}) : void {
-    if (proxy500Error) {
-        writer.writeStringValue("error", proxy500Error.errorEscaped);
-        writer.writeStringValue("message", proxy500Error.messageEscaped);
-        writer.writeNumberValue("statusCode", proxy500Error.statusCode);
-        writer.writeAdditionalData(proxy500Error.additionalData);
-    }
+export function serializeProxy500Error(writer: SerializationWriter, proxy500Error: Partial<Proxy500Error> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!proxy500Error || isSerializingDerivedType) { return; }
+    writer.writeStringValue("error", proxy500Error.errorEscaped);
+    writer.writeStringValue("message", proxy500Error.messageEscaped);
+    writer.writeNumberValue("statusCode", proxy500Error.statusCode);
+    writer.writeAdditionalData(proxy500Error.additionalData);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ProxyPatchRequestBody The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeProxyPatchRequestBody(writer: SerializationWriter, proxyPatchRequestBody: Partial<ProxyPatchRequestBody> | undefined | null = {}) : void {
-    if (proxyPatchRequestBody) {
-        writer.writeStringValue("authentication", proxyPatchRequestBody.authentication);
-        writer.writeStringValue("authType", proxyPatchRequestBody.authType);
-        writer.writeStringValue("clientId", proxyPatchRequestBody.clientId);
-        writer.writeStringValue("clientSecret", proxyPatchRequestBody.clientSecret);
-        writer.writeStringValue("grantType", proxyPatchRequestBody.grantType);
-        writer.writeCollectionOfPrimitiveValues<string>("headersToProxy", proxyPatchRequestBody.headersToProxy);
-        writer.writeStringValue("password", proxyPatchRequestBody.password);
-        writer.writeStringValue("targetBaseUrl", proxyPatchRequestBody.targetBaseUrl);
-        writer.writeStringValue("tokenIssuerUrl", proxyPatchRequestBody.tokenIssuerUrl);
-        writer.writeStringValue("username", proxyPatchRequestBody.username);
-    }
+export function serializeProxyPatchRequestBody(writer: SerializationWriter, proxyPatchRequestBody: Partial<ProxyPatchRequestBody> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!proxyPatchRequestBody || isSerializingDerivedType) { return; }
+    writer.writeStringValue("authentication", proxyPatchRequestBody.authentication);
+    writer.writeStringValue("authType", proxyPatchRequestBody.authType);
+    writer.writeStringValue("clientId", proxyPatchRequestBody.clientId);
+    writer.writeStringValue("clientSecret", proxyPatchRequestBody.clientSecret);
+    writer.writeStringValue("grantType", proxyPatchRequestBody.grantType);
+    writer.writeCollectionOfPrimitiveValues<string>("headersToProxy", proxyPatchRequestBody.headersToProxy);
+    writer.writeStringValue("password", proxyPatchRequestBody.password);
+    writer.writeStringValue("targetBaseUrl", proxyPatchRequestBody.targetBaseUrl);
+    writer.writeStringValue("tokenIssuerUrl", proxyPatchRequestBody.tokenIssuerUrl);
+    writer.writeStringValue("username", proxyPatchRequestBody.username);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ProxyPatchResponse The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeProxyPatchResponse(writer: SerializationWriter, proxyPatchResponse: Partial<ProxyPatchResponse> | undefined | null = {}) : void {
-    if (proxyPatchResponse) {
-        writer.writeStringValue("authentication", proxyPatchResponse.authentication);
-        writer.writeStringValue("authType", proxyPatchResponse.authType);
-        writer.writeStringValue("basePath", proxyPatchResponse.basePath);
-        writer.writeStringValue("clientId", proxyPatchResponse.clientId);
-        writer.writeStringValue("grantType", proxyPatchResponse.grantType);
-        writer.writeCollectionOfPrimitiveValues<string>("headersToProxy", proxyPatchResponse.headersToProxy);
-        writer.writeStringValue("targetBaseUrl", proxyPatchResponse.targetBaseUrl);
-        writer.writeStringValue("tokenIssuerUrl", proxyPatchResponse.tokenIssuerUrl);
-        writer.writeStringValue("username", proxyPatchResponse.username);
-    }
+export function serializeProxyPatchResponse(writer: SerializationWriter, proxyPatchResponse: Partial<ProxyPatchResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!proxyPatchResponse || isSerializingDerivedType) { return; }
+    writer.writeStringValue("authentication", proxyPatchResponse.authentication);
+    writer.writeStringValue("authType", proxyPatchResponse.authType);
+    writer.writeStringValue("basePath", proxyPatchResponse.basePath);
+    writer.writeStringValue("clientId", proxyPatchResponse.clientId);
+    writer.writeStringValue("grantType", proxyPatchResponse.grantType);
+    writer.writeCollectionOfPrimitiveValues<string>("headersToProxy", proxyPatchResponse.headersToProxy);
+    writer.writeStringValue("targetBaseUrl", proxyPatchResponse.targetBaseUrl);
+    writer.writeStringValue("tokenIssuerUrl", proxyPatchResponse.tokenIssuerUrl);
+    writer.writeStringValue("username", proxyPatchResponse.username);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ProxyPostRequestBody The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeProxyPostRequestBody(writer: SerializationWriter, proxyPostRequestBody: Partial<ProxyPostRequestBody> | undefined | null = {}) : void {
-    if (proxyPostRequestBody) {
-        writer.writeStringValue("authentication", proxyPostRequestBody.authentication);
-        writer.writeStringValue("authType", proxyPostRequestBody.authType);
-        writer.writeStringValue("clientId", proxyPostRequestBody.clientId);
-        writer.writeStringValue("clientSecret", proxyPostRequestBody.clientSecret);
-        writer.writeStringValue("grantType", proxyPostRequestBody.grantType);
-        writer.writeCollectionOfPrimitiveValues<string>("headersToProxy", proxyPostRequestBody.headersToProxy);
-        writer.writeStringValue("password", proxyPostRequestBody.password);
-        writer.writeStringValue("targetBaseUrl", proxyPostRequestBody.targetBaseUrl);
-        writer.writeStringValue("tokenIssuerUrl", proxyPostRequestBody.tokenIssuerUrl);
-        writer.writeStringValue("username", proxyPostRequestBody.username);
-    }
+export function serializeProxyPostRequestBody(writer: SerializationWriter, proxyPostRequestBody: Partial<ProxyPostRequestBody> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!proxyPostRequestBody || isSerializingDerivedType) { return; }
+    writer.writeStringValue("authentication", proxyPostRequestBody.authentication);
+    writer.writeStringValue("authType", proxyPostRequestBody.authType);
+    writer.writeStringValue("clientId", proxyPostRequestBody.clientId);
+    writer.writeStringValue("clientSecret", proxyPostRequestBody.clientSecret);
+    writer.writeStringValue("grantType", proxyPostRequestBody.grantType);
+    writer.writeCollectionOfPrimitiveValues<string>("headersToProxy", proxyPostRequestBody.headersToProxy);
+    writer.writeStringValue("password", proxyPostRequestBody.password);
+    writer.writeStringValue("targetBaseUrl", proxyPostRequestBody.targetBaseUrl);
+    writer.writeStringValue("tokenIssuerUrl", proxyPostRequestBody.tokenIssuerUrl);
+    writer.writeStringValue("username", proxyPostRequestBody.username);
 }
 /**
  * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ProxyPostResponse The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
 // @ts-ignore
-export function serializeProxyPostResponse(writer: SerializationWriter, proxyPostResponse: Partial<ProxyPostResponse> | undefined | null = {}) : void {
-    if (proxyPostResponse) {
-        writer.writeStringValue("proxyId", proxyPostResponse.proxyId);
-    }
+export function serializeProxyPostResponse(writer: SerializationWriter, proxyPostResponse: Partial<ProxyPostResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!proxyPostResponse || isSerializingDerivedType) { return; }
+    writer.writeStringValue("proxyId", proxyPostResponse.proxyId);
 }
 /**
  * Uri template for the request builder.
