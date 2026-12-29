@@ -13,8 +13,8 @@
   "scripts": {
     "build": "rimraf build/ && tsc",
     "lint": "eslint .",
-    "unit-ts": "node --import tsx --test src/test/**/*.test.ts",
-    "unit": "node --test build/**/*.test.js",
+    "test": "node --import tsx --test src/test/**/*.test.ts",
+    "unit": "pnpm run test",
     "prepublish": "tsc",
     "coverage": "npm run test",
     "postcoverage": "tap --coverage-report=lcov --no-browser",
