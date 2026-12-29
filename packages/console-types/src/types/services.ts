@@ -1,4 +1,3 @@
-/* eslint-disable max-len */
 /**
  * Copyright 2024 Mia srl
  *
@@ -17,7 +16,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-/* eslint-disable max-lines */
 
 import { FromSchema } from 'json-schema-to-ts'
 import { pick } from 'ramda'

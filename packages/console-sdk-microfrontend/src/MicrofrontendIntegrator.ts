@@ -54,16 +54,16 @@ export default class MicrofrontendIntegrator implements IMicrofrontendIntegrator
 
   getContext(contextType: ContextsType): IContexts[keyof IContexts] | undefined {
     switch (contextType) {
-    case ContextsType.FEATURE_TOGGLE_CONTEXT: {
-      const ctx: IContexts['featureTogglesProxyContext'] = this.contexts.featureTogglesProxyContext
-      return ctx
-    }
-    case ContextsType.HOTKEYS_CONTEXT: {
-      const ctx: IContexts['hotkeysContext'] = this.contexts.hotkeysContext
-      return ctx
-    }
-    default:
-      return undefined
+      case ContextsType.FEATURE_TOGGLE_CONTEXT: {
+        const ctx: IContexts['featureTogglesProxyContext'] = this.contexts.featureTogglesProxyContext
+        return ctx
+      }
+      case ContextsType.HOTKEYS_CONTEXT: {
+        const ctx: IContexts['hotkeysContext'] = this.contexts.hotkeysContext
+        return ctx
+      }
+      default:
+        return undefined
     }
   }
 

@@ -202,8 +202,8 @@ describe('console-client', () => {
         t.mock.method(axiosWrapper, 'axiosFn', mock)
 
         const response = new ConsoleClient('').extensibility
-          .tenants.byTenantId(testTenantId).
-          extensions.get()
+          .tenants.byTenantId(testTenantId)
+          .extensions.get()
 
         await assert.rejects(response, expectedError)
       })
@@ -268,8 +268,8 @@ describe('console-client', () => {
         t.mock.method(axiosWrapper, 'axiosFn', mock)
 
         const response = new ConsoleClient('').extensibility
-          .tenants.byTenantId(testTenantId).
-          extensions.byExtensionId(testExtensionId)
+          .tenants.byTenantId(testTenantId)
+          .extensions.byExtensionId(testExtensionId)
           .get()
 
         await assert.rejects(response, expectedError)
@@ -371,8 +371,8 @@ describe('console-client', () => {
           new ConsoleClient('').extensibility
             .tenants.byTenantId(testTenantId)
             .extensions.byExtensionId(testExtensionId)
-            .delete()
-        , { name: 'ConsoleRequestError', message: 'the message' })
+            .delete(),
+        { name: 'ConsoleRequestError', message: 'the message' })
       })
     })
   })

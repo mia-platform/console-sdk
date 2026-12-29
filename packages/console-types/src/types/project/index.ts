@@ -1,4 +1,3 @@
-/* eslint-disable max-lines */
 /**
  * Copyright 2024 Mia srl
  *

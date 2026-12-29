@@ -49,7 +49,7 @@ export enum EndpointTypes {
   EXTERNAL = 'external',
   MONGODB_VIEW = 'view',
   FAST_DATA_PROJECTION = 'fast-data-projection',
-  SINGLE_VIEW = 'fast-data-single-view'
+  SINGLE_VIEW = 'fast-data-single-view',
 }
 
 export enum EndpointIFramePolicy {

@@ -16,7 +16,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-/* eslint-disable max-lines */
 import Ajv from 'ajv'
 import t from 'tap'
 import { FromSchema } from 'json-schema-to-ts'

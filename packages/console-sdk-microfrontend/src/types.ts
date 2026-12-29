@@ -40,7 +40,7 @@ export enum EventsTypes {
   INVALIDATE_PROJECTS_CACHE = 'INVALIDATE_PROJECTS_CACHE',
   SEND_CONFIGURATION = 'SEND_CONFIGURATION',
   SET_DYNAMIC_ROUTES = 'SET_DYNAMIC_ROUTES',
-  REFRESH_EXTENSIONS = 'REFRESH_EXTENSIONS'
+  REFRESH_EXTENSIONS = 'REFRESH_EXTENSIONS',
 }
 
 export type Events = {
@@ -51,7 +51,7 @@ export type Events = {
 
 export enum ContextsType {
   FEATURE_TOGGLE_CONTEXT = 'featureTogglesProxyContext',
-  HOTKEYS_CONTEXT = 'hotkeysContext'
+  HOTKEYS_CONTEXT = 'hotkeysContext',
 }
 
 export type IContexts = {

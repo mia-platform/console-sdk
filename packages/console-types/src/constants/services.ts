@@ -23,7 +23,7 @@ export enum EnvironmentVariablesTypes {
   PLAIN_TEXT = 'plain',
   FROM_SECRET = 'secret',
   FROM_CONFIGMAP = 'configmap',
-  DOWNWARD_API = 'downwardAPI'
+  DOWNWARD_API = 'downwardAPI',
 }
 
 export const ENVIRONMENT_VAR_TYPES: EnvironmentVariablesTypes[] = [
@@ -41,7 +41,7 @@ export enum ServiceTypes {
   CRONJOB = 'cronjob',
   EXTERNAL = 'external',
   CROSS_PROJECTS = 'cross-projects',
-  CUSTOM_RESOURCE = 'custom-resource'
+  CUSTOM_RESOURCE = 'custom-resource',
 }
 export const { CRONJOB } = ServiceTypes
 

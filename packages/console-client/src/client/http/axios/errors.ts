@@ -41,7 +41,7 @@ const InvalidArgumentErrorThrower = {
 
 class ConsoleRequestError extends Error {
   private statusCode
-  private error: string|undefined
+  private error: string | undefined
 
   constructor(message: string, statusCode = 0, error?: string) {
     super(message)
@@ -59,7 +59,7 @@ class ConsoleRequestError extends Error {
     return this.statusCode
   }
 
-  public getError(): string|undefined {
+  public getError(): string | undefined {
     return this.error
   }
 }

@@ -105,7 +105,7 @@ export const CMS_INTERFACE_TYPES: SupportedCMSInterfaceType[] = [{
 
 
 export type CmsValueLabel = {
-  value: string|number,
+  value: string | number,
   label: string,
 }
 

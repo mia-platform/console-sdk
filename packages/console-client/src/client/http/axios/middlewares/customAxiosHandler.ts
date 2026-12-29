@@ -16,8 +16,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-/* eslint-disable @typescript-eslint/ban-ts-comment */
-/* eslint-disable lines-around-comment */
+
 import { AxiosClientRequestConfig, AxiosClientResponse } from '..'
 import { InvalidArgumentError } from '../errors'
 import type { Middleware } from './middleware'
