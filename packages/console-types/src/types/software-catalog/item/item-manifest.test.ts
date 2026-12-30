@@ -17,7 +17,8 @@
  */
 
 import Ajv from 'ajv'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 import addFormats from 'ajv-formats'
 
 import { validateJsonSchemaExamples } from '../../../commons/test-utils.test'
@@ -25,18 +26,16 @@ import { validationMessage } from '../../validate-utils.test'
 import { CatalogItemManifest, catalogItemManifestSchema } from './item-manifest'
 import { CatalogItemDocumentationType, catalogItemLifecycleStatusEnum } from './commons'
 
-t.test('catalog item manifest', t => {
+describe('catalog item manifest', () => {
   const ajv = new Ajv()
   addFormats(ajv)
   const validate = ajv.compile<CatalogItemManifest>(catalogItemManifestSchema)
 
-  t.test('validate examples', t => {
-    t.doesNotThrow(() => validateJsonSchemaExamples(catalogItemManifestSchema))
-
-    t.end()
+  it('validate examples', () => {
+    assert.doesNotThrow(() => validateJsonSchemaExamples(catalogItemManifestSchema))
   })
 
-  t.test('only required fields', t => {
+  it('only required fields', () => {
     const data: CatalogItemManifest = {
       itemId: 'item-id',
       name: 'name',
@@ -45,12 +44,10 @@ t.test('catalog item manifest', t => {
       lifecycleStatus: 'published',
     }
 
-    t.ok(validate(data), validationMessage(validate.errors))
-
-    t.end()
+    assert.ok(validate(data), validationMessage(validate.errors))
   })
 
-  t.test('all fields', t => {
+  it('all fields', () => {
     const data: Required<CatalogItemManifest> = {
       type: 'type',
       itemTypeDefinitionRef: { name: 'type', namespace: 'mia-platform' },
@@ -78,10 +75,6 @@ t.test('catalog item manifest', t => {
       relationships: [{ target: 'foo', type: 'bar' }],
     }
 
-    t.ok(validate(data), validationMessage(validate.errors))
-
-    t.end()
+    assert.ok(validate(data), validationMessage(validate.errors))
   })
-
-  t.end()
 })

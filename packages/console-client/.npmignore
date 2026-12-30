@@ -1,6 +1,5 @@
 src
 **/*.test.*
-.nyc_output
 .eslintrc
 .eslintignore
 .gitlab-ci.yml

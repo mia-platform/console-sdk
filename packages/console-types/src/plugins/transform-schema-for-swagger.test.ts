@@ -18,50 +18,45 @@
 
 import Ajv from 'ajv'
 import { FastifySchema } from 'fastify'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 
 import { VALIDATION_ERROR_ID } from '../strings'
 import ajvConsoleErrors from './ajv-console-errors'
 import transform from './transform-schema-for-swagger'
 
-t.test('transform schema', t => {
+describe('transform schema', () => {
   const url = 'my-url'
 
   const ajv = new Ajv()
   ajvConsoleErrors(ajv)
 
-  t.test('remove VALIDATION_ERROR_ID if present', t => {
+  it('remove VALIDATION_ERROR_ID if present', () => {
     const jsonSchema = {
       type: 'string',
       [VALIDATION_ERROR_ID]: 'resourceName.patternError',
     } as FastifySchema
     const schema = transform({ schema: jsonSchema, url })
 
-    t.strictSame(schema, {
+    assert.deepStrictEqual(schema, {
       schema: {
         type: 'string',
       },
       url,
     })
-
-    t.end()
   })
 
-  t.test('noop if VALIDATION_ERROR_ID not present', t => {
+  it('noop if VALIDATION_ERROR_ID not present', () => {
     const jsonSchema = {
       type: 'string',
     } as FastifySchema
     const schema = transform({ schema: jsonSchema, url })
 
-    t.strictSame(schema, {
+    assert.deepStrictEqual(schema, {
       schema: {
         type: 'string',
       },
       url,
     })
-
-    t.end()
   })
-
-  t.end()
 })

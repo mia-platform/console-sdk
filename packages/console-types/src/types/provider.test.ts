@@ -18,25 +18,25 @@
 
 import Ajv from 'ajv'
 import addFormats from 'ajv-formats'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 
 import { Provider, providerSchema } from './provider'
 import { CAPABILITIES } from '../constants/provider'
-import { validationMessage } from './validate-utils.test'
+import { assertSnapshot, validationMessage } from './validate-utils.test'
 import ajvConsoleErrors from '../plugins/ajv-console-errors'
 
-t.test('providers', t => {
+describe('providers', () => {
   const ajv = new Ajv()
   ajvConsoleErrors(ajv)
   addFormats(ajv)
   const validate = ajv.compile<Provider>(providerSchema)
 
-  t.test('match schema', t => {
-    t.matchSnapshot(JSON.stringify(providerSchema, null, 2))
-    t.end()
+  it('match schema', () => {
+    assertSnapshot('provider', providerSchema)
   })
 
-  t.test('validate - only required fields', t => {
+  it('validate - only required fields', () => {
     const variable: Provider = {
       providerId: 'providerId',
       type: 'type',
@@ -45,11 +45,10 @@ t.test('providers', t => {
         apiBase: 'http://api.base',
       },
     }
-    t.ok(validate(variable), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(variable), validationMessage(validate.errors))
   })
 
-  t.test('validate - gitlab type', t => {
+  it('validate - gitlab type', () => {
     const variable: Provider = {
       providerId: 'gitlab',
       type: 'gitlab',
@@ -63,11 +62,10 @@ t.test('providers', t => {
       }],
       visibility: { allTenants: true },
     }
-    t.ok(validate(variable), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(variable), validationMessage(validate.errors))
   })
 
-  t.test('validate - Jenkins with options', t => {
+  it('validate - Jenkins with options', () => {
     const variable: Provider = {
       providerId: 'jenkins',
       type: 'jenkins',
@@ -84,11 +82,10 @@ t.test('providers', t => {
       visibility: { allTenants: true },
     }
 
-    t.ok(validate(variable), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(variable), validationMessage(validate.errors))
   })
 
-  t.test('validate - Jenkins without options', t => {
+  it('validate - Jenkins without options', () => {
     const variable: Provider = {
       providerId: 'jenkins',
       type: 'jenkins',
@@ -102,9 +99,6 @@ t.test('providers', t => {
       visibility: { allTenants: true },
     }
 
-    t.ok(validate(variable), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(variable), validationMessage(validate.errors))
   })
-
-  t.end()
 })

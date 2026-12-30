@@ -17,7 +17,8 @@
  */
 
 import Ajv from 'ajv'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 import addFormats from 'ajv-formats'
 
 import { ITemplate, template } from './template'
@@ -25,7 +26,7 @@ import { validationMessage } from './validate-utils.test'
 import { MLP } from '../constants/project'
 import ajvConsoleErrors from '../plugins/ajv-console-errors'
 
-t.test('templates validated', t => {
+describe('templates validated', () => {
   const ajv = new Ajv()
 
   ajvConsoleErrors(ajv)
@@ -33,18 +34,16 @@ t.test('templates validated', t => {
 
   const validate = ajv.compile<ITemplate>(template)
 
-  t.test('only required fields', t => {
+  it('only required fields', () => {
     const template: ITemplate = {
       name: 'template-name',
       templateId: 'my-template-id',
     }
 
-    t.ok(validate(template), validationMessage(validate.errors))
-
-    t.end()
+    assert.ok(validate(template), validationMessage(validate.errors))
   })
 
-  t.test('all fields', t => {
+  it('all fields', () => {
     const template: Required<ITemplate> = {
       _id: 'object-id',
       name: 'template-name',
@@ -78,9 +77,6 @@ t.test('templates validated', t => {
       }],
     }
 
-    t.ok(validate(template), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(template), validationMessage(validate.errors))
   })
-
-  t.end()
 })

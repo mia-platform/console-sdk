@@ -16,12 +16,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import t from 'tap'
+import { describe } from 'node:test'
 
 import { PatternTest, createTestsRegex } from './validate-utils.test'
 import { decoratorPath } from './decorators'
 
-t.test('decoratorPath json schema pattern', t => {
+describe('decoratorPath json schema pattern', () => {
   const regex = new RegExp(decoratorPath.pattern)
 
   const tests: PatternTest[] = [{
@@ -62,7 +62,5 @@ t.test('decoratorPath json schema pattern', t => {
     assertion: 'notOk',
   }]
 
-  createTestsRegex(t, tests, regex)
-
-  t.end()
+  createTestsRegex(tests, regex)
 })

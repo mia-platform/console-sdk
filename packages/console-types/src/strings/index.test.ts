@@ -16,42 +16,37 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 
 import strings, { mergeStringsWithDefault } from '.'
 
-t.test('existing keys', t => {
-  t.test('all strings translated', t => {
+describe('existing keys', () => {
+  it('all strings translated', () => {
     Object.keys(strings.en).forEach((key) => {
-      t.ok(Object.keys(strings.it).includes(key))
+      assert.ok(Object.keys(strings.it).includes(key))
     })
-    t.end()
   })
-
-  t.end()
 })
 
-t.test('merge function', t => {
-  t.test('it correctly merge when input messages are empty', t => {
+describe('merge function', () => {
+  it('it correctly merge when input messages are empty', () => {
     const mergedMessages = mergeStringsWithDefault()
-    t.strictSame(mergedMessages, strings)
-    t.end()
+    assert.deepStrictEqual(mergedMessages, strings)
   })
 
-  t.test('it correctly merges when input messages contain not handled languages', t => {
+  it('it correctly merges when input messages contain not handled languages', () => {
     const mergedMessages = mergeStringsWithDefault({ fr: { 'string.yes': 'oui' } })
 
-    t.strictSame(mergedMessages, {
+    assert.deepStrictEqual(mergedMessages, {
       ...strings,
       fr: {
         'string.yes': 'oui',
       },
     })
-
-    t.end()
   })
 
-  t.test('it correctly merges', t => {
+  it('it correctly merges', () => {
     const mergedMessages = mergeStringsWithDefault({
       en: {
         'string.yes': 'Yes',
@@ -64,7 +59,7 @@ t.test('merge function', t => {
       },
     })
 
-    t.strictSame(mergedMessages, {
+    assert.deepStrictEqual(mergedMessages, {
       it: {
         ...strings.it,
         'string.yes': 'Si',
@@ -77,13 +72,11 @@ t.test('merge function', t => {
         'string.yes': 'oui',
       },
     })
-
-    t.end()
   })
 
-  t.test('it correctly merges and overwrite default with input messages', t => {
-    t.ok(Object.keys(strings.en).includes('endpoint.basePath.patternError'))
-    t.ok(Object.keys(strings.it).includes('endpoint.basePath.patternError'))
+  it('it correctly merges and overwrite default with input messages', () => {
+    assert.ok(Object.keys(strings.en).includes('endpoint.basePath.patternError'))
+    assert.ok(Object.keys(strings.it).includes('endpoint.basePath.patternError'))
 
     const mergedMessages = mergeStringsWithDefault({
       en: {
@@ -100,7 +93,7 @@ t.test('merge function', t => {
       },
     })
 
-    t.strictSame(mergedMessages, {
+    assert.deepStrictEqual(mergedMessages, {
       en: {
         ...strings.en,
         'string.yes': 'Yes',
@@ -116,9 +109,5 @@ t.test('merge function', t => {
         'endpoint.basePath.patternError': 'Erreur!',
       },
     })
-
-    t.end()
   })
-
-  t.end()
 })

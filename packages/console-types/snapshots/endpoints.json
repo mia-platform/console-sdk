@@ -1,11 +1,3 @@
-/* IMPORTANT
- * This snapshot file is auto-generated, but designed for humans.
- * It should be checked into source control and tracked carefully.
- * Re-generate by setting TAP_SNAPSHOT=1 and running tests.
- * Make sure to inspect the output below.  Do not ignore changes!
- */
-'use strict'
-exports[`src/types/endpoints.test.ts TAP endpoints schema > must match snapshot 1`] = `
 {
   "type": "object",
   "additionalProperties": {
@@ -27,7 +19,7 @@ exports[`src/types/endpoints.test.ts TAP endpoints schema > must match snapshot 
       "properties": {
         "basePath": {
           "type": "string",
-          "pattern": "^(\\\\/$|(\\\\/([\\\\w\\\\-\\\\.]|(:[a-zA-Z]))[\\\\w\\\\-\\\\.]*)+)$"
+          "pattern": "^(\\/$|(\\/([\\w\\-\\.]|(:[a-zA-Z]))[\\w\\-\\.]*)+)$"
         },
         "pathRewrite": {
           "type": "string"
@@ -45,7 +37,7 @@ exports[`src/types/endpoints.test.ts TAP endpoints schema > must match snapshot 
               },
               "path": {
                 "type": "string",
-                "pattern": "^(\\\\/$|(\\\\/([\\\\w\\\\-\\\\.]|(:[a-zA-Z]))[\\\\w\\\\-\\\\.]*\\\\/?)+)$"
+                "pattern": "^(\\/$|(\\/([\\w\\-\\.]|(:[a-zA-Z]))[\\w\\-\\.]*\\/?)+)$"
               },
               "public": {
                 "type": "object",
@@ -584,12 +576,12 @@ exports[`src/types/endpoints.test.ts TAP endpoints schema > must match snapshot 
         },
         "pathName": {
           "type": "string",
-          "pattern": "^\\\\/(([\\\\w\\\\-:])\\\\/?)*$"
+          "pattern": "^\\/(([\\w\\-:])\\/?)*$"
         },
         "collectionId": {
           "type": "string",
           "maxLength": 80,
-          "pattern": "(^[\\\\w-]+$)",
+          "pattern": "(^[\\w-]+$)",
           "x-validation-error-id": "collectionName.patternError"
         }
       },
@@ -620,7 +612,7 @@ exports[`src/types/endpoints.test.ts TAP endpoints schema > must match snapshot 
         "properties": {
           "basePath": {
             "type": "string",
-            "pattern": "^(\\\\/$|(\\\\/([\\\\w\\\\-\\\\.]|(:[a-zA-Z]))[\\\\w\\\\-\\\\.]*)+)$"
+            "pattern": "^(\\/$|(\\/([\\w\\-\\.]|(:[a-zA-Z]))[\\w\\-\\.]*)+)$"
           },
           "pathRewrite": {
             "type": "string"
@@ -638,7 +630,7 @@ exports[`src/types/endpoints.test.ts TAP endpoints schema > must match snapshot 
                 },
                 "path": {
                   "type": "string",
-                  "pattern": "^(\\\\/$|(\\\\/([\\\\w\\\\-\\\\.]|(:[a-zA-Z]))[\\\\w\\\\-\\\\.]*\\\\/?)+)$"
+                  "pattern": "^(\\/$|(\\/([\\w\\-\\.]|(:[a-zA-Z]))[\\w\\-\\.]*\\/?)+)$"
                 },
                 "public": {
                   "type": "object",
@@ -1181,7 +1173,7 @@ exports[`src/types/endpoints.test.ts TAP endpoints schema > must match snapshot 
           "port": {
             "type": "string",
             "minLength": 1,
-            "pattern": "^$|^((\\\\{\\\\{([A-Z])([A-Z0-9_]*)\\\\}\\\\})|([1-9]\\\\d*|0))$"
+            "pattern": "^$|^((\\{\\{([A-Z])([A-Z0-9_]*)\\}\\})|([1-9]\\d*|0))$"
           },
           "useDownstreamProtocol": {
             "type": "boolean"
@@ -1217,7 +1209,7 @@ exports[`src/types/endpoints.test.ts TAP endpoints schema > must match snapshot 
           "properties": {
             "basePath": {
               "type": "string",
-              "pattern": "^(\\\\/$|(\\\\/([\\\\w\\\\-\\\\.]|(:[a-zA-Z]))[\\\\w\\\\-\\\\.]*)+)$"
+              "pattern": "^(\\/$|(\\/([\\w\\-\\.]|(:[a-zA-Z]))[\\w\\-\\.]*)+)$"
             },
             "pathRewrite": {
               "type": "string"
@@ -1235,7 +1227,7 @@ exports[`src/types/endpoints.test.ts TAP endpoints schema > must match snapshot 
                   },
                   "path": {
                     "type": "string",
-                    "pattern": "^(\\\\/$|(\\\\/([\\\\w\\\\-\\\\.]|(:[a-zA-Z]))[\\\\w\\\\-\\\\.]*\\\\/?)+)$"
+                    "pattern": "^(\\/$|(\\/([\\w\\-\\.]|(:[a-zA-Z]))[\\w\\-\\.]*\\/?)+)$"
                   },
                   "public": {
                     "type": "object",
@@ -1805,7 +1797,7 @@ exports[`src/types/endpoints.test.ts TAP endpoints schema > must match snapshot 
             "properties": {
               "basePath": {
                 "type": "string",
-                "pattern": "^(\\\\/$|(\\\\/([\\\\w\\\\-\\\\.]|(:[a-zA-Z]))[\\\\w\\\\-\\\\.]*)+)$"
+                "pattern": "^(\\/$|(\\/([\\w\\-\\.]|(:[a-zA-Z]))[\\w\\-\\.]*)+)$"
               },
               "pathRewrite": {
                 "type": "string"
@@ -1823,7 +1815,7 @@ exports[`src/types/endpoints.test.ts TAP endpoints schema > must match snapshot 
                     },
                     "path": {
                       "type": "string",
-                      "pattern": "^(\\\\/$|(\\\\/([\\\\w\\\\-\\\\.]|(:[a-zA-Z]))[\\\\w\\\\-\\\\.]*\\\\/?)+)$"
+                      "pattern": "^(\\/$|(\\/([\\w\\-\\.]|(:[a-zA-Z]))[\\w\\-\\.]*\\/?)+)$"
                     },
                     "public": {
                       "type": "object",
@@ -2359,7 +2351,7 @@ exports[`src/types/endpoints.test.ts TAP endpoints schema > must match snapshot 
               },
               "pathName": {
                 "type": "string",
-                "pattern": "^\\\\/(([\\\\w\\\\-:])\\\\/?)*$"
+                "pattern": "^\\/(([\\w\\-:])\\/?)*$"
               },
               "projectionId": {
                 "type": "string"
@@ -2392,7 +2384,7 @@ exports[`src/types/endpoints.test.ts TAP endpoints schema > must match snapshot 
               "properties": {
                 "basePath": {
                   "type": "string",
-                  "pattern": "^(\\\\/$|(\\\\/([\\\\w\\\\-\\\\.]|(:[a-zA-Z]))[\\\\w\\\\-\\\\.]*)+)$"
+                  "pattern": "^(\\/$|(\\/([\\w\\-\\.]|(:[a-zA-Z]))[\\w\\-\\.]*)+)$"
                 },
                 "pathRewrite": {
                   "type": "string"
@@ -2410,7 +2402,7 @@ exports[`src/types/endpoints.test.ts TAP endpoints schema > must match snapshot 
                       },
                       "path": {
                         "type": "string",
-                        "pattern": "^(\\\\/$|(\\\\/([\\\\w\\\\-\\\\.]|(:[a-zA-Z]))[\\\\w\\\\-\\\\.]*\\\\/?)+)$"
+                        "pattern": "^(\\/$|(\\/([\\w\\-\\.]|(:[a-zA-Z]))[\\w\\-\\.]*\\/?)+)$"
                       },
                       "public": {
                         "type": "object",
@@ -2946,7 +2938,7 @@ exports[`src/types/endpoints.test.ts TAP endpoints schema > must match snapshot 
                 },
                 "pathName": {
                   "type": "string",
-                  "pattern": "^\\\\/(([\\\\w\\\\-:])\\\\/?)*$"
+                  "pattern": "^\\/(([\\w\\-:])\\/?)*$"
                 },
                 "internalEndpoint": {
                   "type": "string"
@@ -2971,4 +2963,3 @@ exports[`src/types/endpoints.test.ts TAP endpoints schema > must match snapshot 
   },
   "default": {}
 }
-`

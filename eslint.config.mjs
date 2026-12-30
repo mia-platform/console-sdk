@@ -9,7 +9,6 @@ export default defineConfig([
     '**/build/',
     '**/dist/',
     '**/coverage/',
-    '**/tap-snapshots/',
     'packages/console-client/src/kiota-client/',
   ]),
   {

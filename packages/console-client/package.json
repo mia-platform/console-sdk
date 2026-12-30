@@ -16,8 +16,6 @@
     "test": "node --import tsx --test src/test/**/*.test.ts",
     "unit": "pnpm run test",
     "prepublish": "tsc",
-    "coverage": "npm run test",
-    "postcoverage": "tap --coverage-report=lcov --no-browser",
     "update-changelog": "node ./scripts/update-changelog.js ${npm_package_version}",
     "version": "npm run update-changelog && git add CHANGELOG.md"
   },

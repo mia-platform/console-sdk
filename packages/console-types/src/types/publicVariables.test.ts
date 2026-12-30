@@ -17,17 +17,18 @@
  */
 
 import Ajv from 'ajv'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 
 import { PublicVariable, unsecretedVariable } from './publicVariables'
 import { validationMessage } from './validate-utils.test'
 
 
-t.test('public variables', t => {
+describe('public variables', () => {
   const ajv = new Ajv()
   const validate = ajv.compile<PublicVariable>(unsecretedVariable)
 
-  t.test('only required fields', t => {
+  it('only required fields', () => {
     const variable: PublicVariable = {
       name: 'mycollection',
       environments: {
@@ -35,9 +36,6 @@ t.test('public variables', t => {
         env2: { value: 'VAL2' },
       },
     }
-    t.ok(validate(variable), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(variable), validationMessage(validate.errors))
   })
-
-  t.end()
 })

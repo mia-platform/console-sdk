@@ -17,7 +17,8 @@
  */
 
 import Ajv from 'ajv'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 import addFormats from 'ajv-formats'
 
 import { validateJsonSchemaExamples } from '../../../commons/test-utils.test'
@@ -25,18 +26,16 @@ import { validationMessage } from '../../validate-utils.test'
 import { catalogItemLifecycleStatusEnum } from './commons'
 import { catalogItemReleaseSchema, type CatalogItemRelease } from './item-release'
 
-t.test('catalog release', t => {
+describe('catalog release', () => {
   const ajv = new Ajv()
   addFormats(ajv)
   const validate = ajv.compile<CatalogItemRelease>(catalogItemReleaseSchema)
 
-  t.test('validate examples', t => {
-    t.doesNotThrow(() => validateJsonSchemaExamples(catalogItemReleaseSchema))
-
-    t.end()
+  it('validate examples', () => {
+    assert.doesNotThrow(() => validateJsonSchemaExamples(catalogItemReleaseSchema))
   })
 
-  t.test('only required fields', t => {
+  it('only required fields', () => {
     const data: CatalogItemRelease = {
       description: 'description',
       name: 'name',
@@ -47,12 +46,10 @@ t.test('catalog release', t => {
       lifecycleStatus: catalogItemLifecycleStatusEnum.PUBLISHED,
     }
 
-    t.ok(validate(data), validationMessage(validate.errors))
-
-    t.end()
+    assert.ok(validate(data), validationMessage(validate.errors))
   })
 
-  t.test('all fields', t => {
+  it('all fields', () => {
     const data: Required<CatalogItemRelease> = {
       description: 'description',
       name: 'name',
@@ -66,10 +63,6 @@ t.test('catalog release', t => {
       visibility: { public: true, allTenants: true },
     }
 
-    t.ok(validate(data), validationMessage(validate.errors))
-
-    t.end()
+    assert.ok(validate(data), validationMessage(validate.errors))
   })
-
-  t.end()
 })

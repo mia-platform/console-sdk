@@ -17,30 +17,27 @@
  */
 
 import Ajv from 'ajv'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 
 import { Feedback, feedbackSchema } from './feedback'
 import { FeedbackTypes } from '../constants/feedback'
-import { validationMessage } from './validate-utils.test'
+import { assertSnapshot, validationMessage } from './validate-utils.test'
 
-t.test('feedback', t => {
+describe('feedback', () => {
   const ajv = new Ajv()
   const validate = ajv.compile<Feedback>(feedbackSchema)
 
-  t.test('match schema', t => {
-    t.matchSnapshot(JSON.stringify(feedbackSchema, null, 2))
-    t.end()
+  it('match schema', () => {
+    assertSnapshot('feedback', feedbackSchema)
   })
 
-  t.test('validate - only required fields', t => {
+  it('validate - only required fields', () => {
     const feedback: Feedback = {
       type: FeedbackTypes.ISSUE,
       description: 'My useful feedback',
     }
 
-    t.ok(validate(feedback), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(feedback), validationMessage(validate.errors))
   })
-
-  t.end()
 })

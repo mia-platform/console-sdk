@@ -17,23 +17,24 @@
  */
 
 import Ajv from 'ajv'
-import * as t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 
 import { Config, config } from './config'
 import ajvConsoleErrors from '../plugins/ajv-console-errors'
 import constants from '../constants'
-import { validationMessage } from './validate-utils.test'
+import { assertSnapshot, validationMessage } from './validate-utils.test'
 import { Verbs, EndpointTypes } from '../constants/endpoints'
 import { EnvironmentVariablesTypes } from '../constants/services'
 
 const { ServiceTypes } = constants
 
-t.test('services', t => {
+describe('services', () => {
   const ajv = new Ajv()
   ajvConsoleErrors(ajv)
   const validate = ajv.compile<Config>(config)
 
-  t.test('only required fields for custom non advanced', t => {
+  it('only required fields for custom non advanced', () => {
     const config: Config = {
       services: {},
       endpoints: {},
@@ -51,11 +52,10 @@ t.test('services', t => {
       groups: [],
       cmsDashboard: [],
     }
-    t.ok(validate(config), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(config), validationMessage(validate.errors))
   })
 
-  t.test('service with numeric container ports', t => {
+  it('service with numeric container ports', () => {
     const config: Config = {
       services: {
         svc1: {
@@ -85,11 +85,10 @@ t.test('services', t => {
       groups: [],
       cmsDashboard: [],
     }
-    t.ok(validate(config), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(config), validationMessage(validate.errors))
   })
 
-  t.test('service with interpolated container ports', t => {
+  it('service with interpolated container ports', () => {
     const config: Config = {
       services: {
         svc1: {
@@ -119,11 +118,10 @@ t.test('services', t => {
       groups: [],
       cmsDashboard: [],
     }
-    t.ok(validate(config), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(config), validationMessage(validate.errors))
   })
 
-  t.test('test', t => {
+  it('test', () => {
     const config: Config = {
       endpoints: {
         '/secretbooks': {
@@ -315,20 +313,15 @@ t.test('services', t => {
       version: '0.61.0',
       platformVersion: '10.1.0',
     }
-    t.ok(validate(config), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(config), validationMessage(validate.errors))
   })
-
-  t.end()
 })
 
-t.test('config compile correctly and match snapshot', t => {
+it('config compile correctly and match snapshot', () => {
   const ajv = new Ajv()
   ajvConsoleErrors(ajv)
 
-  t.ok(ajv.validateSchema(config))
+  assert.ok(ajv.validateSchema(config))
 
-  t.matchSnapshot(config)
-
-  t.end()
+  assertSnapshot('config', config)
 })

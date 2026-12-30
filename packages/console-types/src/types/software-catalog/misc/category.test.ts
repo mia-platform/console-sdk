@@ -17,34 +17,29 @@
  */
 
 import Ajv from 'ajv'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 import addFormats from 'ajv-formats'
 
 import { validateJsonSchemaExamples } from '../../../commons/test-utils.test'
 import { validationMessage } from '../../validate-utils.test'
 import { catalogCategorySchema, type CatalogCategory } from './category'
 
-t.test('catalog category', t => {
+describe('catalog category', () => {
   const ajv = new Ajv()
   addFormats(ajv)
   const validate = ajv.compile<CatalogCategory>(catalogCategorySchema)
 
-  t.test('validate examples', t => {
-    t.doesNotThrow(() => validateJsonSchemaExamples(catalogCategorySchema))
-
-    t.end()
+  it('validate examples', () => {
+    assert.doesNotThrow(() => validateJsonSchemaExamples(catalogCategorySchema))
   })
 
-  t.test('all fields', t => {
+  it('all fields', () => {
     const data: Required<CatalogCategory> = {
       categoryId: 'category-id',
       label: 'label',
     }
 
-    t.ok(validate(data), validationMessage(validate.errors))
-
-    t.end()
+    assert.ok(validate(data), validationMessage(validate.errors))
   })
-
-  t.end()
 })

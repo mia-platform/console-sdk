@@ -8,7 +8,6 @@ yarn.lock
 /coverage
 packages/*/coverage
 packages/*/stats.html
-.nyc_output
 packages/*/junit.xml
 pnpm-publish-summary.json
 
@@ -26,7 +25,6 @@ packages/*/dist
 .env.production.local
 
 *.log
-.tap
 tsconfig.tsbuildinfo
 
 # ide

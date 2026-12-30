@@ -16,7 +16,26 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import assert from 'node:assert'
+import fs from 'node:fs'
+import path from 'node:path'
+import { describe, it } from 'node:test'
 import { DefinedError, ErrorObject } from 'ajv'
+
+const SNAPSHOTS_DIR = path.resolve(__dirname, '../../snapshots')
+
+/** Compares `value` with `snapshots/<name>.json`. Run `pnpm test:snapshot` to update the files. */
+export function assertSnapshot(name: string, value: unknown): void {
+  const file = path.join(SNAPSHOTS_DIR, `${name}.json`)
+  const actual = `${JSON.stringify(value, null, 2)}\n`
+
+  if (process.env.UPDATE_SNAPSHOTS) {
+    fs.writeFileSync(file, actual)
+    return
+  }
+
+  assert.strictEqual(actual, fs.readFileSync(file, 'utf8'))
+}
 
 export function validationMessage(errors?: ErrorObject[] | null): string {
   let message = ''
@@ -35,16 +54,14 @@ export type PatternTest = {
   assertion: 'ok' | 'notOk'
 }
 
-export function createTestsRegex(t: Tap.Test, tests: PatternTest[], regex: RegExp): void {
+export function createTestsRegex(tests: PatternTest[], regex: RegExp): void {
   for (const test of tests) {
-    t.test(test.name, t => {
+    describe(test.name, () => {
       test.items.forEach(item => {
-        t.test(item, t => {
-          t[test.assertion](regex.test(item))
-          t.end()
+        it(item, () => {
+          assert.strictEqual(regex.test(item), test.assertion === 'ok')
         })
       })
-      t.end()
     })
   }
 }
