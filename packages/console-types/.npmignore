@@ -1,6 +1,6 @@
 src
 **/*.test.*
-.nyc_output
+snapshots
 .eslintrc
 .eslintignore
 .gitlab-ci.yml

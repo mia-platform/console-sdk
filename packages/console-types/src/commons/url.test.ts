@@ -18,12 +18,13 @@
 
 import Ajv from 'ajv'
 import addFormats from 'ajv-formats'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 
 import ajvConsoleErrors from '../plugins/ajv-console-errors'
 import url from './url'
 
-t.test('url schema', t => {
+describe('url schema', () => {
   const ajv = new Ajv()
 
   ajvConsoleErrors(ajv)
@@ -70,14 +71,8 @@ t.test('url schema', t => {
   ]
 
   testCases.forEach(testCase => {
-    t.test(testCase.name, t => {
-      const assertion = testCase.isValid ? t.ok : t.notOk
-
-      assertion(validate(testCase.value))
-
-      t.end()
+    it(testCase.name, () => {
+      assert.strictEqual(validate(testCase.value), testCase.isValid)
     })
   })
-
-  t.end()
 })

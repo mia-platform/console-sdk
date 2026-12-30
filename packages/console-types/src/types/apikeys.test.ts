@@ -17,7 +17,8 @@
  */
 
 import Ajv from 'ajv'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 
 import { APIKey, apiKey } from './apikeys'
 import ajvConsoleErrors from '../plugins/ajv-console-errors'
@@ -29,24 +30,20 @@ const apiKeyData: APIKey = {
   clientType: 'clientType',
 }
 
-t.test('api keys', t => {
+describe('api keys', () => {
   const ajv = new Ajv()
   ajvConsoleErrors(ajv)
   const validate = ajv.compile<APIKey>(apiKey)
 
-  t.test('only required fields', t => {
-    t.ok(validate(apiKeyData), validationMessage(validate.errors))
-    t.end()
+  it('only required fields', () => {
+    assert.ok(validate(apiKeyData), validationMessage(validate.errors))
   })
 
-  t.test('all fields', t => {
+  it('all fields', () => {
     const fullApiKey: Required<APIKey> = {
       ...apiKeyData,
       description: 'test',
     }
-    t.ok(validate(fullApiKey), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(fullApiKey), validationMessage(validate.errors))
   })
-
-  t.end()
 })

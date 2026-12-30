@@ -17,9 +17,10 @@
  */
 
 import Ajv from 'ajv'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 
-import { PatternTest, createTestsRegex, validationMessage } from './validate-utils.test'
+import { PatternTest, assertSnapshot, createTestsRegex, validationMessage } from './validate-utils.test'
 import { basePath, endpoints } from './endpoints'
 import ajvConsoleErrors from '../plugins/ajv-console-errors'
 import { EndpointIFramePolicy } from '../constants/endpoints'
@@ -1913,14 +1914,16 @@ const SINGLE_VIEW_ENDPOINT = {
   },
 }
 
-t.test('endpoints schema', t => {
+describe('endpoints schema', () => {
   const ajv = new Ajv({ allErrors: true })
   ajvConsoleErrors(ajv)
   const validateEndpoints = ajv.compile(endpoints)
 
-  t.matchSnapshot(JSON.stringify(endpoints, null, 2))
+  it('match snapshot', () => {
+    assertSnapshot('endpoints', endpoints)
+  })
 
-  t.test('correctly validates endpoints', t => {
+  describe('correctly validates endpoints', () => {
     const testCases = [
       {
         desc: 'crud type',
@@ -1974,16 +1977,13 @@ t.test('endpoints schema', t => {
     ]
 
     testCases.forEach(({ desc, endpoints }) => {
-      t.test(desc, t => {
-        t.ok(validateEndpoints(endpoints), validationMessage(validateEndpoints.errors))
-        t.end()
+      it(desc, () => {
+        assert.ok(validateEndpoints(endpoints), validationMessage(validateEndpoints.errors))
       })
     })
-
-    t.end()
   })
 
-  t.test('do not validate incorrect base paths', t => {
+  it('do not validate incorrect base paths', () => {
     const testEndpoint = {
       '/custom': {
         ...CUSTOM_ENDPOINT['/custom'],
@@ -1991,15 +1991,11 @@ t.test('endpoints schema', t => {
       },
     }
 
-    t.notOk(validateEndpoints(testEndpoint))
-
-    t.end()
+    assert.ok(!validateEndpoints(testEndpoint))
   })
-
-  t.end()
 })
 
-t.test('basePath json schema pattern', t => {
+describe('basePath json schema pattern', () => {
   const regex = new RegExp(basePath.pattern)
 
   const tests: PatternTest[] = [{
@@ -2052,7 +2048,5 @@ t.test('basePath json schema pattern', t => {
     assertion: 'notOk',
   }]
 
-  createTestsRegex(t, tests, regex)
-
-  t.end()
+  createTestsRegex(tests, regex)
 })

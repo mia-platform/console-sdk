@@ -13,11 +13,9 @@
     "build:software-catalog-schemas": "ts-node scripts/build-software-catalog-schemas.ts",
     "build": "rimraf build/ && pnpm build:software-catalog-schemas && tsc --project scripts/tsconfig.build.json",
     "lint": "eslint .",
-    "test": "tap --ts --test-ignore=\"(build/.*|src/types/validate-utils.test.ts)\"",
-    "test:snapshot": "TAP_SNAPSHOT=1 npm run test",
+    "test": "node --import tsx --test $(find src -name '*.test.ts')",
+    "test:snapshot": "UPDATE_SNAPSHOTS=1 npm run test",
     "prepublish": "pnpm build:software-catalog-schemas && tsc --project scripts/tsconfig.build.json",
-    "coverage": "npm run test",
-    "postcoverage": "tap --coverage-report=lcov --no-browser",
     "update-changelog": "node ./scripts/update-changelog.js ${npm_package_version}",
     "version": "npm run update-changelog && git add CHANGELOG.md"
   },
@@ -26,19 +24,13 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/ramda": "^0.30.0",
-    "@types/tap": "^15.0.11",
     "ajv": "^8.17.1",
     "ajv-formats": "^2.1.1",
     "jsonpath-plus": "^10.3.0",
     "rimraf": "^5.0.5",
-    "tap": "^16.3.10",
     "ts-node": "^10.9.2",
+    "tsx": "^4.16.3",
     "typescript": "^5.6.3"
-  },
-  "tap": {
-    "nyc-arg": [
-      "--exclude=src/types/validate-utils.test.ts"
-    ]
   },
   "dependencies": {
     "@types/json-schema": "^7.0.9",

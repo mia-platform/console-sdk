@@ -17,21 +17,21 @@
  */
 
 import Ajv from 'ajv'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 
 import { ProviderType, providerTypeSchema } from './providerType'
-import { validationMessage } from './validate-utils.test'
+import { assertSnapshot, validationMessage } from './validate-utils.test'
 
-t.test('providerType', t => {
+describe('providerType', () => {
   const ajv = new Ajv()
   const validate = ajv.compile<ProviderType>(providerTypeSchema)
 
-  t.test('match schema', t => {
-    t.matchSnapshot(JSON.stringify(providerTypeSchema, null, 2))
-    t.end()
+  it('match schema', () => {
+    assertSnapshot('providerType', providerTypeSchema)
   })
 
-  t.test('validate - only required fields', t => {
+  it('validate - only required fields', () => {
     const providerType: ProviderType = {
       type: 'GitLab',
       imageUrl: '/v2/files/download/0bc3dfd3-5f95-4699-afa2-df0d87397eef.png',
@@ -50,11 +50,10 @@ t.test('providerType', t => {
       credentialTypes: ['token', 'm2m', 'userPass', 'client_credentials'],
     }
 
-    t.ok(validate(providerType), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(providerType), validationMessage(validate.errors))
   })
 
-  t.test('validate - only required fields', t => {
+  it('validate - only required fields', () => {
     const providerType: ProviderType = {
       type: 'extension-api',
       imageUrl: '/v2/files/download/0bc3dfd3-5f95-4699-afa2-df0d87397eef.png',
@@ -62,11 +61,10 @@ t.test('providerType', t => {
       credentialTypes: ['token'],
     }
 
-    t.ok(validate(providerType), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(providerType), validationMessage(validate.errors))
   })
 
-  t.test('validate - only required fields and functionalities', t => {
+  it('validate - only required fields and functionalities', () => {
     const providerType: ProviderType = {
       type: 'GitLab',
       imageUrl: '/v2/files/download/0bc3dfd3-5f95-4699-afa2-df0d87397eef.png',
@@ -90,11 +88,10 @@ t.test('providerType', t => {
       credentialTypes: ['token', 'm2m', 'userPass', 'client_credentials'],
     }
 
-    t.ok(validate(providerType), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(providerType), validationMessage(validate.errors))
   })
 
-  t.test('fails credentialTypes validation', t => {
+  it('fails credentialTypes validation', () => {
     const providerType: ProviderType = {
       type: 'GitLab',
       imageUrl: '/v2/files/download/0bc3dfd3-5f95-4699-afa2-df0d87397eef.png',
@@ -113,9 +110,6 @@ t.test('providerType', t => {
       credentialTypes: ['token', 'm2m', 'userPass', 'client_credentials', 'random'],
     }
 
-    t.notOk(validate(providerType), validationMessage(validate.errors))
-    t.end()
+    assert.ok(!validate(providerType), validationMessage(validate.errors))
   })
-
-  t.end()
 })

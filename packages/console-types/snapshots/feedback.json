@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "description"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "issue",
+        "idea",
+        "other"
+      ]
+    },
+    "description": {
+      "type": "string"
+    }
+  }
+}

@@ -17,18 +17,19 @@
  */
 
 import Ajv from 'ajv'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 import addFormats from 'ajv-formats'
 
 import { validationMessage } from '../../validate-utils.test'
 import { catalogItemMetadataSchema, type CatalogItemMetadata } from './item-metadata'
 
-t.test('catalog item metadata', t => {
+describe('catalog item metadata', () => {
   const ajv = new Ajv()
   addFormats(ajv)
   const validate = ajv.compile<CatalogItemMetadata>(catalogItemMetadataSchema)
 
-  t.test('only required fields', t => {
+  it('only required fields', () => {
     const data: CatalogItemMetadata = {
       itemId: 'item-id',
       tenantId: 'tenant-id',
@@ -36,12 +37,10 @@ t.test('catalog item metadata', t => {
       versions: [],
     }
 
-    t.ok(validate(data), validationMessage(validate.errors))
-
-    t.end()
+    assert.ok(validate(data), validationMessage(validate.errors))
   })
 
-  t.test('all fields', t => {
+  it('all fields', () => {
     const data: Required<CatalogItemMetadata> = {
       itemId: 'item-id',
       tenantId: 'tenant-id',
@@ -58,10 +57,6 @@ t.test('catalog item metadata', t => {
       ],
     }
 
-    t.ok(validate(data), validationMessage(validate.errors))
-
-    t.end()
+    assert.ok(validate(data), validationMessage(validate.errors))
   })
-
-  t.end()
 })

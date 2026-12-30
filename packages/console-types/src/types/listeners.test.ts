@@ -17,11 +17,12 @@
  */
 
 import Ajv from 'ajv'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 
 import ajvConsoleErrors from '../plugins/ajv-console-errors'
 import { listeners } from './listeners'
-import { validationMessage } from './validate-utils.test'
+import { assertSnapshot, validationMessage } from './validate-utils.test'
 
 const LISTENERS = {
   'my-listener': {
@@ -37,14 +38,16 @@ const LISTENERS = {
   },
 }
 
-t.test('listeners schema', t => {
+describe('listeners schema', () => {
   const ajv = new Ajv({ allErrors: true })
   ajvConsoleErrors(ajv)
   const validateListeners = ajv.compile(listeners)
 
-  t.matchSnapshot(JSON.stringify(listeners, null, 2))
+  it('match snapshot', () => {
+    assertSnapshot('listeners', listeners)
+  })
 
-  t.test('correctly validates listeners', t => {
+  describe('correctly validates listeners', () => {
     const testCases = [
       {
         desc: 'base listeners',
@@ -53,16 +56,13 @@ t.test('listeners schema', t => {
     ]
 
     testCases.forEach(({ desc, listeners }) => {
-      t.test(desc, t => {
-        t.ok(validateListeners(listeners), validationMessage(validateListeners.errors))
-        t.end()
+      it(desc, () => {
+        assert.ok(validateListeners(listeners), validationMessage(validateListeners.errors))
       })
     })
-
-    t.end()
   })
 
-  t.test('do not validate incorrect ports', t => {
+  it('do not validate incorrect ports', () => {
     const testListener = {
       'custom': {
         name: 'custom',
@@ -70,10 +70,6 @@ t.test('listeners schema', t => {
       },
     }
 
-    t.notOk(validateListeners(testListener))
-
-    t.end()
+    assert.ok(!validateListeners(testListener))
   })
-
-  t.end()
 })

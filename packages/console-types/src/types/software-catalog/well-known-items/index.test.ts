@@ -17,9 +17,10 @@
  */
 
 import Ajv from 'ajv'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 import addFormats from 'ajv-formats'
-import fs from 'fs/promises'
+import fs from 'fs'
 import path from 'path'
 
 import type { JSONSchema } from '../../../commons/json-schema'
@@ -33,7 +34,7 @@ import { validateJsonSchemaExamples } from '../../../commons/test-utils.test'
 
 type ItemModule = { data: CatalogWellKnownItemData }
 
-t.test('catalog well-known items', async t => {
+describe('catalog well-known items', () => {
   const ajv = new Ajv({ addUsedSchema: false })
   addFormats(ajv)
 
@@ -42,7 +43,7 @@ t.test('catalog well-known items', async t => {
     itemName: string
   }
 
-  const files = await fs.readdir(__dirname, { withFileTypes: true })
+  const files = fs.readdirSync(__dirname, { withFileTypes: true })
   const testCases = files.reduce<TestCase[]>((acc, cur) => {
     if (cur.isDirectory()) {
       acc.push({
@@ -55,48 +56,38 @@ t.test('catalog well-known items', async t => {
   }, [])
 
   for (const testCase of testCases) {
-    t.test(`validate examples of ${testCase.itemName} resources`, async t => {
+    it(`validate examples of ${testCase.itemName} resources`, async() => {
       const { data: itemData } = await import(testCase.indexPath) as ItemModule
 
-      t.doesNotThrow(() => validateJsonSchemaExamples(itemData.resourcesSchema as object))
-
-      t.end()
+      assert.doesNotThrow(() => validateJsonSchemaExamples(itemData.resourcesSchema as object))
     })
 
-    t.test(`${testCase.itemName} resources should be a valid JSON schema`, async t => {
+    it(`${testCase.itemName} resources should be a valid JSON schema`, async() => {
       const { data: itemData } = await import(testCase.indexPath) as ItemModule
 
-      t.doesNotThrow(() => ajv.compile(itemData.resourcesSchema))
-
-      t.end()
+      assert.doesNotThrow(() => ajv.compile(itemData.resourcesSchema))
     })
 
-    t.test(`${testCase.itemName} ITD should be valid`, async t => {
+    it(`${testCase.itemName} ITD should be valid`, async() => {
       const { data: itemData } = await import(testCase.indexPath) as ItemModule
 
-      t.hasProp(itemData, 'typeDefinition')
+      assert.ok('typeDefinition' in itemData)
 
-      t.same(itemData.typeDefinition.metadata.namespace, wkiDefinitionNamespace)
-      t.equal(itemData.typeDefinition.metadata.name, itemData.type)
-      t.same(itemData.typeDefinition.metadata.visibility, wkiDefinitionVisibility)
-      t.same(itemData.typeDefinition.metadata.maintainers, wkiDefinitionMaintainers)
-      t.same(itemData.typeDefinition.metadata.publisher, wkiDefinitionPublisher)
-      t.same(itemData.typeDefinition.spec.type, itemData.type)
+      assert.deepStrictEqual(itemData.typeDefinition.metadata.namespace, wkiDefinitionNamespace)
+      assert.strictEqual(itemData.typeDefinition.metadata.name, itemData.type)
+      assert.deepStrictEqual(itemData.typeDefinition.metadata.visibility, wkiDefinitionVisibility)
+      assert.deepStrictEqual(itemData.typeDefinition.metadata.maintainers, wkiDefinitionMaintainers)
+      assert.deepStrictEqual(itemData.typeDefinition.metadata.publisher, wkiDefinitionPublisher)
+      assert.deepStrictEqual(itemData.typeDefinition.spec.type, itemData.type)
 
-      t.doesNotThrow(() => ajv.compile(itemData.typeDefinition.spec.validation?.schema as JSONSchema))
-
-      t.end()
+      assert.doesNotThrow(() => ajv.compile(itemData.typeDefinition.spec.validation?.schema as JSONSchema))
     })
   }
 
-  t.test('auxiliary schemas should be valid', t => {
-    t.doesNotThrow(() => ajv.compile(catalogExampleServiceSchema))
-    t.doesNotThrow(() => ajv.compile(catalogPluginServiceSchema))
-    t.doesNotThrow(() => ajv.compile(catalogTemplateServiceSchema))
-    t.doesNotThrow(() => ajv.compile(catalogProxyServiceSchema))
-
-    t.end()
+  it('auxiliary schemas should be valid', () => {
+    assert.doesNotThrow(() => ajv.compile(catalogExampleServiceSchema))
+    assert.doesNotThrow(() => ajv.compile(catalogPluginServiceSchema))
+    assert.doesNotThrow(() => ajv.compile(catalogTemplateServiceSchema))
+    assert.doesNotThrow(() => ajv.compile(catalogProxyServiceSchema))
   })
-
-  t.end()
 })

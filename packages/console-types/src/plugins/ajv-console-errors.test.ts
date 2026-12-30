@@ -17,12 +17,13 @@
  */
 
 import Ajv from 'ajv'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 
 import { VALIDATION_ERROR_ID } from '../strings'
 import addConsoleErrors from './ajv-console-errors'
 
-t.test('validation', t => {
+describe('validation', () => {
   const ajv = new Ajv()
   addConsoleErrors(ajv)
 
@@ -50,21 +51,17 @@ t.test('validation', t => {
     },
   }
 
-  t.test('if pattern not match type returns correct error message', t => {
+  it('if pattern not match type returns correct error message', () => {
     const validate = ajv.compile(schemaWithKeyword)
     validate({ name: 11 })
-    t.strictSame(validate.errors?.length, 1)
-    t.strictSame(validate.errors?.[0].message, 'must be string')
-    t.end()
+    assert.deepStrictEqual(validate.errors?.length, 1)
+    assert.deepStrictEqual(validate.errors?.[0].message, 'must be string')
   })
 
-  t.test('without validation error id', t => {
+  it('without validation error id', () => {
     const validateWithoutErrorId = ajv.compile(schemaWithoutValidationErrorId)
     validateWithoutErrorId({ name: 'NOT_VALID' })
-    t.strictSame(validateWithoutErrorId.errors?.length, 1)
-    t.strictSame(validateWithoutErrorId.errors?.[0].message, 'must match pattern "^[a-z]([-a-z0-9]*[a-z0-9])?$"')
-    t.end()
+    assert.deepStrictEqual(validateWithoutErrorId.errors?.length, 1)
+    assert.deepStrictEqual(validateWithoutErrorId.errors?.[0].message, 'must match pattern "^[a-z]([-a-z0-9]*[a-z0-9])?$"')
   })
-
-  t.end()
 })

@@ -17,25 +17,24 @@
  */
 
 import Ajv from 'ajv'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 import addFormats from 'ajv-formats'
 
 import { validateJsonSchemaExamples } from '../../../commons/test-utils.test'
 import { validationMessage } from '../../validate-utils.test'
 import { type CatalogItemTypeDefinition, catalogItemTypeDefinitionSchema } from '.'
 
-t.test('catalog item type definition', t => {
+describe('catalog item type definition', () => {
   const ajv = new Ajv()
   addFormats(ajv)
   const validate = ajv.compile<CatalogItemTypeDefinition>(catalogItemTypeDefinitionSchema)
 
-  t.test('validate examples', t => {
-    t.doesNotThrow(() => validateJsonSchemaExamples(catalogItemTypeDefinitionSchema))
-
-    t.end()
+  it('validate examples', () => {
+    assert.doesNotThrow(() => validateJsonSchemaExamples(catalogItemTypeDefinitionSchema))
   })
 
-  t.test('only required fields', t => {
+  it('only required fields', () => {
     const data: CatalogItemTypeDefinition = {
       apiVersion: 'software-catalog.mia-platform.eu/v1',
       kind: 'item-type-definition',
@@ -52,12 +51,10 @@ t.test('catalog item type definition', t => {
       __v: 0,
     }
 
-    t.ok(validate(data), validationMessage(validate.errors))
-
-    t.end()
+    assert.ok(validate(data), validationMessage(validate.errors))
   })
 
-  t.test('all fields', t => {
+  it('all fields', () => {
     const data: Required<CatalogItemTypeDefinition> = {
       apiVersion: 'software-catalog.mia-platform.eu/v1',
       kind: 'item-type-definition',
@@ -92,10 +89,6 @@ t.test('catalog item type definition', t => {
       __v: 0,
     }
 
-    t.ok(validate(data), validationMessage(validate.errors))
-
-    t.end()
+    assert.ok(validate(data), validationMessage(validate.errors))
   })
-
-  t.end()
 })

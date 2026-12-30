@@ -17,7 +17,8 @@
  */
 
 import Ajv from 'ajv'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 
 import { IEnvironment, IProject, branchName, environment, environments, project } from '.'
 import { PatternTest, createTestsRegex, validationMessage } from '../validate-utils.test'
@@ -89,25 +90,23 @@ export const fullEnvironment: Required<IEnvironment> = {
   },
 }
 
-t.test('environment validated', t => {
+describe('environment validated', () => {
   const ajv = new Ajv()
   const validate = ajv.compile<IEnvironment>(environment)
 
-  t.test('only required fields', t => {
+  it('only required fields', () => {
     const environment: IEnvironment = {
       envId: 'env-id',
     }
 
-    t.ok(validate(environment), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(environment), validationMessage(validate.errors))
   })
 
-  t.test('all fields', t => {
-    t.ok(validate(fullEnvironment), validationMessage(validate.errors))
-    t.end()
+  it('all fields', () => {
+    assert.ok(validate(fullEnvironment), validationMessage(validate.errors))
   })
 
-  t.test('with bitbucket-cloud secret manager', t => {
+  it('with bitbucket-cloud secret manager', () => {
     const env: IEnvironment = {
       envId: 'env-id',
       environmentsVariables: {
@@ -118,38 +117,30 @@ t.test('environment validated', t => {
       },
     }
 
-    t.ok(validate(env), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(env), validationMessage(validate.errors))
   })
-
-  t.end()
 })
 
-t.test('environments validated', t => {
+describe('environments validated', () => {
   const ajv = new Ajv()
   const validate = ajv.compile<IEnvironment[]>(environments)
 
-  t.test('only required fields', t => {
+  it('only required fields', () => {
     const environments: IEnvironment[] = []
 
-    t.ok(validate(environments), validationMessage(validate.errors))
-
-    t.end()
+    assert.ok(validate(environments), validationMessage(validate.errors))
   })
 
-  t.test('all fields', t => {
-    t.ok(validate([fullEnvironment]), validationMessage(validate.errors))
-    t.end()
+  it('all fields', () => {
+    assert.ok(validate([fullEnvironment]), validationMessage(validate.errors))
   })
-
-  t.end()
 })
 
-t.test('project validated', t => {
+describe('project validated', () => {
   const ajv = new Ajv()
   const validate = ajv.compile<IProject>(project)
 
-  t.test('only required fields', t => {
+  it('only required fields', () => {
     const project: IProject = {
       name: 'template-name',
       configurationGitPath: 'config-path',
@@ -159,12 +150,10 @@ t.test('project validated', t => {
       repository: {},
     }
 
-    t.ok(validate(project), validationMessage(validate.errors))
-
-    t.end()
+    assert.ok(validate(project), validationMessage(validate.errors))
   })
 
-  t.test('all fields', t => {
+  it('all fields', () => {
     const project: Required<IProject> = {
       name: 'template-name',
       configurationGitPath: 'config-path',
@@ -271,11 +260,10 @@ t.test('project validated', t => {
       },
     }
 
-    t.ok(validate(project), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(project), validationMessage(validate.errors))
   })
 
-  t.test('with jenkins pipelines', t => {
+  it('with jenkins pipelines', () => {
     const project: IProject = {
       name: 'template-name',
       configurationGitPath: 'config-path',
@@ -295,12 +283,10 @@ t.test('project validated', t => {
       },
     }
 
-    t.ok(validate(project), validationMessage(validate.errors))
-
-    t.end()
+    assert.ok(validate(project), validationMessage(validate.errors))
   })
 
-  t.test('with jenkins pipelines and api base url path', t => {
+  it('with jenkins pipelines and api base url path', () => {
     const project: IProject = {
       name: 'template-name',
       configurationGitPath: 'config-path',
@@ -321,12 +307,10 @@ t.test('project validated', t => {
       },
     }
 
-    t.ok(validate(project), validationMessage(validate.errors))
-
-    t.end()
+    assert.ok(validate(project), validationMessage(validate.errors))
   })
 
-  t.test('all field - with useDefaults true', t => {
+  it('all field - with useDefaults true', () => {
     const ajv = new Ajv({ useDefaults: true })
     const validate = ajv.compile<IProject>(project)
 
@@ -451,11 +435,10 @@ t.test('project validated', t => {
       },
     }
 
-    t.ok(validate(projectObj), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(projectObj), validationMessage(validate.errors))
   })
 
-  t.test('with bitbucket-cloud secret manager', t => {
+  it('with bitbucket-cloud secret manager', () => {
     const ajv = new Ajv()
     const validate = ajv.compile<IProject>(project)
 
@@ -474,11 +457,10 @@ t.test('project validated', t => {
       },
     }
 
-    t.ok(validate(projectObj), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(projectObj), validationMessage(validate.errors))
   })
 
-  t.test('valid deploy strategy', t => {
+  describe('valid deploy strategy', () => {
     const ajv = new Ajv({ useDefaults: true })
     const validate = ajv.compile<IProject>(project)
 
@@ -491,27 +473,25 @@ t.test('project validated', t => {
       repository: {},
     }
 
-    t.test('pull', t => {
+    it('pull', () => {
       const projectObj: IProject = {
         ...baseProject,
         deploy: { strategy: 'pull' },
       }
 
-      t.ok(validate(projectObj), validationMessage(validate.errors))
-      t.end()
+      assert.ok(validate(projectObj), validationMessage(validate.errors))
     })
 
-    t.test('push', t => {
+    it('push', () => {
       const projectObj: IProject = {
         ...baseProject,
         deploy: { strategy: 'push' },
       }
 
-      t.ok(validate(projectObj), validationMessage(validate.errors))
-      t.end()
+      assert.ok(validate(projectObj), validationMessage(validate.errors))
     })
 
-    t.test('invalid', t => {
+    it('invalid', () => {
       const projectObj = {
         ...baseProject,
         deploy: {
@@ -519,15 +499,12 @@ t.test('project validated', t => {
         },
       }
 
-      t.notOk(validate(projectObj), validationMessage(validate.errors))
-      t.end()
+      assert.ok(!validate(projectObj), validationMessage(validate.errors))
     })
-
-    t.end()
   })
 
-  t.test('infrastructure project', t => {
-    t.test('project with gitlab', t => {
+  describe('infrastructure project', () => {
+    it('project with gitlab', () => {
       // Includes two components, one with webhook active and one without
       const project: IProject = {
         name: 'template-name',
@@ -596,11 +573,10 @@ t.test('project validated', t => {
         layerId: 'layer',
       }
 
-      t.ok(validate(project), validationMessage(validate.errors))
-      t.end()
+      assert.ok(validate(project), validationMessage(validate.errors))
     })
 
-    t.test('project with azure (requires organizationName and pipelineId)', t => {
+    it('project with azure (requires organizationName and pipelineId)', () => {
       // Includes one component only
       const project: IProject = {
         name: 'template-name',
@@ -653,16 +629,12 @@ t.test('project validated', t => {
         layerId: 'layer',
       }
 
-      t.ok(validate(project), validationMessage(validate.errors))
-      t.end()
+      assert.ok(validate(project), validationMessage(validate.errors))
     })
-    t.end()
   })
-
-  t.end()
 })
 
-t.test('branchName json schema pattern', t => {
+describe('branchName json schema pattern', () => {
   const regex = new RegExp(branchName.pattern)
 
   const tests: PatternTest[] = [{
@@ -693,7 +665,5 @@ t.test('branchName json schema pattern', t => {
     assertion: 'notOk',
   }]
 
-  createTestsRegex(t, tests, regex)
-
-  t.end()
+  createTestsRegex(tests, regex)
 })

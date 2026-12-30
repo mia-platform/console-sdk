@@ -18,18 +18,19 @@
 
 import Ajv from 'ajv'
 import addFormats from 'ajv-formats'
-import tap from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 
 import { CredentialsClientCredential, CredentialsClientCredentialCertificate, CredentialsM2M, CredentialsToken, CredentialsUserPass, credentialsSchema } from './credentials'
 import { CredentialsTypes } from '../constants/credentials'
 import { validationMessage } from './validate-utils.test'
 
-tap.test('credentials exposes a correct schema with type', t => {
+describe('credentials exposes a correct schema with type', () => {
   const ajv = new Ajv({ allErrors: true })
   addFormats(ajv)
   const validateCredentials = ajv.compile(credentialsSchema)
 
-  t.test('token', t => {
+  it('token', () => {
     const credentials: CredentialsToken = {
       expirationDate: '2009-06-15T13:45:30',
       type: CredentialsTypes.TOKEN,
@@ -37,12 +38,10 @@ tap.test('credentials exposes a correct schema with type', t => {
         accessToken: 'token',
       },
     }
-    t.ok(validateCredentials(credentials), validationMessage(validateCredentials.errors))
-
-    t.end()
+    assert.ok(validateCredentials(credentials), validationMessage(validateCredentials.errors))
   })
 
-  t.test('m2m', t => {
+  it('m2m', () => {
     const credentials: CredentialsM2M = {
       expirationDate: '2009-06-15T13:45:30',
       type: CredentialsTypes.M2M,
@@ -51,12 +50,10 @@ tap.test('credentials exposes a correct schema with type', t => {
         accessTokenURL: 'my url',
       },
     }
-    t.ok(validateCredentials(credentials), validationMessage(validateCredentials.errors))
-
-    t.end()
+    assert.ok(validateCredentials(credentials), validationMessage(validateCredentials.errors))
   })
 
-  t.test('clientCredentials', t => {
+  it('clientCredentials', () => {
     const credentials: CredentialsClientCredential = {
       expirationDate: '2009-06-15T13:45:30',
       type: CredentialsTypes.CLIENT_CREDENTIALS,
@@ -66,12 +63,10 @@ tap.test('credentials exposes a correct schema with type', t => {
         accessTokenURL: 'my url',
       },
     }
-    t.ok(validateCredentials(credentials), validationMessage(validateCredentials.errors))
-
-    t.end()
+    assert.ok(validateCredentials(credentials), validationMessage(validateCredentials.errors))
   })
 
-  t.test('client_credentials_certificate', t => {
+  it('client_credentials_certificate', () => {
     const credentials: CredentialsClientCredentialCertificate = {
       expirationDate: '2009-06-15T13:45:30',
       type: CredentialsTypes.CLIENT_CREDENTIALS_CERTIFICATE,
@@ -83,12 +78,10 @@ tap.test('credentials exposes a correct schema with type', t => {
         scope: 'optional scope',
       },
     }
-    t.ok(validateCredentials(credentials), validationMessage(validateCredentials.errors))
-
-    t.end()
+    assert.ok(validateCredentials(credentials), validationMessage(validateCredentials.errors))
   })
 
-  t.test('userPass', t => {
+  it('userPass', () => {
     const credentials: CredentialsUserPass = {
       expirationDate: '2009-06-15T13:45:30',
       type: CredentialsTypes.USER_PASS,
@@ -97,10 +90,6 @@ tap.test('credentials exposes a correct schema with type', t => {
         password: 'psw',
       },
     }
-    t.ok(validateCredentials(credentials), validationMessage(validateCredentials.errors))
-
-    t.end()
+    assert.ok(validateCredentials(credentials), validationMessage(validateCredentials.errors))
   })
-
-  t.end()
 })

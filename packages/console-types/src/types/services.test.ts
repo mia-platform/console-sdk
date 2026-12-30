@@ -17,7 +17,8 @@
  */
 
 import Ajv from 'ajv'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 import { FromSchema } from 'json-schema-to-ts'
 
 import {
@@ -48,12 +49,12 @@ import { EnvironmentVariablesTypes, ServiceTypes } from '../constants/services'
 import ajvConsoleErrors from '../plugins/ajv-console-errors'
 import { tagName } from './project'
 
-t.test('services', t => {
+describe('services', () => {
   const ajv = new Ajv()
   ajvConsoleErrors(ajv)
   const validate = ajv.compile(service)
 
-  t.test('only required fields for custom non advanced', t => {
+  it('only required fields for custom non advanced', () => {
     const service: CustomService = {
       name: 'myservice',
       type: ServiceTypes.CUSTOM,
@@ -69,12 +70,11 @@ t.test('services', t => {
         },
       ],
     }
-    t.ok(validate(service), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(service), validationMessage(validate.errors))
   })
 
-  t.test('custom service container ports support', t => {
-    t.test('number', t => {
+  describe('custom service container ports support', () => {
+    it('number', () => {
       const service: CustomService = {
         name: 'myservice',
         type: ServiceTypes.CUSTOM,
@@ -83,11 +83,10 @@ t.test('services', t => {
         dockerImage: 'helloworld:1.0.0',
         containerPorts: [{ name: 'name', from: 80, to: 90 }],
       }
-      t.ok(validate(service), validationMessage(validate.errors))
-      t.end()
+      assert.ok(validate(service), validationMessage(validate.errors))
     })
 
-    t.test('interpolation string', t => {
+    it('interpolation string', () => {
       const service: CustomService = {
         name: 'myservice',
         type: ServiceTypes.CUSTOM,
@@ -96,14 +95,11 @@ t.test('services', t => {
         dockerImage: 'helloworld:1.0.0',
         containerPorts: [{ name: 'name', from: '{{SOME_VAR}}', to: '{{SOME_VAR}}' }],
       }
-      t.ok(validate(service), validationMessage(validate.errors))
-      t.end()
+      assert.ok(validate(service), validationMessage(validate.errors))
     })
-
-    t.end()
   })
 
-  t.test('only required fields for custom advanced', t => {
+  it('only required fields for custom advanced', () => {
     const service: CustomServiceAdvanced = {
       name: 'myservice',
       type: ServiceTypes.CUSTOM,
@@ -114,41 +110,37 @@ t.test('services', t => {
         kind: 'deployment',
       }],
     }
-    t.ok(validate(service), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(service), validationMessage(validate.errors))
   })
 
-  t.test('only required fields for external proxy', t => {
+  it('only required fields for external proxy', () => {
     const service: ExternalService = {
       name: 'myservice',
       type: ServiceTypes.EXTERNAL,
       url: 'https://example.com',
     }
-    t.ok(validate(service), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(service), validationMessage(validate.errors))
   })
 
-  t.test('only required fields for cross-project proxy', t => {
+  it('only required fields for cross-project proxy', () => {
     const service: CrossProjectService = {
       name: 'myservice',
       type: ServiceTypes.CROSS_PROJECTS,
       host: 'service-name.target-namespace.svc.cluster.local:8080',
     }
-    t.ok(validate(service), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(service), validationMessage(validate.errors))
   })
 
-  t.test('only required fields for core proxy', t => {
+  it('only required fields for core proxy', () => {
     const service: CoreService = {
       name: 'myservice',
       type: ServiceTypes.CORE,
     }
-    t.ok(validate(service), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(service), validationMessage(validate.errors))
   })
 
-  t.test('service account field', t => {
-    t.test('can be an empty string', t => {
+  describe('service account field', () => {
+    it('can be an empty string', () => {
       const service: CustomService = {
         name: 'myservice',
         type: ServiceTypes.CUSTOM,
@@ -157,11 +149,10 @@ t.test('services', t => {
         serviceAccountName: '',
       }
 
-      t.ok(validate(service), validationMessage(validate.errors))
-      t.end()
+      assert.ok(validate(service), validationMessage(validate.errors))
     })
 
-    t.test('accept valid string', t => {
+    it('accept valid string', () => {
       const service: CustomService = {
         name: 'myservice',
         type: ServiceTypes.CUSTOM,
@@ -170,11 +161,10 @@ t.test('services', t => {
         serviceAccountName: 'valid-dns.subdomain1',
       }
 
-      t.ok(validate(service), validationMessage(validate.errors))
-      t.end()
+      assert.ok(validate(service), validationMessage(validate.errors))
     })
 
-    t.test('reject invalid string', t => {
+    it('reject invalid string', () => {
       const service: CustomService = {
         name: 'myservice',
         type: ServiceTypes.CUSTOM,
@@ -183,14 +173,11 @@ t.test('services', t => {
         serviceAccountName: 'invalid-subdomain-',
       }
 
-      t.notOk(validate(service), validationMessage(validate.errors))
-      t.end()
+      assert.ok(!validate(service), validationMessage(validate.errors))
     })
-
-    t.end()
   })
 
-  t.test('only required fields for cronjob', t => {
+  it('only required fields for cronjob', () => {
     const service: CronJob = {
       name: 'myservice',
       type: ServiceTypes.CRONJOB,
@@ -202,12 +189,11 @@ t.test('services', t => {
         content: 'mycronjobcontent',
       }],
     }
-    t.ok(validate(service), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(service), validationMessage(validate.errors))
   })
 
-  t.test('monitoring field', t => {
-    t.test('available for main container', t => {
+  describe('monitoring field', () => {
+    it('available for main container', () => {
       const service: CustomService = {
         name: 'myservice',
         type: ServiceTypes.CUSTOM,
@@ -220,11 +206,10 @@ t.test('services', t => {
           ],
         },
       }
-      t.ok(validate(service), validationMessage(validate.errors))
-      t.end()
+      assert.ok(validate(service), validationMessage(validate.errors))
     })
 
-    t.test('available for additional container', t => {
+    it('available for additional container', () => {
       const service: CustomService = {
         name: 'myservice',
         type: ServiceTypes.CUSTOM,
@@ -243,14 +228,11 @@ t.test('services', t => {
           },
         ],
       }
-      t.ok(validate(service), validationMessage(validate.errors))
-      t.end()
+      assert.ok(validate(service), validationMessage(validate.errors))
     })
-
-    t.end()
   })
 
-  t.test('labels and annotations', t => {
+  it('labels and annotations', () => {
     const annotationType: FromSchema<typeof kubernetesDefinition> = {
       name: 'labelskey',
       value: 'labelsvalye',
@@ -289,11 +271,10 @@ t.test('services', t => {
       ],
     }
 
-    t.ok(validate(service), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(service), validationMessage(validate.errors))
   })
 
-  t.test('custom resource', t => {
+  it('custom resource', () => {
     const service: CustomResource = {
       name: 'myservice',
       type: ServiceTypes.CUSTOM_RESOURCE,
@@ -307,11 +288,10 @@ t.test('services', t => {
       sshUrl: 'example.com',
       webUrl: 'example.com',
     }
-    t.ok(validate(service), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(service), validationMessage(validate.errors))
   })
 
-  t.test('environment', t => {
+  describe('environment', () => {
     const ajv = new Ajv()
     ajvConsoleErrors(ajv)
     const environment = [{
@@ -352,22 +332,17 @@ t.test('services', t => {
       fieldPath: "metadata.annotations['some.annotation-0']",
     }]
 
-    t.test('validate', t => {
+    describe('validate', () => {
       const validate = ajv.compile(environmentSchema)
 
-      t.test('ok', t => {
-        t.ok(validate(environment), validationMessage(validate.errors))
-        t.end()
+      it('ok', () => {
+        assert.ok(validate(environment), validationMessage(validate.errors))
       })
-
-      t.end()
     })
-
-    t.end()
   })
 
-  t.test('sourceMarketplaceItem', t => {
-    t.test('in custom service', t => {
+  describe('sourceMarketplaceItem', () => {
+    it('in custom service', () => {
       const service: CustomService = {
         name: 'myservice',
         type: ServiceTypes.CUSTOM,
@@ -380,11 +355,10 @@ t.test('services', t => {
           version: '1.0.0',
         },
       }
-      t.ok(validate(service), validationMessage(validate.errors))
-      t.end()
+      assert.ok(validate(service), validationMessage(validate.errors))
     })
 
-    t.test('in proxy service', t => {
+    it('in proxy service', () => {
       const service: ExternalService = {
         name: 'myservice',
         type: ServiceTypes.EXTERNAL,
@@ -395,11 +369,10 @@ t.test('services', t => {
           version: '1.0.0',
         },
       }
-      t.ok(validate(service), validationMessage(validate.errors))
-      t.end()
+      assert.ok(validate(service), validationMessage(validate.errors))
     })
 
-    t.test('in cross-project service', t => {
+    it('in cross-project service', () => {
       const service: CrossProjectService = {
         name: 'myservice',
         type: ServiceTypes.CROSS_PROJECTS,
@@ -410,11 +383,10 @@ t.test('services', t => {
           version: '1.0.0',
         },
       }
-      t.ok(validate(service), validationMessage(validate.errors))
-      t.end()
+      assert.ok(validate(service), validationMessage(validate.errors))
     })
 
-    t.test('non valid sourceMarketplaceItem', t => {
+    it('non valid sourceMarketplaceItem', () => {
       const service = {
         name: 'myservice',
         type: ServiceTypes.CUSTOM,
@@ -427,14 +399,11 @@ t.test('services', t => {
         },
       } as const
 
-      t.notOk(validate(service), validationMessage(validate.errors))
-      t.end()
+      assert.ok(!validate(service), validationMessage(validate.errors))
     })
-
-    t.end()
   })
 
-  t.test('emptyDir fileds', t => {
+  it('emptyDir fileds', () => {
     const service: CustomService = {
       name: 'myservice',
       type: ServiceTypes.CUSTOM,
@@ -454,15 +423,12 @@ t.test('services', t => {
       },
     }
 
-    t.ok(validate(service), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(service), validationMessage(validate.errors))
   })
-
-  t.end()
 })
 
-t.test('validate pattern', t => {
-  t.test('configMap name json schema pattern', t => {
+describe('validate pattern', () => {
+  describe('configMap name json schema pattern', () => {
     const regex = new RegExp(configMapName.pattern)
 
     const tests: PatternTest[] = [{
@@ -486,12 +452,10 @@ t.test('validate pattern', t => {
       assertion: 'notOk',
     }]
 
-    createTestsRegex(t, tests, regex)
-
-    t.end()
+    createTestsRegex(tests, regex)
   })
 
-  t.test('configMap file name json schema pattern', t => {
+  describe('configMap file name json schema pattern', () => {
     const regex = new RegExp(configMapFileName.pattern)
 
     const tests: PatternTest[] = [{
@@ -515,12 +479,10 @@ t.test('validate pattern', t => {
       assertion: 'notOk',
     }]
 
-    createTestsRegex(t, tests, regex)
-
-    t.end()
+    createTestsRegex(tests, regex)
   })
 
-  t.test('configMap mountPath json schema pattern', t => {
+  describe('configMap mountPath json schema pattern', () => {
     const regex = new RegExp(configMapMountPath.pattern)
 
     const tests: PatternTest[] = [{
@@ -564,12 +526,10 @@ t.test('validate pattern', t => {
       assertion: 'notOk',
     }]
 
-    createTestsRegex(t, tests, regex)
-
-    t.end()
+    createTestsRegex(tests, regex)
   })
 
-  t.test('host cross-projects service json schema pattern', t => {
+  describe('host cross-projects service json schema pattern', () => {
     const regex = new RegExp(host.pattern)
 
     const tests: PatternTest[] = [{
@@ -595,12 +555,10 @@ t.test('validate pattern', t => {
       assertion: 'notOk',
     }]
 
-    createTestsRegex(t, tests, regex)
-
-    t.end()
+    createTestsRegex(tests, regex)
   })
 
-  t.test('docker image json schema pattern', t => {
+  describe('docker image json schema pattern', () => {
     const regex = new RegExp(dockerImage.pattern)
 
     const tests: PatternTest[] = [{
@@ -628,12 +586,10 @@ t.test('validate pattern', t => {
       assertion: 'notOk',
     }]
 
-    createTestsRegex(t, tests, regex)
-
-    t.end()
+    createTestsRegex(tests, regex)
   })
 
-  t.test('probesPath json schema pattern', t => {
+  describe('probesPath json schema pattern', () => {
     const regex = new RegExp(probesPath.pattern)
 
     const tests: PatternTest[] = [{
@@ -654,12 +610,10 @@ t.test('validate pattern', t => {
       assertion: 'notOk',
     }]
 
-    createTestsRegex(t, tests, regex)
-
-    t.end()
+    createTestsRegex(tests, regex)
   })
 
-  t.test('service secret name json schema pattern', t => {
+  describe('service secret name json schema pattern', () => {
     const regex = new RegExp(serviceSecretName.pattern)
 
     const tests: PatternTest[] = [{
@@ -683,12 +637,10 @@ t.test('validate pattern', t => {
       assertion: 'notOk',
     }]
 
-    createTestsRegex(t, tests, regex)
-
-    t.end()
+    createTestsRegex(tests, regex)
   })
 
-  t.test('service secret mountPath json schema pattern', t => {
+  describe('service secret mountPath json schema pattern', () => {
     const regex = new RegExp(serviceSecretMountPath.pattern)
 
     const tests: PatternTest[] = [{
@@ -732,12 +684,10 @@ t.test('validate pattern', t => {
       assertion: 'notOk',
     }]
 
-    createTestsRegex(t, tests, regex)
-
-    t.end()
+    createTestsRegex(tests, regex)
   })
 
-  t.test('swaggerPath schema pattern', t => {
+  describe('swaggerPath schema pattern', () => {
     const regex = new RegExp(swaggerPath.pattern)
     const tests: PatternTest[] = [{
       name: 'is a valid swaggerPath',
@@ -761,12 +711,10 @@ t.test('validate pattern', t => {
       assertion: 'notOk',
     }]
 
-    createTestsRegex(t, tests, regex)
-
-    t.end()
+    createTestsRegex(tests, regex)
   })
 
-  t.test('tagName json schema pattern', t => {
+  describe('tagName json schema pattern', () => {
     const regex = new RegExp(tagName.pattern)
 
     const tests: PatternTest[] = [{
@@ -791,12 +739,10 @@ t.test('validate pattern', t => {
       assertion: 'notOk',
     }]
 
-    createTestsRegex(t, tests, regex)
-
-    t.end()
+    createTestsRegex(tests, regex)
   })
 
-  t.test('URL json schema pattern', t => {
+  describe('URL json schema pattern', () => {
     const regex = new RegExp(url.pattern)
 
     const tests: PatternTest[] = [{
@@ -836,10 +782,6 @@ t.test('validate pattern', t => {
       assertion: 'notOk',
     }]
 
-    createTestsRegex(t, tests, regex)
-
-    t.end()
+    createTestsRegex(tests, regex)
   })
-
-  t.end()
 })

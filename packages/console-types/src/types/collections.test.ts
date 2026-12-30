@@ -17,19 +17,20 @@
  */
 
 import Ajv from 'ajv'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 
 import { Collection, ViewCollection, collectionFieldName, collections, indexFieldName } from './collections'
 import { CollectionTypes, IndexTypes, PUBLIC_STATE, STRING } from '../constants/collections'
 import { PatternTest, createTestsRegex, validationMessage } from './validate-utils.test'
 import ajvConsoleErrors from '../plugins/ajv-console-errors'
 
-t.test('collections', t => {
+describe('collections', () => {
   const ajv = new Ajv()
   ajvConsoleErrors(ajv)
   const validate = ajv.compile(collections)
 
-  t.test('only required fields for collection', t => {
+  it('only required fields for collection', () => {
     const collection: Collection = {
       type: CollectionTypes.COLLECTION,
       id: 'mycollection',
@@ -51,11 +52,10 @@ t.test('collections', t => {
         fields: [{ name: 'field1', order: 1 }],
       }],
     }
-    t.ok(validate({ collection_name: collection }), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate({ collection_name: collection }), validationMessage(validate.errors))
   })
 
-  t.test('only required fields for views', t => {
+  it('only required fields for views', () => {
     const collection: ViewCollection = {
       type: CollectionTypes.MONGODB_VIEW,
       id: 'mycollection',
@@ -73,12 +73,11 @@ t.test('collections', t => {
       pipeline: [],
       source: 'mycollection',
     }
-    t.ok(validate({ collection_name: collection }), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate({ collection_name: collection }), validationMessage(validate.errors))
   })
 
 
-  t.test('collections with a name with more than 80 characters get rejected', t => {
+  it('collections with a name with more than 80 characters get rejected', () => {
     const collection: Collection = {
       type: CollectionTypes.COLLECTION,
       id: 'a-collection-with-a-name-with-more-than-eighty-characters-get-rejected-because-the-name-is-definitely-too-long',
@@ -95,12 +94,10 @@ t.test('collections', t => {
       }],
       indexes: [],
     }
-    t.notOk(validate({ collection_name: collection }), validationMessage(validate.errors))
-
-    t.end()
+    assert.ok(!validate({ collection_name: collection }), validationMessage(validate.errors))
   })
 
-  t.test('default sorting is accepted', t => {
+  it('default sorting is accepted', () => {
     const collection: Collection = {
       type: CollectionTypes.COLLECTION,
       id: 'mycollection',
@@ -124,15 +121,12 @@ t.test('collections', t => {
       }],
     }
 
-    t.ok(validate({ collection_name: collection }), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate({ collection_name: collection }), validationMessage(validate.errors))
   })
-
-  t.end()
 })
 
-t.test('validate pattern', t => {
-  t.test('collection field name json schema pattern', t => {
+describe('validate pattern', () => {
+  describe('collection field name json schema pattern', () => {
     const regex = new RegExp(collectionFieldName.pattern)
     const tests: PatternTest[] = [{
       name: 'is a valid index name',
@@ -160,12 +154,10 @@ t.test('validate pattern', t => {
       assertion: 'notOk',
     }]
 
-    createTestsRegex(t, tests, regex)
-
-    t.end()
+    createTestsRegex(tests, regex)
   })
 
-  t.test('index field name json schema pattern', t => {
+  describe('index field name json schema pattern', () => {
     const regex = new RegExp(indexFieldName.pattern)
 
     const tests: PatternTest[] = [{
@@ -193,10 +185,6 @@ t.test('validate pattern', t => {
       assertion: 'notOk',
     }]
 
-    createTestsRegex(t, tests, regex)
-
-    t.end()
+    createTestsRegex(tests, regex)
   })
-
-  t.end()
 })

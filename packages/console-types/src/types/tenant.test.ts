@@ -17,29 +17,28 @@
  */
 
 import Ajv from 'ajv'
-import t from 'tap'
+import assert from 'node:assert'
+import { describe, it } from 'node:test'
 
 import { ITenant, tenant } from './tenant'
 import { DOCKER_IMAGE_NAME_SUGGESTION_TYPES, PROMETHEUS_OPERATOR } from '../constants/project'
 import { fullEnvironment } from './project/index.test'
 import { validationMessage } from './validate-utils.test'
 
-t.test('tenants validated', t => {
+describe('tenants validated', () => {
   const ajv = new Ajv()
   const validate = ajv.compile<ITenant>(tenant)
 
-  t.test('only required fields', t => {
+  it('only required fields', () => {
     const tenant: ITenant = {
       name: 'tenant-name',
       tenantId: 'my-tenant-id',
     }
 
-    t.ok(validate(tenant), validationMessage(validate.errors))
-
-    t.end()
+    assert.ok(validate(tenant), validationMessage(validate.errors))
   })
 
-  t.test('all fields', t => {
+  it('all fields', () => {
     const tenant: Required<ITenant> = {
       _id: 'object-id',
       name: 'tenant-name',
@@ -106,11 +105,10 @@ t.test('tenants validated', t => {
       },
     }
 
-    t.ok(validate(tenant), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(tenant), validationMessage(validate.errors))
   })
 
-  t.test('with bitbucket-cloud secret manager', t => {
+  it('with bitbucket-cloud secret manager', () => {
     const tenantObj: ITenant = {
       name: 'tenant-name',
       tenantId: 'my-tenant-id',
@@ -122,9 +120,6 @@ t.test('tenants validated', t => {
       },
     }
 
-    t.ok(validate(tenantObj), validationMessage(validate.errors))
-    t.end()
+    assert.ok(validate(tenantObj), validationMessage(validate.errors))
   })
-
-  t.end()
 })
