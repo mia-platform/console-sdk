@@ -18,7 +18,6 @@
 
 import Ajv from 'ajv'
 import addFormats from 'ajv-formats'
-import { JSONPath } from 'jsonpath-plus'
 
 /**
  * Validate the content of the `examples` keywords at any level of a JSON Schema against the portion of the schema it
@@ -32,47 +31,21 @@ export const validateJsonSchemaExamples = (schema: object): void => {
   const ajv = new Ajv({ addUsedSchema: false })
   addFormats(ajv)
 
-  const examplesPaths = JSONPath<string[]>({
-    path: '$..examples',
-    json: schema,
-    resultType: 'path',
-  })
+  const validateExamples = (node: unknown, path: string): void => {
+    if (typeof node !== 'object' || node === null) { return }
 
-  type ExamplesData = {
-    examples: unknown[]
-    parentObject: object
-    path: string
+    if ('examples' in node && Array.isArray(node.examples)) {
+      const validate = ajv.compile(node)
+
+      node.examples.forEach((example, idx) => {
+        if (!validate(example)) {
+          throw new Error(`Example at "${path}/examples/${idx}" does not follow its own schema: ${JSON.stringify(validate.errors)}`)
+        }
+      })
+    }
+
+    Object.entries(node).forEach(([key, value]) => validateExamples(value, `${path}/${key}`))
   }
 
-  const examplesData: ExamplesData[] = []
-
-  for (const path of examplesPaths) {
-    const [examples] = JSONPath<unknown[][]>({ path, json: schema })
-    if (!Array.isArray(examples)) { continue }
-
-    const parentPath = JSONPath.toPathArray(path).slice(0, -1)
-    const parentObject = parentPath.length > 0
-      ? JSONPath<object[]>({ path: parentPath, json: schema })[0]
-      : schema
-
-    examplesData.push({
-      examples,
-      parentObject,
-      path: JSONPath.toPointer(JSONPath.toPathArray(path)),
-    })
-  }
-
-  examplesData.forEach((exampleData) => {
-    const validate = ajv.compile(exampleData.parentObject)
-
-    exampleData.examples.forEach((example, idx) => {
-      const isValid = validate(example)
-
-      if (!isValid) {
-        throw new Error(`Example at "${exampleData.path}/${idx}" does not follow its own schema: ${JSON.stringify(validate.errors)}`)
-      }
-    })
-  })
-
-  return undefined
+  validateExamples(schema, '')
 }
