@@ -104,8 +104,8 @@ importers:
         specifier: workspace:*
         version: link:../console-types
       ramda:
-        specifier: ^0.30.1
-        version: 0.30.1
+        specifier: ^0.33.0
+        version: 0.33.0
       rxjs:
         specifier: ^7.8.1
         version: 7.8.2
@@ -209,8 +209,8 @@ importers:
         specifier: ^2.9.2
         version: 2.12.0
       ramda:
-        specifier: ^0.30.1
-        version: 0.30.1
+        specifier: ^0.33.0
+        version: 0.33.0
     devDependencies:
       '@types/node':
         specifier: ^26.6.12
@@ -2969,8 +2969,8 @@ packages:
   quick-format-unescaped@4.0.4:
     resolution: {integrity: sha512-tYC1Q1hgyRuHgloV/YXs2w15unPVh8qfu/qCTfhTYamaw7fyhumKa2yGpdSo87vY32rIclj+4fWYQXUMs9EHvg==}
 
-  ramda@0.30.1:
-    resolution: {integrity: sha512-tEF5I22zJnuclswcZMc8bDIrwRHRzf+NqVEmqg50ShAZMP7MWeR/RGDthfM/p+BlqvF2fXAzpn8i+SJcYD3alw==}
+  ramda@0.33.0:
+    resolution: {integrity: sha512-WultcBY4h+p2kYkFL7Ls6aWvJQHbS7jgU7bAqoVZcw0wkt3UaYsnBTJGu4HCAi38h0Qn9g3zP3kor3YnqazanA==}
 
   react-dom@17.0.2:
     resolution: {integrity: sha512-s4h96KtLDUQlsENhMn1ar8t2bEa+q/YAtj8pPPdIjPDGBDIVNsrD9aXNWqspUe6AzKCIG0C1HZZLqLV7qpOBGA==}
@@ -6740,7 +6740,7 @@ snapshots:
 
   quick-format-unescaped@4.0.4: {}
 
-  ramda@0.30.1: {}
+  ramda@0.33.0: {}
 
   react-dom@17.0.2(react@17.0.2):
     dependencies:
